@@ -31,6 +31,10 @@ namespace API.Options
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(opts =>
                 {
+                    // ASP.NET Core 8 validates with JsonWebTokenHandler by default. Keep the
+                    // JwtSecurityTokenHandler that Leaf has always used, so claim mapping stays the
+                    // same for local and federated tokens. Revisit when moving to .NET 10.
+                    opts.UseSecurityTokenValidators = true;
                     opts.TokenValidationParameters = new TokenValidationParameters
                     {
                         RequireExpirationTime = true,

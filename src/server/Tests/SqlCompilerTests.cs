@@ -134,7 +134,7 @@ namespace Tests
         {
             var panel = MockPanel.Panel();
             var pi = MockPanel.EdEnc();
-            var expectedAlias = "_S000";
+            var expectedAlias = "S000";
             pi.Concept.SqlSetWhere = "@.X != @.Y";
             panel.SubPanels.ElementAt(0).PanelItems = new[] { pi };
 
@@ -195,8 +195,8 @@ namespace Tests
 
             var ob = new PanelSequentialSqlSet(panel, Options, dialect);
             var sql = ob.ToString();
-            var expectedAlias1 = "_S000";
-            var expectedAlias2 = "_S010";
+            var expectedAlias1 = "S000";
+            var expectedAlias2 = "S010";
 
             /*
              * Event fields added with alias.
@@ -207,8 +207,8 @@ namespace Tests
             /*
              * Event fields inherited into parent set and join with parent alias.
              */
-            var expectedParentAlias1 = "_T0";
-            var expectedParentAlias2 = "_T1";
+            var expectedParentAlias1 = "T0";
+            var expectedParentAlias2 = "T1";
 
             Assert.Contains($"{expectedParentAlias1}.{field} = {expectedParentAlias2}.{field2}", sql);
         }

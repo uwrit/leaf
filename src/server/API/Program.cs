@@ -7,8 +7,12 @@ using System;
 using System.IO;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Serilog;
 using Serilog.Events;
+using Serilog.Extensions.Hosting;
+using Serilog.Extensions.Logging;
 using Serilog.Formatting.Json;
 using API.Options;
 
@@ -26,10 +30,11 @@ namespace API
                     formatter: new JsonFormatter(),
                     restrictedToMinimumLevel: LogEventLevel.Information
                 )
-                .WriteTo.RollingFile(
+                .WriteTo.File(
                     formatter: new JsonFormatter(),
-                    pathFormat: Path.Combine(Environment.GetEnvironmentVariable(Config.Logging.Directory), Config.Logging.FileTemplate),
+                    path: Path.Combine(Environment.GetEnvironmentVariable(Config.Logging.Directory), Config.Logging.FileTemplate),
                     restrictedToMinimumLevel: LogEventLevel.Information,
+                    rollingInterval: RollingInterval.Day,
                     retainedFileCountLimit: null,
                     flushToDiskInterval: TimeSpan.FromSeconds(1))
                 .CreateLogger();
@@ -54,6 +59,16 @@ namespace API
         public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
             WebHost.CreateDefaultBuilder(args)
                 .UseStartup<Startup>()
-                .UseSerilog();
+                .ConfigureServices(UseSerilog);
+
+        // Serilog.AspNetCore 8 dropped UseSerilog() for IWebHostBuilder. This registers the same
+        // services it did: route all ILogger output to the static Log.Logger configured above.
+        static void UseSerilog(IServiceCollection services)
+        {
+            services.AddSingleton<ILoggerFactory>(_ => new SerilogLoggerFactory(logger: null, dispose: false));
+            var diagnosticContext = new DiagnosticContext(logger: null);
+            services.AddSingleton(diagnosticContext);
+            services.AddSingleton<IDiagnosticContext>(diagnosticContext);
+        }
     }
 }

@@ -13,7 +13,9 @@ namespace API.Options
         {
             public const string Section = @"Logging";
             public const string Directory = @"SERILOG_DIR";
-            public const string FileTemplate = @"leaf-api-{Date}.log";
+            // Serilog.Sinks.File appends the date before the extension (leaf-api-20240101.log),
+            // matching the file names the retired Serilog.Sinks.RollingFile produced from "leaf-api-{Date}.log".
+            public const string FileTemplate = @"leaf-api-.log";
         }
     }
 }
