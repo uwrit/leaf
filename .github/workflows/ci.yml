@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    name: Server (.NET)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/server
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Leaf.sln
+
+      - name: Build
+        run: dotnet build Leaf.sln --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test Leaf.sln --no-build --configuration Release
+
+      # Fails the job if any direct or transitive NuGet package has a known advisory.
+      - name: Check for vulnerable packages
+        run: |
+          dotnet list Leaf.sln package --vulnerable --include-transitive 2>&1 | tee vulnerable.txt
+          if grep -q "has the following vulnerable packages" vulnerable.txt; then
+            echo "::error::Vulnerable NuGet packages found (see log above)"
+            exit 1
+          fi
+
+  server-image:
+    name: Server Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: docker build -t leaf_api src/server
+
+      # containerize_leaf.sh mounts src/server into the container, so the leaf user
+      # must keep UID 1000 to write build output on typical Linux hosts.
+      - name: Check leaf user UID
+        run: test "$(docker run --rm leaf_api id -u)" = "1000"
+
+  ui:
+    name: UI client (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/ui-client
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: src/ui-client/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      # GitHub Actions sets CI=true, so react-scripts treats build warnings as errors.
+      - name: Build
+        run: npm run build
+
+      # Fails the job if a package shipped to browsers has a known advisory.
+      # Dev/build tooling is excluded: most of those findings are in Create React App
+      # and go away when the UI moves to Vite (dependency upgrade plan, Phase 4).
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev

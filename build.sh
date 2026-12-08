@@ -33,8 +33,10 @@ class Runtime:
         self.args = args
 
     @staticmethod
-    def rhel7(env: FSEnv):
-        return Runtime('rhel7', os.path.join(env.bin_dir, 'rhel7'), ['-r', 'rhel.7-x64', '--self-contained', 'false', '/p:MicrosoftNETPlatformLibrary=Microsoft.NETCore.App'])
+    def linux(env: FSEnv, name: str = 'linux'):
+        # Portable linux-x64 build. .NET 8+ no longer recognizes distro-specific
+        # runtime identifiers such as rhel.7-x64, and .NET 10 needs RHEL 8 or later.
+        return Runtime(name, os.path.join(env.bin_dir, name), ['-r', 'linux-x64', '--self-contained', 'false'])
 
     @staticmethod
     def win(env: FSEnv):
@@ -50,8 +52,12 @@ class LeafBuilder:
     @staticmethod
     def get_runtimes(env: FSEnv, args: Namespace) -> Iterable[Runtime]:
         rt = []
+        if args.linux:
+            rt.append(Runtime.linux(env))
         if args.rhel7:
-            rt.append(Runtime.rhel7(env))
+            print('Note: --rhel7 now builds the portable linux-x64 package into ./bin/rhel7. '
+                  '.NET 10 does not support RHEL/CentOS 7; deploy to RHEL 8 or later.')
+            rt.append(Runtime.linux(env, 'rhel7'))
         if args.win:
             rt.append(Runtime.win(env))
         return rt
@@ -143,10 +149,12 @@ def tar(env: FSEnv, runtime: Runtime):
 def get_args() -> Namespace:
     parser = ArgumentParser(
         prog='build.sh', description="This script builds Leaf's backend for various runtime targets.")
+    parser.add_argument('--linux', action='store_true',
+                        help='Targets Linux x64 (not self-contained; needs the ASP.NET Core 10 runtime), outputs to ./bin/linux/leaf_linux.tar.gz')
     parser.add_argument('--rhel7', action='store_true',
-                        help='Targets RHEL7 and Cent7 (not self-contained), outputs to ./bin/rhel7/leaf_rhel7.tar.gz')
+                        help='Deprecated alias for --linux that keeps the old output path ./bin/rhel7/leaf_rhel7.tar.gz')
     parser.add_argument('--win', action='store_true',
-                        help='Targets Windows (not self-contained), outputs to ./bin/win/leaf_win.tar.gz')
+                        help='Targets Windows (not self-contained; needs the ASP.NET Core 10 Hosting Bundle), outputs to ./bin/win/leaf_win.tar.gz')
     return parser.parse_args()
 
 
