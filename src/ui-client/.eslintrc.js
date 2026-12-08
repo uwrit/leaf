@@ -28,7 +28,6 @@ module.exports = {
         "sourceType": "module"
     },
     "plugins": [
-        "eslint-plugin-jsdoc",
         "eslint-plugin-prefer-arrow",
         "eslint-plugin-import",
         "eslint-plugin-react",
@@ -184,9 +183,6 @@ module.exports = {
             "undefined"
         ],
         "id-match": "off",
-        "jsdoc/check-alignment": "off",
-        "jsdoc/check-indentation": "off",
-        "jsdoc/newline-after-description": "off",
         "max-classes-per-file": [
             "off",
             1

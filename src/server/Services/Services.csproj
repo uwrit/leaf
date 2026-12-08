@@ -14,15 +14,26 @@
   <ItemGroup>
     <PackageReference Include="Dapper" Version="1.60.6" />
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="2.2.0" />
-    <PackageReference Include="Microsoft.Extensions.Options" Version="7.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Hosting" Version="2.2.0" />
-    <PackageReference Include="System.DirectoryServices.AccountManagement" Version="4.5.0" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="System.DirectoryServices.AccountManagement" Version="8.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="MySql.Data" Version="8.0.28" />
     <PackageReference Include="Npgsql" Version="6.0.11" />
     <PackageReference Include="System.Data.OracleClient" Version="1.0.8" />
     <PackageReference Include="Google.Cloud.BigQuery.V2" Version="2.3.0" />
+  </ItemGroup>
+
+  <!--
+    Pins for vulnerable transitive packages pulled in by older database drivers.
+    Remove each pin when its driver is upgraded or replaced (dependency upgrade plan, Phase 3).
+  -->
+  <ItemGroup>
+    <!-- MySql.Data 8.0.28 -> System.Security.Permissions -> System.Windows.Extensions -> System.Drawing.Common 4.7.0 (GHSA-rxg9-xrhp-64gj) -->
+    <PackageReference Include="System.Drawing.Common" Version="4.7.3" />
+    <!-- System.Data.OracleClient 1.0.8 -> System.Data.Common -> System.Text.RegularExpressions 4.3.0 (GHSA-cmhx-cq75-c4mj) -->
+    <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
   </ItemGroup>
 
   <ItemGroup>

@@ -167,12 +167,12 @@ namespace Tests
         }
 
         [Fact]
-        public void UpdateEndpointAsync_Should_Throw_On_NonHTTPS()
+        public async Task UpdateEndpointAsync_Should_Throw_On_NonHTTPS()
         {
             var manager = GetManager(MixedEndpoints);
             var update = new NetworkEndpoint { Id = 4, Name = "Site4", Issuer = "urn:leaf:iss:site4", Address = new Uri("http://leaf.site4.tld"), IsResponder = true, IsInterrogator = true };
 
-            Assert.ThrowsAsync<UriFormatException>(() => manager.UpdateEndpointAsync(update));
+            await Assert.ThrowsAsync<UriFormatException>(() => manager.UpdateEndpointAsync(update));
         }
 
         [Fact]
@@ -188,12 +188,12 @@ namespace Tests
         }
 
         [Fact]
-        public void UpdateEndpointAsync_Should_Throw_On_Null_Address()
+        public async Task UpdateEndpointAsync_Should_Throw_On_Null_Address()
         {
             var manager = GetManager(MixedEndpoints);
             var update = new NetworkEndpoint { Id = 4, Name = "Site4", Issuer = "urn:leaf:iss:site4", Address = null, IsResponder = true, IsInterrogator = true };
 
-            Assert.ThrowsAsync<ArgumentNullException>(() => manager.UpdateEndpointAsync(update));
+            await Assert.ThrowsAsync<ArgumentNullException>(() => manager.UpdateEndpointAsync(update));
         }
 
         static readonly LoggerFactory factory = new LoggerFactory();
