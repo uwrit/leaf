@@ -28,6 +28,7 @@ import UserButton from '../../components/Header/UserButton';
 import ImportButton from '../../components/Header/ImportButton';
 import ImportState from '../../models/state/Import';
 import './Header.css';
+import { publicUrl } from '../../utils/publicUrl';
 
 interface OwnProps {}
 interface StateProps {
@@ -56,7 +57,7 @@ class Header extends React.PureComponent<Props> {
             <Navbar id={`${c}-container`} className="d-flex justify-content-between mb-3">
                 <div className={`${c}-content-side`}>
                     <div className={`${c}-title`} >
-                        <img alt="leaf-logo" className="logo" src={process.env.PUBLIC_URL + '/images/logos/apps/leaf.svg'} />
+                        <img alt="leaf-logo" className="logo" src={publicUrl('/images/logos/apps/leaf.svg')} />
                         <div className="title">leaf</div>
                     </div>
                 </div>

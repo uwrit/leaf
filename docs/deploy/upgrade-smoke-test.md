@@ -1,6 +1,6 @@
 # Dependency Upgrade Smoke Test
 
-Run this checklist against a staging deployment before merging any dependency upgrade PR. CI covers the server unit tests and a UI production build. The UI has no automated tests, so everything below has to be checked by hand.
+Run this checklist against a staging deployment before merging any dependency upgrade PR. CI covers the server unit tests, the server and UI Docker images, and UI lint, type-check and production build. The UI has no automated tests, so everything below has to be checked by hand.
 
 Each check names the dependencies it exercises. When a PR only touches some of them, you can limit the run to the related checks, but always do **Startup and sign-in**.
 

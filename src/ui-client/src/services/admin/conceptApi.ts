@@ -44,7 +44,7 @@ export const createAdminConcept = async (state: AppState, concept: Concept) => {
         id: null,
         isRoot: !concept.parentId,
         rootId: (concept.id === concept.rootId ? null : concept.rootId),
-        constraints: concept.constraints.map((c) => ({ ...c, conceptId: null }))
+        constraints: concept.constraints.map((c) => ({ ...c, conceptId: null as string | null }))
     });
     return resp.data as Concept;
 };

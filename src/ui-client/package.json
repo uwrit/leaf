@@ -2,6 +2,13 @@
   "name": "ui-client",
   "version": "3.11.4",
   "private": true,
+  "scripts": {
+    "start": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
   "dependencies": {
     "@types/d3-format": "^1.3.1",
     "@types/jwt-decode": "^2.2.1",
@@ -45,34 +52,16 @@
     "shortid": "^2.2.17",
     "sql-formatter": "^2.3.3"
   },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
   "devDependencies": {
-    "@types/node": "^12.7.2",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
     "@types/react-dom": "^16.9.0",
-    "@typescript-eslint/eslint-plugin": "^5.5.0",
-    "@typescript-eslint/parser": "^5.5.0",
-    "eslint": "^8.0.0",
-    "eslint-config-prettier": "^8.3.0",
-    "eslint-plugin-import": "^2.25.3",
-    "eslint-plugin-prefer-arrow": "^1.2.3",
-    "eslint-plugin-react": "^7.27.1",
-    "react-scripts": "^5.0.1",
-    "source-map-loader": "^0.2.4",
-    "typescript": "3.7.2"
-  },
-  "resolutions": {
-    "react-scripts/**/eslint-config-react-app": "7.0.1"
-  },
-  "proxy": "http://localhost:5001",
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not ie < 11",
-    "not op_mini all"
-  ]
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.3.8"
+  }
 }

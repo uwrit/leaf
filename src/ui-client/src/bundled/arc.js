@@ -266,7 +266,8 @@ GreatCircle.prototype.Arc = function(npoints,options) {
     return arc;
 };
 
-module.exports.arc = {
+// ES module export (was CommonJS `module.exports.arc`), so Vite can serve it as-is.
+export const arc = {
     Coord: Coord,
     Arc: Arc,
     GreatCircle: GreatCircle

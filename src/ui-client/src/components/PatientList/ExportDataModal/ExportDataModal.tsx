@@ -12,6 +12,7 @@ import ExportState from '../../../models/state/Export';
 import REDCapExport from './REDCap/REDCapExport';
 import CSVExport from './CSV/CSVExport';
 import './ExportDataModal.css';
+import { publicUrl } from '../../../utils/publicUrl';
 
 interface Props { 
     dispatch: any;
@@ -59,13 +60,13 @@ export default class ExportDataModal extends React.PureComponent<Props, State> {
                         <Col className={`${c}-options`} md={3}>
                             {redCap.enabled &&
                             <div className={`${c}-option ${redcapSelected ? 'selected' : ''}`} onClick={this.handleExportOptionClick.bind(null, opts.redcap)}>
-                                <img alt='redcap-logo' className={`${c}-option-logo`} src={`${process.env.PUBLIC_URL}/images/logos/apps/redcap.png`}/>
+                                <img alt='redcap-logo' className={`${c}-option-logo`} src={publicUrl('/images/logos/apps/redcap.png')}/>
                                 <span>REDCap</span>
                             </div>
                             }
                             {csv.enabled &&
                             <div className={`${c}-option ${csvSelected ? 'selected' : ''}`} onClick={this.handleExportOptionClick.bind(null, opts.csv)}>
-                                <img alt='csv-logo' className={`${c}-option-logo`} src={`${process.env.PUBLIC_URL}/images/logos/apps/csv.png`}/>
+                                <img alt='csv-logo' className={`${c}-option-logo`} src={publicUrl('/images/logos/apps/csv.png')}/>
                                 <span>CSV</span>
                             </div>
                             }

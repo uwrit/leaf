@@ -13,6 +13,7 @@ import { LogoutDTO } from '../models/Auth';
 import { getPanelItemCount } from '../utils/panelUtils';
 import { ServerStateDTO } from '../models/state/ServerState';
 import axios from 'axios';
+import { hardReload } from '../utils/browser';
 
 /*
  * Decodes the session JWT to pull out server-sent
@@ -130,7 +131,7 @@ export const saveSessionAndForceReLogin = (state: AppState) => {
     if (hasData) {
         sessionStorage.setItem(key, JSON.stringify(currState));
     }
-    window.location.reload(true);
+    hardReload();
 };
 
 /*
@@ -163,7 +164,7 @@ export const attemptLoginRetryIfPossible = (): boolean => {
     const retry = sessionStorage.getItem(key);
     if (!retry) {
         sessionStorage.setItem(key, 'X');
-        window.location.reload(true);
+        hardReload();
         return true;
     } else {
         sessionStorage.removeItem(key);

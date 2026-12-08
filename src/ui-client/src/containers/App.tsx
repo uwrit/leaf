@@ -60,7 +60,7 @@ interface StateProps {
 }
 
 type Props = StateProps & DispatchProps & OwnProps;
-let inactivityTimer: NodeJS.Timer;
+let inactivityTimer: ReturnType<typeof setTimeout>;
 
 class App extends React.Component<Props> {
     private sessionTokenRefreshMinutes = 4;
