@@ -1,0 +1,277 @@
+// Copyright (c) 2026, UW Medicine Research IT, University of Washington
+// Developed by Nic Dobbins and Cliff Spital, CRIO Sean Mooney
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+using System;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using IntegrationTests.Support;
+using Microsoft.Extensions.Options;
+using Model.Cohort;
+using Model.Compiler;
+using Model.Compiler.PanelSqlCompiler;
+using Model.Options;
+using Services.Cohort;
+using Xunit;
+
+namespace IntegrationTests
+{
+    /// <summary>
+    /// Runs Leaf's clinical database code (query executor, data reader, cached cohort
+    /// preparer, demographics compiler and executor) against a real database, and records
+    /// the results in Snapshots/. Each engine gets a subclass at the bottom of this file.
+    /// Seed data: Seed/*.sql.
+    /// </summary>
+    public abstract class ClinicalDbTests
+    {
+        protected abstract EngineProfile Engine { get; }
+
+        protected string ConnectionString => Db.ConnectionString(Engine.EnvVar);
+
+        /// <summary>
+        /// What the driver reports for each column type, and what each ILeafDbDataReader
+        /// getter Leaf uses returns for it (! marks an exception).
+        /// </summary>
+        [SkippableFact]
+        public async Task ColumnTypes()
+        {
+            var connStr = ConnectionString;
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: SELECT * FROM leaf_it_types (row 1 has values, row 2 is all NULL)");
+            output.AppendLine("# column | DataTypeName | .NET DataType | Leaf type");
+            output.AppendLine("#   row: GetNullableObject | GetNullableString | GetNullableInt | GetNullableDateTime | GetNullableCoercibleBoolean | GetNullableCoercibleGuid");
+
+            try
+            {
+                var reader = await Engine.Executor().ExecuteReaderAsync(
+                    connStr, "SELECT * FROM leaf_it_types ORDER BY id", Db.TimeoutSeconds, CancellationToken.None);
+                try
+                {
+                    var columns = reader.GetColumnSchema().ToArray();
+                    var cells = columns.Select(_ => new StringBuilder()).ToArray();
+
+                    while (reader.Read())
+                    {
+                        var id = Format.Value(reader.GetNullableObject(0));
+                        for (var i = 1; i < columns.Length; i++)
+                        {
+                            cells[i].AppendLine(
+                                $"  {id}: {TryText(() => Format.Typed(reader.GetNullableObject(i)))}" +
+                                $" | str {Try(() => reader.GetNullableString(i))}" +
+                                $" | int {Try(() => reader.GetNullableInt(i))}" +
+                                $" | date {Try(() => reader.GetNullableDateTime(i))}" +
+                                $" | bool {Try(() => reader.GetNullableCoercibleBoolean(i))}" +
+                                $" | guid {Try(() => reader.GetNullableCoercibleGuid(i))}");
+                        }
+                    }
+
+                    for (var i = 1; i < columns.Length; i++)
+                    {
+                        var c = columns[i];
+                        output.AppendLine($"{c.ColumnName} | {c.DataTypeName} | {c.DataType?.FullName} | {Model.Schema.SqlFieldType.LeafDataType(c)}");
+                        output.Append(cells[i]);
+                    }
+                }
+                finally
+                {
+                    await reader.CloseAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                output.AppendLine(Format.Error(ex));
+            }
+
+            Snapshot.Match($"{Engine.Name}.ColumnTypes", output.ToString());
+        }
+
+        static readonly (string Label, string Column, object Value)[] ParameterProbes =
+        {
+            ("Guid", "p_guid", Guid.Parse("6f9619ff-8b86-d011-b42d-00c04fc964ff")),
+            ("Boolean", "p_bool", true),
+            ("DateTime", "p_datetime", new DateTime(2001, 2, 3, 4, 5, 6)),
+            ("DateTime, date column", "p_date", new DateTime(2001, 2, 3)),
+            ("String", "p_string", "abc"),
+            ("Int32", "p_int", 42),
+            ("Decimal", "p_decimal", 12.345m),
+            ("Double", "p_double", 1.5),
+        };
+
+        /// <summary>
+        /// How each .NET parameter type Leaf may send is bound: whether it matches the seeded
+        /// row of the same type, and what the server echoes back. Leaf sends Guid (query id),
+        /// Boolean (IsIdentified/IsResearch/IsQI) and DateTime (dataset date bounds).
+        /// </summary>
+        [SkippableFact]
+        public async Task Parameters()
+        {
+            var connStr = ConnectionString;
+            var param = Engine.Dialect().ToSqlParamName("v");
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: parameters named as ISqlDialect.ToSqlParamName does ({param})");
+
+            foreach (var (label, column, value) in ParameterProbes)
+            {
+                output.AppendLine($"{label} {Format.Value(value)}");
+                var parameters = new[] { new QueryParameter("v", value) };
+
+                var filter = $"SELECT COUNT(*) AS n FROM leaf_it_params WHERE {column} = {param}";
+                output.AppendLine($"  rows where {column} = {param}: {await Scalar(connStr, filter, parameters)}");
+
+                var echo = $"SELECT {param} AS v{Engine.FromDual}";
+                output.AppendLine($"  echo: {await Scalar(connStr, echo, parameters)}");
+            }
+
+            Snapshot.Match($"{Engine.Name}.Parameters", output.ToString());
+        }
+
+        // The demographics query a site might configure, against Seed/*.sql's leaf_it_person.
+        const string PersonQuery =
+            "SELECT person_id AS personId, postal_code AS addressPostalCode, state AS addressState, " +
+            "ethnicity, gender, language, marital_status AS maritalStatus, race, religion, " +
+            "is_married AS marriedBoolean, is_hispanic AS hispanicBoolean, is_deceased AS deceasedBoolean, " +
+            "birth_date AS birthDate, death_date AS deceasedDateTime, name, mrn " +
+            "FROM leaf_it_person";
+
+        /// <summary>
+        /// The full demographics path for a cached cohort: the engine's cohort preparer builds a
+        /// temp table, DemographicSqlCompiler builds the query, and DemographicsExecutor runs it,
+        /// validates the result schema and reads every row.
+        /// </summary>
+        [SkippableFact]
+        public async Task Demographics()
+        {
+            var connStr = ConnectionString;
+            var preparer = Engine.Preparer(new FakeCohortFetcher(), Engine.Dialect(), CompilerOptions());
+            var output = await RunDemographics(connStr, preparer);
+            Snapshot.Match($"{Engine.Name}.Demographics", output);
+        }
+
+        protected static IOptions<CompilerOptions> CompilerOptions() =>
+            Options.Create(new CompilerOptions { AppDb = "LeafDB", FieldPersonId = "personId" });
+
+        protected async Task<string> RunDemographics(string connStr, ICachedCohortPreparer preparer)
+        {
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: demographics for cohort P1 (exported), P2, P3 (exported, all NULL); P4 not in cohort");
+            var log = new CapturingLogger<DemographicsExecutor>();
+
+            try
+            {
+                var compiler = new DemographicSqlCompiler(new ContextParametersOnly(), preparer);
+                var context = new DemographicCompilerContext
+                {
+                    QueryContext = new QueryContext { QueryId = TestCohort.QueryId, Pepper = TestCohort.Pepper },
+                    DemographicQuery = new DemographicQuery { SqlStatement = PersonQuery }
+                };
+                var execution = await compiler.BuildDemographicSql(context, restrictPhi: false);
+
+                var executor = new DemographicsExecutor(
+                    new IdentifiedUser(),
+                    Engine.Executor(),
+                    log,
+                    Options.Create(new ClinDbOptions { ConnectionString = connStr, DefaultTimeout = Db.TimeoutSeconds }),
+                    Options.Create(new DeidentificationOptions()));
+                var result = await executor.ExecuteDemographicsAsync(execution, CancellationToken.None);
+
+                output.AppendLine($"exported: {string.Join(", ", result.Exported.Select(p => p.PersonId).OrderBy(p => p))}");
+                foreach (var p in result.Cohort.OrderBy(p => p.PersonId))
+                {
+                    output.AppendLine(
+                        $"{p.PersonId}: postal {Format.Value(p.AddressPostalCode)}, state {Format.Value(p.AddressState)}, " +
+                        $"ethnicity {Format.Value(p.Ethnicity)}, gender {Format.Value(p.Gender)}, language {Format.Value(p.Language)}, " +
+                        $"marital {Format.Value(p.MaritalStatus)}, race {Format.Value(p.Race)}, religion {Format.Value(p.Religion)}, " +
+                        $"married {Format.Value(p.IsMarried)}, hispanic {Format.Value(p.IsHispanic)}, deceased {Format.Value(p.IsDeceased)}, " +
+                        $"birth {Format.Value(p.BirthDate)}, death {Format.Value(p.DeceasedDateTime)}, " +
+                        $"name {Format.Value(p.Name)}, mrn {Format.Value(p.Mrn)}");
+                }
+            }
+            catch (Exception ex)
+            {
+                output.AppendLine(Format.Error(ex));
+            }
+
+            foreach (var message in log.Messages)
+            {
+                output.AppendLine($"log {message}");
+            }
+            return output.ToString();
+        }
+
+        async Task<string> Scalar(string connStr, string sql, QueryParameter[] parameters)
+        {
+            try
+            {
+                var reader = await Engine.Executor().ExecuteReaderAsync(connStr, sql, Db.TimeoutSeconds, CancellationToken.None, parameters);
+                try
+                {
+                    return reader.Read() ? Format.Typed(reader.GetNullableObject(0)) : "no rows";
+                }
+                finally
+                {
+                    await reader.CloseAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                return Format.Error(ex);
+            }
+        }
+
+        static string Try<T>(Func<T> read) => TryText(() => Format.Value(read()));
+
+        static string TryText(Func<string> read)
+        {
+            try
+            {
+                return read();
+            }
+            catch (Exception ex)
+            {
+                return Format.ErrorType(ex);
+            }
+        }
+    }
+
+    public sealed class SqlServerClinical : ClinicalDbTests
+    {
+        protected override EngineProfile Engine => Engines.SqlServer;
+
+        /// <summary>
+        /// Demographics with CompilerOptions.SharedDbServer: the cohort is read straight from
+        /// LeafDB.app.Cohort (seeded by Seed/leafdb.sql) instead of a temp table.
+        /// </summary>
+        [SkippableFact]
+        public async Task DemographicsSharedServer()
+        {
+            var connStr = ConnectionString;
+            Db.ConnectionString(Db.LeafDb); // needs LeafDB on the same server
+            var preparer = new SharedSqlServerCachedCohortPreparer(new FakeCohortFetcher(), Engine.Dialect(), CompilerOptions());
+            var output = await RunDemographics(connStr, preparer);
+            Snapshot.Match($"{Engine.Name}.DemographicsSharedServer", output);
+        }
+    }
+
+    public sealed class PostgreSqlClinical : ClinicalDbTests
+    {
+        protected override EngineProfile Engine => Engines.PostgreSql;
+    }
+
+    public sealed class MySqlClinical : ClinicalDbTests
+    {
+        protected override EngineProfile Engine => Engines.MySql;
+    }
+
+    public sealed class MariaDbClinical : ClinicalDbTests
+    {
+        protected override EngineProfile Engine => Engines.MariaDb;
+    }
+
+    public sealed class OracleClinical : ClinicalDbTests
+    {
+        protected override EngineProfile Engine => Engines.Oracle;
+    }
+}

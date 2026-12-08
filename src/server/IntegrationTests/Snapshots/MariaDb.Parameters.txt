@@ -1,0 +1,25 @@
+# MariaDb: parameters named as ISqlDialect.ToSqlParamName does (@v)
+Guid 6f9619ff-8b86-d011-b42d-00c04fc964ff
+  rows where p_guid = @v: Int64 1
+  echo: String "6f9619ff-8b86-d011-b42d-00c04fc964ff"
+Boolean True
+  rows where p_bool = @v: Int64 1
+  echo: Int32 1
+DateTime 2001-02-03 04:05:06 (Unspecified)
+  rows where p_datetime = @v: Int64 1
+  echo: DateTime 2001-02-03 04:05:06 (Unspecified)
+DateTime, date column 2001-02-03 00:00:00 (Unspecified)
+  rows where p_date = @v: Int64 1
+  echo: DateTime 2001-02-03 00:00:00 (Unspecified)
+String "abc"
+  rows where p_string = @v: Int64 1
+  echo: String "abc"
+Int32 42
+  rows where p_int = @v: Int64 1
+  echo: Int32 42
+Decimal 12.345
+  rows where p_decimal = @v: Int64 1
+  echo: Decimal 12.345
+Double 1.5
+  rows where p_double = @v: Int64 1
+  echo: Decimal 1.5

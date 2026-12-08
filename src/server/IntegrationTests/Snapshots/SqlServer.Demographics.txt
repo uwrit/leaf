@@ -1,0 +1,2 @@
+# SqlServer: demographics for cohort P1 (exported), P2, P3 (exported, all NULL); P4 not in cohort
+error SqlException: Incorrect syntax near 'QueryId'.

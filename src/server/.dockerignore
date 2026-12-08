@@ -2,3 +2,4 @@
 **/obj/
 out/
 .vs
+IntegrationTests/

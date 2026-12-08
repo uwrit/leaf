@@ -4,3 +4,8 @@ docs/* linguist-documentation
 # Dependabot rewrites this file with LF endings; store it as LF so its PRs
 # show only real changes instead of a whole-file line-ending rewrite.
 src/ui-client/package-lock.json text eol=lf
+
+# Integration test files are read by Linux containers and compared byte for byte.
+src/server/IntegrationTests/*.sh text eol=lf
+src/server/IntegrationTests/Seed/* text eol=lf
+src/server/IntegrationTests/Snapshots/* text eol=lf
