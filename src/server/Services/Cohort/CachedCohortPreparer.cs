@@ -142,7 +142,7 @@ namespace Services.Cohort
             output.Append(@$"CREATE TABLE #{TempTableName} (
                 {FieldPersonId} {dialect.ToSqlType(ColumnType.String)},
                 {FieldExported} {dialect.ToSqlType(ColumnType.Boolean)},
-                {FieldSalt}     {dialect.ToSqlType(ColumnType.Guid)}
+                {FieldSalt}     {dialect.ToSqlType(ColumnType.Guid)},
                 {FieldQueryId}  {dialect.ToSqlType(ColumnType.Guid)});"
             );
             output.AppendLine();

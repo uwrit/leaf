@@ -47,7 +47,6 @@ Then commit the changed snapshots with the change that caused them, so the diff 
 
 These snapshots record the drivers Leaf uses today. They include some existing problems; each one is kept as-is so later fixes show up as deliberate snapshot changes:
 
-- **SQL Server, `SharedDbServer` off:** the demographics query fails with `Incorrect syntax near 'QueryId'`. `SqlServerCachedCohortPreparer` is missing a comma in its temp-table definition. The `SharedDbServer` path (`DemographicsSharedServer`) works.
 - **PostgreSQL:** `DateTime` parameters are sent as `date`, so their time of day is dropped (`rows where p_datetime = :v: 0`).
 - **MySQL and MariaDB:** MySql.Data reports no `DataTypeName`, so Leaf's schema checks use the .NET type of each column. A driver that reports type names would go through a different mapping.
 - **Oracle:** System.Data.OracleClient needs Oracle's native client (`oci`), which isn't available on Linux or macOS, so every Oracle test records `DllNotFoundException`. Its behavior on Windows with the Oracle client installed is not tested here.
