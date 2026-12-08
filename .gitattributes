@@ -1,3 +1,6 @@
 src/db/* linguist-vendored
 docs/* linguist-documentation
 
+# Dependabot rewrites this file with LF endings; store it as LF so its PRs
+# show only real changes instead of a whole-file line-ending rewrite.
+src/ui-client/package-lock.json text eol=lf
