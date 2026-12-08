@@ -26,7 +26,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '8.0.x'
+          global-json-file: global.json
 
       - name: Restore
         run: dotnet restore Leaf.sln
@@ -45,6 +45,22 @@ jobs:
             echo "::error::Vulnerable NuGet packages found (see log above)"
             exit 1
           fi
+
+  server-image:
+    name: Server Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: docker build -t leaf_api src/server
+
+      # containerize_leaf.sh mounts src/server into the container, so the leaf user
+      # must keep UID 1000 to write build output on typical Linux hosts.
+      - name: Check leaf user UID
+        run: test "$(docker run --rm leaf_api id -u)" = "1000"
 
   ui:
     name: UI client (React)

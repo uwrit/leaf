@@ -12,6 +12,7 @@ using System.IO;
 using System.Security.Cryptography.X509Certificates;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -27,7 +28,7 @@ namespace API.Options
         public static IServiceCollection ConfigureLeafOptions(
             this IServiceCollection services,
             IConfiguration configuration,
-            IHostingEnvironment environment)
+            IWebHostEnvironment environment)
         {
             // Leaf Version
             services.Configure<LeafVersionOptions>(opts =>
