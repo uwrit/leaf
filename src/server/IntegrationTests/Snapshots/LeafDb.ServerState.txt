@@ -1,0 +1,5 @@
+# app.sp_GetServerStateAndNotifications (multiple result sets)
+isUp True
+downtime message null
+notifications 0
+db version 3.11.2

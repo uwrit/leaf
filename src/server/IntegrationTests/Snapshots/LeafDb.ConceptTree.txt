@@ -1,0 +1,14 @@
+# app.sp_GetRootConcepts
+concept c0ffee00-0000-0000-0000-000000000001 urn:leaf:concept:it:root parent null root c0ffee00-0000-0000-0000-000000000001, "Integration Test Root" / "Had an integration test root", count 4, isParent True, numeric False, encounter False, event False, from "dbo.leaf_it_person", where null, specialization groups 0
+# app.sp_GetChildConceptsByParentId
+concept c0ffee00-0000-0000-0000-000000000002 urn:leaf:concept:it:child parent c0ffee00-0000-0000-0000-000000000001 root c0ffee00-0000-0000-0000-000000000001, "Female (test)" / "Are female", count 2, isParent False, numeric False, encounter False, event False, from "dbo.leaf_it_person", where "@.gender = 'female'", specialization groups 0
+# app.sp_GetConceptById
+concept c0ffee00-0000-0000-0000-000000000002 urn:leaf:concept:it:child parent c0ffee00-0000-0000-0000-000000000001 root c0ffee00-0000-0000-0000-000000000001, "Female (test)" / "Are female", count 2, isParent False, numeric False, encounter False, event False, from "dbo.leaf_it_person", where "@.gender = 'female'", specialization groups 0
+# app.sp_GetConceptsByIds (app.ResourceIdTable parameter)
+concept c0ffee00-0000-0000-0000-000000000001 urn:leaf:concept:it:root parent null root c0ffee00-0000-0000-0000-000000000001, "Integration Test Root" / "Had an integration test root", count 4, isParent True, numeric False, encounter False, event False, from "dbo.leaf_it_person", where null, specialization groups 0
+concept c0ffee00-0000-0000-0000-000000000002 urn:leaf:concept:it:child parent c0ffee00-0000-0000-0000-000000000001 root c0ffee00-0000-0000-0000-000000000001, "Female (test)" / "Are female", count 2, isParent False, numeric False, encounter False, event False, from "dbo.leaf_it_person", where "@.gender = 'female'", specialization groups 0
+# app.sp_GetConceptsByUIds (app.ResourceUniversalIdTable parameter)
+concept c0ffee00-0000-0000-0000-000000000002 urn:leaf:concept:it:child parent c0ffee00-0000-0000-0000-000000000001 root c0ffee00-0000-0000-0000-000000000001, "Female (test)" / "Are female", count 2, isParent False, numeric False, encounter False, event False, from "dbo.leaf_it_person", where "@.gender = 'female'", specialization groups 0
+# app.sp_GetParentConceptsByChildIds (app.ResourceIdTable parameter)
+concept c0ffee00-0000-0000-0000-000000000001 urn:leaf:concept:it:root parent null root c0ffee00-0000-0000-0000-000000000001, "Integration Test Root" / "Had an integration test root", count 4, isParent True, numeric False, encounter False, event False, from "dbo.leaf_it_person", where null, specialization groups 0
+concept c0ffee00-0000-0000-0000-000000000002 urn:leaf:concept:it:child parent c0ffee00-0000-0000-0000-000000000001 root c0ffee00-0000-0000-0000-000000000001, "Female (test)" / "Are female", count 2, isParent False, numeric False, encounter False, event False, from "dbo.leaf_it_person", where "@.gender = 'female'", specialization groups 0

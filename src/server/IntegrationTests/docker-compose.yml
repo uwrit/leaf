@@ -1,0 +1,91 @@
+# Throwaway databases for the integration tests (local runs and CI).
+# Start and seed: src/server/IntegrationTests/setup.sh
+# Stop:           docker compose -f src/server/IntegrationTests/docker-compose.yml down -v
+#
+# The passwords below are for these local test containers only.
+# Host ports are offset from the defaults to avoid clashing with local servers.
+
+name: leaf-integration-tests
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Leaf_IT_Passw0rd"
+    volumes:
+      - ./Seed:/seed:ro
+      - ../../db/build:/leafdb:ro
+    ports:
+      - "14330:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: leaf
+      POSTGRES_PASSWORD: "Leaf_IT_Passw0rd"
+      POSTGRES_DB: leaf_it
+    volumes:
+      - ./Seed:/seed:ro
+    ports:
+      - "54320:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leaf -d leaf_it -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: "Leaf_IT_Passw0rd"
+      MYSQL_DATABASE: leaf_it
+    volumes:
+      - ./Seed:/seed:ro
+    ports:
+      - "33306:3306"
+    healthcheck:
+      # TCP query, so it only passes once the real server (not the init server) is up
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -e 'SELECT 1' leaf_it"]
+      interval: 3s
+      timeout: 3s
+      retries: 80
+
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: "Leaf_IT_Passw0rd"
+      MARIADB_DATABASE: leaf_it
+    volumes:
+      - ./Seed:/seed:ro
+    ports:
+      - "33307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 3s
+      retries: 80
+
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_PASSWORD: "Leaf_IT_Passw0rd"
+      APP_USER: leaf
+      APP_USER_PASSWORD: "Leaf_IT_Passw0rd"
+    volumes:
+      - ./Seed:/seed:ro
+    ports:
+      - "15210:1521"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 5s
+      timeout: 5s
+      retries: 80
+      start_period: 20s

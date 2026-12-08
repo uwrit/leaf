@@ -1,0 +1,4 @@
+# Oracle: SELECT * FROM leaf_it_types (row 1 has values, row 2 is all NULL)
+# column | DataTypeName | .NET DataType | Leaf type
+#   row: GetNullableObject | GetNullableString | GetNullableInt | GetNullableDateTime | GetNullableCoercibleBoolean | GetNullableCoercibleGuid
+error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.

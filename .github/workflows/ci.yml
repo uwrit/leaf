@@ -46,6 +46,39 @@ jobs:
             exit 1
           fi
 
+  db-integration:
+    name: Database integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Starts SQL Server, PostgreSQL, MySQL, MariaDB and Oracle in Docker, loads the
+      # test data, builds LeafDB from src/db/build, and exports the LEAF_IT_* variables.
+      - name: Start and seed databases
+        run: src/server/IntegrationTests/setup.sh
+
+      # LEAF_IT_REQUIRE_ALL makes a missing database fail the run instead of skipping.
+      - name: Run integration tests
+        working-directory: src/server
+        env:
+          LEAF_IT_REQUIRE_ALL: "1"
+        run: dotnet test IntegrationTests/IntegrationTests.csproj --configuration Release
+
+      # On a snapshot mismatch, the actual output is saved as *.received.txt.
+      - name: Upload snapshot differences
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-differences
+          path: src/server/IntegrationTests/Snapshots/*.received.txt
+          if-no-files-found: ignore
+
   server-image:
     name: Server Docker image
     runs-on: ubuntu-latest

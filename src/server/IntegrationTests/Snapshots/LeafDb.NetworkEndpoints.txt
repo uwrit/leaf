@@ -1,0 +1,14 @@
+# network.sp_GetIdentity
+identity "University of Example" ("UE"), patients 2200000, lat 47.6062, lng 122.3321, colors "rgb(75, 46, 131)" "rgb(183, 165, 122)"
+# adm.sp_CreateEndpoint
+endpoint id>0 True, "Integration Test Partner", https://leaf.partner.example.org/, "urn:leaf:iss:partner.example.org", "IT-KEY-1", cert 0x3082010AFF007F, interrogator True, responder False, created kind Unspecified, updated>=created True
+# adm.sp_UpdateEndpoint
+endpoint id>0 True, "Integration Test Partner (renamed)", https://leaf.partner.example.org/, "urn:leaf:iss:partner.example.org", "IT-KEY-1", cert 0x3082010AFF007F, interrogator True, responder True, created kind Unspecified, updated>=created True
+# network.sp_GetEndpoints
+endpoint id>0 True, "Integration Test Partner (renamed)", https://leaf.partner.example.org/, "urn:leaf:iss:partner.example.org", "IT-KEY-1", cert 0x3082010AFF007F, interrogator True, responder True, created kind Unspecified, updated>=created True
+# network.sp_GetIdentityEndpoints (multiple result sets)
+identity "University of Example" ("UE"), patients 2200000, lat 47.6062, lng 122.3321, colors "rgb(75, 46, 131)" "rgb(183, 165, 122)"
+endpoint id>0 True, "Integration Test Partner (renamed)", https://leaf.partner.example.org/, "urn:leaf:iss:partner.example.org", "IT-KEY-1", cert 0x3082010AFF007F, interrogator True, responder True, created kind Unspecified, updated>=created True
+# adm.sp_DeleteEndpoint
+endpoint id>0 True, "Integration Test Partner (renamed)", https://leaf.partner.example.org/, "urn:leaf:iss:partner.example.org", "IT-KEY-1", cert 0x3082010AFF007F, interrogator True, responder True, created kind Unspecified, updated>=created True
+remaining with that id: 0
