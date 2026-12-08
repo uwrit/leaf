@@ -1,2 +1,5 @@
 # SqlServer: demographics for cohort P1 (exported), P2, P3 (exported, all NULL); P4 not in cohort
-error SqlException: Incorrect syntax near 'QueryId'.
+exported: P1, P3
+P1: postal "98101", state "WA", ethnicity "Not Hispanic", gender "female", language "English", marital "Married", race "White", religion "None", married True, hispanic False, deceased False, birth 1970-01-15 00:00:00 (Unspecified), death null, name "Alice Example", mrn "MRN001"
+P2: postal "98102", state "WA", ethnicity "Hispanic", gender "male", language "Spanish", marital "Single", race "Other", religion "Unknown", married False, hispanic True, deceased True, birth 1950-06-30 00:00:00 (Unspecified), death 2020-03-04 05:06:07 (Unspecified), name "Bob Example", mrn "MRN002"
+P3: postal "Unknown", state "Unknown", ethnicity "Unknown", gender "Unknown", language "Unknown", marital "Unknown", race "Unknown", religion "Unknown", married null, hispanic null, deceased null, birth null, death null, name "Unknown", mrn "Unknown"
