@@ -1,0 +1,51 @@
+# Dependabot configuration
+#
+# Security updates only, one grouped pull request per ecosystem:
+# - `open-pull-requests-limit: 0` turns off routine version updates. Those
+#   are done deliberately in the dependency upgrade phases instead.
+#   Security updates are not affected by this limit.
+# - Each `groups` entry with `applies-to: security-updates` collects all
+#   available security fixes for that ecosystem into a single PR, instead
+#   of one PR per vulnerable package.
+#
+# To turn on version updates later, raise open-pull-requests-limit and add
+# a group with `applies-to: version-updates`.
+# Docs: https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/customizing-dependabot-security-prs
+
+version: 2
+updates:
+  # React UI (src/ui-client/package.json + package-lock.json)
+  - package-ecosystem: "npm"
+    directory: "/src/ui-client"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    groups:
+      ui-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  # .NET API (src/server/Leaf.sln and its projects)
+  - package-ecosystem: "nuget"
+    directory: "/src/server"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    groups:
+      server-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  # GitHub Actions used by .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
