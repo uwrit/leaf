@@ -5,8 +5,9 @@
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 using System;
 using System.IO;
-using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Serilog;
 using Serilog.Events;
 using Serilog.Formatting.Json;
@@ -26,10 +27,11 @@ namespace API
                     formatter: new JsonFormatter(),
                     restrictedToMinimumLevel: LogEventLevel.Information
                 )
-                .WriteTo.RollingFile(
+                .WriteTo.File(
                     formatter: new JsonFormatter(),
-                    pathFormat: Path.Combine(Environment.GetEnvironmentVariable(Config.Logging.Directory), Config.Logging.FileTemplate),
+                    path: Path.Combine(Environment.GetEnvironmentVariable(Config.Logging.Directory), Config.Logging.FileTemplate),
                     restrictedToMinimumLevel: LogEventLevel.Information,
+                    rollingInterval: RollingInterval.Day,
                     retainedFileCountLimit: null,
                     flushToDiskInterval: TimeSpan.FromSeconds(1))
                 .CreateLogger();
@@ -37,7 +39,7 @@ namespace API
             try
             {
                 Log.Information("Starting Leaf's API v{Version}", Config.Version);
-                CreateWebHostBuilder(args).Build().Run();
+                CreateHostBuilder(args).Build().Run();
                 return 0;
             }
             catch (Exception ex)
@@ -51,9 +53,21 @@ namespace API
             }
         }
 
-        public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
-            WebHost.CreateDefaultBuilder(args)
-                .UseStartup<Startup>()
-                .UseSerilog();
+        public static IHostBuilder CreateHostBuilder(string[] args) =>
+            Host.CreateDefaultBuilder(args)
+                .UseSerilog()
+                // Keep the behavior of the WebHost this replaced: validate DI scopes only in
+                // Development, and don't try to construct every registered service at startup.
+                .UseDefaultServiceProvider((context, options) =>
+                {
+                    options.ValidateScopes = context.HostingEnvironment.IsDevelopment();
+                    options.ValidateOnBuild = false;
+                })
+                // WebHost ignored unhandled exceptions in background services; the generic host's
+                // default is to stop the whole API. Keep the old behavior so a failing background
+                // sync job (e.g. certificate refresh) can't take Leaf offline.
+                .ConfigureServices(services => services.Configure<HostOptions>(options =>
+                    options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore))
+                .ConfigureWebHostDefaults(web => web.UseStartup<Startup>());
     }
 }

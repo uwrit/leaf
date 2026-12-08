@@ -54,7 +54,7 @@ namespace API.Options
     {
         public static IServiceCollection RegisterLeafServices(
             this IServiceCollection services,
-            Microsoft.AspNetCore.Hosting.IHostingEnvironment environment)
+            IWebHostEnvironment environment)
         {
             services.AddHttpContextAccessor();
 
