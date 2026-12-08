@@ -228,7 +228,3 @@
     border-left-color: rgb(28,168,221);
     color: black;
 }
-
-.sidebar-subroute:nth-last-child() {
-    border-bottom: none;
-}

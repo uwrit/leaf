@@ -27,6 +27,7 @@ import AdminState from '../../models/state/AdminState';
 import UserSearchBox from '../../components/MyLeafModal/UserQueriesTable/UserSearchBox';
 import { FiUsers } from 'react-icons/fi';
 import './MyLeafModal.css';
+import { publicUrl } from '../../utils/publicUrl';
 
 interface StateProps {
     adminState?: AdminState;
@@ -84,7 +85,7 @@ class MyLeafModal extends React.PureComponent<Props> {
                         {imports.redCap.enabled && 
                         <NavItem>
                             <NavLink active={tab === MyLeafTabType.REDCapImport} onClick={this.handleTabClick.bind(null, MyLeafTabType.REDCapImport)}>
-                                <img alt='redcap-logo' className='header-icon-redcap' src={`${process.env.PUBLIC_URL}/images/logos/apps/redcap.png`}/>
+                                <img alt='redcap-logo' className='header-icon-redcap' src={publicUrl('/images/logos/apps/redcap.png')}/>
                                 My REDCap Imports
                             </NavLink>
                         </NavItem>

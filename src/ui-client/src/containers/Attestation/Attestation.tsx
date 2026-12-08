@@ -26,6 +26,7 @@ import StandardAttestationConfirmation from '../../components/Attestation/Standa
 import { ServerState } from '../../models/state/ServerState';
 import { IoMdConstruct } from 'react-icons/io';
 import './Attestation.css';
+import { publicUrl } from '../../utils/publicUrl';
 
 interface DispatchProps {
     dispatch: any;
@@ -149,17 +150,17 @@ class Attestation extends React.PureComponent<Props, State> {
 
                     {/* Top logo row (Leaf, ITHS, CD2H) */}
                     <div className={`${c}-leaf-logo-wrapper`}>
-                        <img alt='leaf-logo' className={`${c}-leaf-logo`} src={process.env.PUBLIC_URL + '/images/logos/apps/leaf.svg'} />
+                        <img alt='leaf-logo' className={`${c}-leaf-logo`} src={publicUrl('/images/logos/apps/leaf.svg')} />
                         <div className={`${c}-title`}>
                             leaf
                             <span className={`${c}-leaf-version`}>v{pkg.version}</span>
                         </div>
                     </div>
                     <div className={`${c}-iths-logo-wrapper`}>
-                        <img alt='iths-logo' className={`${c}-iths-logo`} src={process.env.PUBLIC_URL + '/images/logos/orgs/iths.png'} />
+                        <img alt='iths-logo' className={`${c}-iths-logo`} src={publicUrl('/images/logos/orgs/iths.png')} />
                     </div>
                     <div className={`${c}-cd2h-logo-wrapper`}>
-                        <img alt='cd2h-logo' className={`${c}-cd2h-logo`} src={process.env.PUBLIC_URL + '/images/logos/orgs/cd2h.png'} />
+                        <img alt='cd2h-logo' className={`${c}-cd2h-logo`} src={publicUrl('/images/logos/orgs/cd2h.png')} />
                     </div>
 
                     {/* Optional instance logo row */}
@@ -169,7 +170,7 @@ class Attestation extends React.PureComponent<Props, State> {
                         config.attestation.credits.logos.map(l => {
                             return (
                                 <div key={l} className={`${c}-custom-credits-logo-wrapper`}>
-                                    <img alt={`'${l}' not found`} className={`${c}-custom-logo`} src={process.env.PUBLIC_URL + l} />
+                                    <img alt={`'${l}' not found`} className={`${c}-custom-logo`} src={publicUrl(l)} />
                                 </div>
                             );
                         })

@@ -62,6 +62,31 @@ jobs:
       - name: Check leaf user UID
         run: test "$(docker run --rm leaf_api id -u)" = "1000"
 
+  ui-image:
+    name: UI Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build image
+        run: docker build -t leaf_ui src/ui-client
+
+      # The image runs the Vite dev server; it must answer from outside the container.
+      - name: Check dev server responds
+        run: |
+          docker run -d --name leaf_ui -p 3000:3000 leaf_ui
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/ | grep -q 'id="root"'; then
+              echo "UI dev server is up"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs leaf_ui
+          exit 1
+
   ui:
     name: UI client (React)
     runs-on: ubuntu-latest
@@ -75,19 +100,22 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
           cache-dependency-path: src/ui-client/package-lock.json
 
       - name: Install
         run: npm ci
 
-      # GitHub Actions sets CI=true, so react-scripts treats build warnings as errors.
+      - name: Lint
+        run: npm run lint
+
+      # Type-checks with tsc, then builds with Vite.
       - name: Build
         run: npm run build
 
       # Fails the job if a package shipped to browsers has a known advisory.
-      # Dev/build tooling is excluded: most of those findings are in Create React App
-      # and go away when the UI moves to Vite (dependency upgrade plan, Phase 4).
+      # Dev/build tooling advisories are handled by Dependabot's grouped
+      # security PRs instead of blocking unrelated changes.
       - name: Audit runtime dependencies
         run: npm audit --omit=dev

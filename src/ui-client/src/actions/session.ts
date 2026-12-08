@@ -34,6 +34,7 @@ import { setImportOptions } from './dataImport';
 import { ImportOptionsDTO } from '../models/state/Import';
 import { getIdToken, receiveIdToken, failureIdToken, setServerState } from './auth';
 import { getRoutes } from '../config/routes';
+import { hardReload } from '../utils/browser';
 
 export const SUBMIT_ATTESTATION = 'SUBMIT_ATTESTATION';
 export const ERROR_ATTESTATION = 'ERROR_ATTESTATION';
@@ -285,7 +286,7 @@ export const logout = () => {
          * which should get caught by the IdP to force a re-login.
          */
         else {
-            window.location.reload(true);
+            hardReload();
         }
     };
 }

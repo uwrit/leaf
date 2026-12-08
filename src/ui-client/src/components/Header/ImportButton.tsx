@@ -11,6 +11,7 @@ import { FiUploadCloud, FiUsers } from 'react-icons/fi';
 import { FaChevronDown } from 'react-icons/fa';
 import { toggleImportRedcapModal } from '../../actions/dataImport';
 import ImportState from '../../models/state/Import';
+import { publicUrl } from '../../utils/publicUrl';
 
 interface Props {
     dispatch: any;
@@ -38,7 +39,7 @@ export default class ImportButton extends React.PureComponent<Props> {
                         {/* REDCap */}
                         {redCap.enabled && 
                         <div className={`${c}-option`} onClick={this.handleRedcapImportClick}>
-                            <img alt='redcap-logo' className={`${c}-icon-redcap`} src={`${process.env.PUBLIC_URL}/images/logos/apps/redcap.png`}/>
+                            <img alt='redcap-logo' className={`${c}-icon-redcap`} src={publicUrl('/images/logos/apps/redcap.png')}/>
                             <span>REDCap Project</span>
                         </div>
                         }

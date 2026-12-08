@@ -231,8 +231,9 @@ const downloadCsv = (content: string, fileName: string) => {
     const a = document.createElement('a');
 
      // IE10
-    if (navigator.msSaveBlob) {
-        navigator.msSaveBlob(packageCsv(content), fileName);
+    const ieNavigator = navigator as Navigator & { msSaveBlob?: (blob: Blob, name: string) => boolean };
+    if (ieNavigator.msSaveBlob) {
+        ieNavigator.msSaveBlob(packageCsv(content), fileName);
     } else if (URL && 'download' in a) { 
         a.href = URL.createObjectURL(packageCsv(content));
         a.setAttribute('download', fileName);

@@ -141,7 +141,7 @@ class Timelines extends React.Component<Props, State> {
                                             </span>}
                                     subComponent={(
                                         <div>
-                                            <span className="clickable" onClick={this.toggleShowConcepts.bind(null, true)}>
+                                            <span className="clickable" onClick={this.toggleShowConcepts}>
                                                 + Add Concepts ({timelines.configuration.panels.size} selected)
                                             </span>
                                         </div>)}

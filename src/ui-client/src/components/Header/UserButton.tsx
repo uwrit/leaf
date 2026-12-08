@@ -13,6 +13,7 @@ import { UserContext } from '../../models/Auth';
 import ImportState from '../../models/state/Import';
 import { MyLeafTabType } from '../../models/state/GeneralUiState';
 import { AuthorizationState } from '../../models/state/AppState';
+import { publicUrl } from '../../utils/publicUrl';
 
 interface Props {
     auth?: AuthorizationState;
@@ -104,7 +105,7 @@ export default class UserButton extends React.PureComponent<Props> {
 
                         {imports.redCap.enabled && 
                         <div className={`${c}-option`} onClick={myLeafModalToggleHandler.bind(null, MyLeafTabType.REDCapImport)}>
-                            <img alt='redcap-logo' className={`${c}-icon-redcap`} src={`${process.env.PUBLIC_URL}/images/logos/apps/redcap.png`}/>
+                            <img alt='redcap-logo' className={`${c}-icon-redcap`} src={publicUrl('/images/logos/apps/redcap.png')}/>
                             <span>REDCap Imports</span>
                         </div>
                         }

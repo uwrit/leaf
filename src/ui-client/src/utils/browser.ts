@@ -8,6 +8,15 @@
 // Adapted from https://stackoverflow.com/questions/12489546/how-to-get-browsers-name-client-side
 import { Browser, BrowserType } from "../models/state/GeneralUiState";
 
+/**
+ * Reloads the page, asking the browser to bypass its cache. `true` is
+ * Firefox's non-standard forceGet flag (other browsers ignore it); it is no
+ * longer in TypeScript's DOM types, hence the cast.
+ */
+export const hardReload = (): void => {
+    (window.location as Location & { reload(forceGet?: boolean): void }).reload(true);
+};
+
 export const getBrowser = (): Browser => {
     const nAgt = navigator.userAgent;
     let browserName  =BrowserType.Other;

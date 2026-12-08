@@ -16,7 +16,7 @@ interface State {
     elapsed: number;
 }
 
-let timer: NodeJS.Timer;
+let timer: ReturnType<typeof setInterval>;
 const interval = 100;
 const increment = interval / 1000.0;
 
