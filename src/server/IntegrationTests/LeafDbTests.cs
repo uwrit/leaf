@@ -37,7 +37,7 @@ namespace IntegrationTests
             DefaultTimeout = Db.TimeoutSeconds
         });
 
-        [SkippableFact]
+        [Fact]
         public async Task ServerState()
         {
             var state = await new ServerStateService(AppDb()).GetServerState();
@@ -52,7 +52,7 @@ namespace IntegrationTests
             Snapshot.Match("LeafDb.ServerState", output.ToString());
         }
 
-        [SkippableFact]
+        [Fact]
         public async Task NetworkEndpoints()
         {
             var appDb = AppDb();
@@ -103,7 +103,7 @@ namespace IntegrationTests
             Snapshot.Match("LeafDb.NetworkEndpoints", output.ToString());
         }
 
-        [SkippableFact]
+        [Fact]
         public async Task ConceptTree()
         {
             var reader = new ConceptTreeReader(AppDb(), new IdentifiedUser());

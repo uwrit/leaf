@@ -31,9 +31,11 @@
     <PackageReference Include="Serilog.Extensions.Logging" Version="10.0.0" />
     <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
-    <!-- Keep every Microsoft.IdentityModel.* package on the same version; JwtBearer 10.0.x requires >= 8.19.2. -->
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.19.2" />
-    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.19.2" />
+    <!-- Keep every Microsoft.IdentityModel.* package on the same version: mixed versions fail at run time.
+         JwtBearer only asks for >= 8.19.2, so OpenIdConnect is listed here to lift it (and the rest) too. -->
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.23.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.15" />
   </ItemGroup>
