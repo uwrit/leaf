@@ -35,7 +35,7 @@ namespace IntegrationTests.Support
             {
                 throw new InvalidOperationException($"{envVar} is not set and LEAF_IT_REQUIRE_ALL=1");
             }
-            Skip.If(true, $"{envVar} is not set; run src/server/IntegrationTests/setup.sh");
+            Assert.Skip($"{envVar} is not set; run src/server/IntegrationTests/setup.sh");
             return null;
         }
     }

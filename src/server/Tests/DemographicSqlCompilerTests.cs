@@ -4,6 +4,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 using System;
+using System.Threading.Tasks;
 using Microsoft.Extensions.Options;
 using Model.Authorization;
 using Model.Compiler;
@@ -25,7 +26,7 @@ namespace Tests
         static readonly ICachedCohortPreparer cachedCohortPreparer = new SharedSqlServerCachedCohortPreparer(null, dialect, GetCompilerOptions());
 
         [Fact]
-        public async void Should_Correctly_Represent_Demographic_Shape()
+        public async Task Should_Correctly_Represent_Demographic_Shape()
         {
             var compilerCtx = GetCompilerContext();
             var compiler = new DemographicSqlCompiler(GetSqlCompiler(), cachedCohortPreparer);
@@ -36,7 +37,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Correctly_Reference_AppDb()
+        public async Task Should_Correctly_Reference_AppDb()
         {
             var compilerCtx = GetCompilerContext();
             var compiler = new DemographicSqlCompiler(GetSqlCompiler(), cachedCohortPreparer);
@@ -47,7 +48,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Correctly_Reference_QueryId_Parameter()
+        public async Task Should_Correctly_Reference_QueryId_Parameter()
         {
             var compilerCtx = GetCompilerContext();
             var compiler = new DemographicSqlCompiler(GetSqlCompiler(), cachedCohortPreparer);
@@ -59,7 +60,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Correctly_Restrict_Phi_Fields()
+        public async Task Should_Correctly_Restrict_Phi_Fields()
         {
             var compilerCtx = GetCompilerContext();
             var compiler = new DemographicSqlCompiler(GetSqlCompiler(), cachedCohortPreparer);
@@ -71,7 +72,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Correctly_Include_Phi_Fields()
+        public async Task Should_Correctly_Include_Phi_Fields()
         {
             var compilerCtx = GetCompilerContext();
             var compiler = new DemographicSqlCompiler(GetSqlCompiler(), cachedCohortPreparer);
@@ -83,7 +84,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Omit_Additional_Record_Fields()
+        public async Task Should_Omit_Additional_Record_Fields()
         {
             var compilerCtx = GetCompilerContext();
             var compiler = new DemographicSqlCompiler(GetSqlCompiler(), cachedCohortPreparer);

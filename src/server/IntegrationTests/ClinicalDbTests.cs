@@ -35,7 +35,7 @@ namespace IntegrationTests
         /// What the driver reports for each column type, and what each ILeafDbDataReader
         /// getter Leaf uses returns for it (! marks an exception).
         /// </summary>
-        [SkippableFact]
+        [Fact]
         public async Task ColumnTypes()
         {
             var connStr = ConnectionString;
@@ -105,7 +105,7 @@ namespace IntegrationTests
         /// row of the same type, and what the server echoes back. Leaf sends Guid (query id),
         /// Boolean (IsIdentified/IsResearch/IsQI) and DateTime (dataset date bounds).
         /// </summary>
-        [SkippableFact]
+        [Fact]
         public async Task Parameters()
         {
             var connStr = ConnectionString;
@@ -141,7 +141,7 @@ namespace IntegrationTests
         /// temp table, DemographicSqlCompiler builds the query, and DemographicsExecutor runs it,
         /// validates the result schema and reads every row.
         /// </summary>
-        [SkippableFact]
+        [Fact]
         public async Task Demographics()
         {
             var connStr = ConnectionString;
@@ -244,7 +244,7 @@ namespace IntegrationTests
         /// Demographics with CompilerOptions.SharedDbServer: the cohort is read straight from
         /// LeafDB.app.Cohort (seeded by Seed/leafdb.sql) instead of a temp table.
         /// </summary>
-        [SkippableFact]
+        [Fact]
         public async Task DemographicsSharedServer()
         {
             var connStr = ConnectionString;

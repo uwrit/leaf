@@ -4,6 +4,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 using System;
+using System.Threading.Tasks;
 using Microsoft.Extensions.Options;
 using Model.Authorization;
 using Model.Compiler;
@@ -26,7 +27,7 @@ namespace Tests
         static readonly DatasetSqlCompiler datasetSqlCompiler = new DatasetSqlCompiler(GetSqlCompiler(), dialect, cachedCohortPreparer, opts);
 
         [Fact]
-        public async void Should_Correctly_Represent_Observation_Shape()
+        public async Task Should_Correctly_Represent_Observation_Shape()
         {
             var compilerCtx = GetObservationCompilerContext();
             var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
@@ -35,7 +36,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Correctly_Represent_Encounter_Shape()
+        public async Task Should_Correctly_Represent_Encounter_Shape()
         {
             var compilerCtx = GetEncounterCompilerContext();
             var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
@@ -44,7 +45,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Correctly_Reference_AppDb()
+        public async Task Should_Correctly_Reference_AppDb()
         {
             var compilerCtx = GetEncounterCompilerContext();
             var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
@@ -53,7 +54,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Correctly_Reference_QueryId_Parameter()
+        public async Task Should_Correctly_Reference_QueryId_Parameter()
         {
             var compilerCtx = GetEncounterCompilerContext();
             var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
@@ -63,7 +64,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Observation_Should_Correctly_Reference_LateBound_Parameter()
+        public async Task Observation_Should_Correctly_Reference_LateBound_Parameter()
         {
             var compilerCtx = GetObservationCompilerContext(false, true);
             var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
@@ -73,7 +74,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Encounter_Should_Correctly_Reference_LateBound_Parameter()
+        public async Task Encounter_Should_Correctly_Reference_LateBound_Parameter()
         {
             var compilerCtx = GetEncounterCompilerContext(false, true);
             var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
@@ -83,7 +84,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Should_Throw_If_Sql_Contains_Illegal_Command()
+        public async Task Should_Throw_If_Sql_Contains_Illegal_Command()
         {
             var compilerCtx = GetObservationCompilerContext();
 

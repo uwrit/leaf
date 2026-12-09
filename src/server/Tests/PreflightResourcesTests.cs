@@ -4,6 +4,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 using System;
+using System.Threading.Tasks;
 using Xunit;
 using Model.Compiler;
 using Model.Tagging;
@@ -43,7 +44,7 @@ namespace Tests
         }
 
         [Fact]
-        public async void Concepts_Should_Match_Count_If_Ok()
+        public async Task Concepts_Should_Match_Count_If_Ok()
         {
             var first = new QueryRef { Id = Guid.NewGuid(), UniversalId = QueryUrn.From("urn:leaf:query:d7359679-df0d-4604-a2d9-1d3d04417dc2:123456") };
             var second = new QueryRef { Id = Guid.NewGuid(), UniversalId = QueryUrn.From("urn:leaf:query:d7359668-df0d-4604-a2d9-1d3d04417dc2:563423") };
