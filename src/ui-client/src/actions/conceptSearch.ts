@@ -44,7 +44,7 @@ export const initializeSearchEngine = async (dispatch: any, getState: () => AppS
  * search box.
  */
 export const requestConceptHints = (term: string) => {
-    return async (dispatch: Dispatch, getState: () => AppState) => {
+    return async (dispatch: Dispatch<any>, getState: () => AppState) => {
         const state = getState();
         getHints(state, term).then(
             (response: any) => {
@@ -64,7 +64,7 @@ export const requestConceptHints = (term: string) => {
  * will be displayed for convenience).
  */
 export const requestConceptEquivalentHint = (term: string) => {
-    return async (dispatch: Dispatch, getState: () => AppState) => {
+    return async (dispatch: Dispatch<any>, getState: () => AppState) => {
         const state = getState();
         fetchConceptEquivalentHintFromServer(term, state).then(
             (response: any) => dispatch(setSearchEquivalentHint(term, response.data)),

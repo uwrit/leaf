@@ -7,7 +7,9 @@
 
 import React from 'react';
 
-interface Props {}
+interface Props {
+    children?: React.ReactNode;
+}
 
 interface State {
     hidden: boolean;

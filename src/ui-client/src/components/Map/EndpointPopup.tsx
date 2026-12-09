@@ -5,6 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */ 
 
+import { LatLngTuple } from 'leaflet';
 import React from 'react'
 import CountUp from 'react-countup';
 import { Popup } from 'react-leaflet'
@@ -18,6 +19,8 @@ interface Props {
 }
 
 export default class EndpointPopup extends React.PureComponent<Props> {
+    private position?: LatLngTuple;
+
     public render() {
         const { id, count } = this.props;
         const countDisplay = 
@@ -32,7 +35,7 @@ export default class EndpointPopup extends React.PureComponent<Props> {
         
 
         return (
-            <Popup position={[ +id.latitude, +id.longitude ]} 
+            <Popup position={this.getPosition(+id.latitude, +id.longitude)} 
                    closeOnClick={false} 
                    autoClose={false} 
                    closeButton={false} 
@@ -50,6 +53,17 @@ export default class EndpointPopup extends React.PureComponent<Props> {
                 </div>
             </Popup>
         );
+    }
+
+    /*
+     * react-leaflet 4 reopens a popup whenever its position changes, which also restarts the count
+     * animation. Keep the same position array until the coordinates change.
+     */
+    private getPosition = (lat: number, lng: number): LatLngTuple => {
+        if (!this.position || this.position[0] !== lat || this.position[1] !== lng) {
+            this.position = [ lat, lng ];
+        }
+        return this.position;
     }
 
     private getTrailingText = (plusMinus: number, withinLowCellThreshold: boolean) => {

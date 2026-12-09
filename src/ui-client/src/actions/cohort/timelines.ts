@@ -50,7 +50,7 @@ export interface CohortTimelinesAction {
  * If a result comes back after query is cancelled, it is discarded.
  */
 export const getConceptDataset = (panel: Panel) => {
-    return async (dispatch: Dispatch, getState: () => AppState) => {
+    return async (dispatch: Dispatch<any>, getState: () => AppState) => {
         let atLeastOneSucceeded = false;
         const state = getState();
         const dto = panelToDto(panel);
@@ -125,7 +125,7 @@ export const getConceptDataset = (panel: Panel) => {
  * If a result comes back after query is cancelled, it is discarded.
  */
 export const getPanelIndexDataset = (panelIdx: number) => {
-    return async (dispatch: Dispatch, getState: () => AppState) => {
+    return async (dispatch: Dispatch<any>, getState: () => AppState) => {
         let atLeastOneSucceeded = false;
         const state = getState();
         const timelines = state.cohort.timelines;
@@ -192,7 +192,7 @@ export const getPanelIndexDataset = (panelIdx: number) => {
 };
 
 export const deleteConceptDataset = (panel: Panel) => {
-    return async (dispatch: Dispatch, getState: () => AppState) => {
+    return async (dispatch: Dispatch<any>, getState: () => AppState) => {
         dispatch(deleteTimelinesConceptDataset(panel));
         const timelines = getState().cohort.timelines;
         const concept = panel.subPanels[0].panelItems[0].concept;
@@ -207,7 +207,7 @@ export const deleteConceptDataset = (panel: Panel) => {
 }
 
 export const getLatestTimelinesDataFromConfig = (config: TimelinesConfiguration) => {
-    return async (dispatch: Dispatch, getState: () => AppState) => {
+    return async (dispatch: Dispatch<any>, getState: () => AppState) => {
         const state = getState();
         if (state.cohort.timelines.indexConceptState) {
             const timeline = await getChartData(config) as TimelinesAggregateDataset;

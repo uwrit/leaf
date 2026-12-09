@@ -5,13 +5,13 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */ 
 
-import { LatLng } from 'leaflet';
+import { LatLng, Map as LeafletMap } from 'leaflet';
 import React from 'react';
-import { Map as LeafletMap, TileLayer } from 'react-leaflet';
-import AntPath from 'react-leaflet-ant-path';
+import { MapContainer, TileLayer } from 'react-leaflet';
 import { Dispatch } from 'redux';
 import { connect } from 'react-redux'
 import { setViewport } from '../../actions/map';
+import AntPath from '../../components/Map/AntPath';
 import { antPathOptionTypes } from '../../components/Map/AntPathTypes';
 import EndpointMarker from '../../components/Map/EndpointMarker';
 import EndpointPopup from '../../components/Map/EndpointPopup';
@@ -43,25 +43,18 @@ type Props = StateProps & OwnProps & DispatchProps;
 
 interface State {
     height: number;
-    ref: any;
     width: number;
 }
 
 export class LeafMap extends React.Component<Props, State> {
+    private map: LeafletMap | null = null;
+
     constructor(props: Props) {
         super(props);
         this.state = {
             height: 0,
-            ref: React.createRef(),
             width: 0
         };
-    }
-
-    public onViewportChanged: any = (v: Viewport) => {
-        if (!this.state.ref.current) {
-            return;
-        }
-        v.bounds = this.state.ref.current.leafletElement.getBounds();
     }
 
     public updateDimensions = () => {
@@ -77,13 +70,27 @@ export class LeafMap extends React.Component<Props, State> {
         window.addEventListener('resize', this.updateDimensions);
     }
 
+    public componentDidUpdate(prevProps: Props, prevState: State) {
+        /*
+         * react-leaflet 4 applies the map's style only when the map is created, so resize the
+         * map's container here and let Leaflet recompute its size.
+         */
+        const { height, width } = this.state;
+        if (this.map && (height !== prevState.height || width !== prevState.width)) {
+            const container = this.map.getContainer();
+            container.style.height = `${height}px`;
+            container.style.width = `${width}px`;
+            this.map.invalidateSize();
+        }
+    }
+
     public componentWillUnmount() {
         window.removeEventListener('resize', this.updateDimensions);
     }
 
     public render() {
         const { networkResponders, cohort, tileUrl, map } = this.props;
-        const { width, height, ref } = this.state;
+        const { width, height } = this.state;
         const markers: any[] = [];
         const popups: any[] = [];
         const paths: any[] = [];
@@ -107,13 +114,11 @@ export class LeafMap extends React.Component<Props, State> {
         }
     
         return (
-            <LeafletMap 
-                ref={ref}
-                animate={false} 
+            <MapContainer 
+                ref={this.setMap}
                 minZoom={4} 
                 maxZoom={10}
                 style={{ height, width }}
-                onViewportChanged={this.onViewportChanged}
                 bounds={map.viewport.bounds}
                 zoom={map.viewport.zoom}>
                 <TileLayer
@@ -123,8 +128,12 @@ export class LeafMap extends React.Component<Props, State> {
                 {popups}
                 {markers}
                 {paths}
-            </LeafletMap>
+            </MapContainer>
         );
+    }
+
+    private setMap = (map: LeafletMap | null) => {
+        this.map = map;
     }
 }
 
@@ -136,7 +145,7 @@ const mapStateToProps = (state: AppState, ownProps: OwnProps): StateProps => {
     };
 }
 
-const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps) : DispatchProps => {
+const mapDispatchToProps = (dispatch: Dispatch<any>, ownProps: OwnProps) : DispatchProps => {
     return { 
         setViewport: (viewport: Viewport) => {
             dispatch(setViewport(viewport))

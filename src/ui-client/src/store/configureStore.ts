@@ -5,16 +5,21 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */ 
 
-import { applyMiddleware, createStore } from 'redux';
-import thunkMiddleware from 'redux-thunk';
+// Redux 5 marks createStore deprecated to steer new apps to Redux Toolkit; legacy_createStore
+// is the same function without the deprecation notice.
+import { applyMiddleware, legacy_createStore as createStore, Reducer } from 'redux';
+import { thunk as thunkMiddleware } from 'redux-thunk';
 // The development-only variant connects to the Redux DevTools browser extension in
 // development builds only: the store holds patient data.
 import { composeWithDevToolsDevelopmentOnly } from '@redux-devtools/extension';
 import rootReducer from '../reducers/rootReducer';
+import { AppState } from '../models/state/AppState';
 
 export default function configureStore(preloadedState: any) {
     return createStore(
-        rootReducer,
+        // Redux 5 types the preloaded state from each reducer's action type and rejects the
+        // cohort reducer's (its actions carry a required id). Nothing is preloaded, so use AppState.
+        rootReducer as Reducer<AppState>,
         /* preloadedState, */
         composeWithDevToolsDevelopmentOnly(
             applyMiddleware(

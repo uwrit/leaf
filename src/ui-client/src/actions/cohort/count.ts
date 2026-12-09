@@ -58,7 +58,7 @@ export interface CohortCountAction {
  * If a result comes back after query is cancelled, it is discarded.
  */
 export const getCounts = () => {
-    return async (dispatch: Dispatch, getState: () => AppState) => {
+    return async (dispatch: Dispatch<any>, getState: () => AppState) => {
         let atLeastOneSucceeded = false;
         let atleastOneCached = false;
         const state = getState();

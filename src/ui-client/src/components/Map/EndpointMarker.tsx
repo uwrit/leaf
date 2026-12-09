@@ -5,9 +5,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */ 
 
-import { LatLngExpression } from 'leaflet';
+import { divIcon, LatLngExpression } from 'leaflet';
 import React from 'react'
-import DivIcon from 'react-leaflet-div-icon'
+import { Marker } from 'react-leaflet';
 import { CohortStateType } from '../../models/state/CohortState';
 
 interface Props
@@ -16,13 +16,20 @@ interface Props
     queryState: CohortStateType;
 }
 
+/*
+ * The pulsing dot is a Leaflet div icon. react-leaflet 4 has no component that renders React
+ * children into a marker icon (react-leaflet-div-icon only supports react-leaflet 1), so the
+ * markup is the icon's HTML. One icon per state, so the marker only changes when the state does.
+ */
+const pulseIcon = (loaded: boolean) => {
+    const classes = [ 'pulse-icon', (loaded ? 'pulse-icon-loaded' : '') ];
+    return divIcon({ className: 'pulse-icon-wrapper', html: `<div class="${classes.join(' ')}"></div>` });
+};
+const icons = { loaded: pulseIcon(true), notLoaded: pulseIcon(false) };
+
 export default class EndpointMarker extends React.PureComponent<Props> {
     public render() {
-        const classes = [ 'pulse-icon', (this.props.queryState === CohortStateType.LOADED ? 'pulse-icon-loaded' : '') ];
-        return (
-            <DivIcon className="pulse-icon-wrapper" position={this.props.position}>
-                <div className={classes.join(' ')} />
-            </DivIcon>
-        );
+        const icon = this.props.queryState === CohortStateType.LOADED ? icons.loaded : icons.notLoaded;
+        return <Marker icon={icon} position={this.props.position} />;
     }
 }

@@ -10,6 +10,7 @@ import { nanoid as generateId } from 'nanoid';
 import './DirectionalSlider.css';
 
 interface Props {
+    children?: React.ReactNode;
     show: boolean;
     from: Direction;
     toggle: () => any;
