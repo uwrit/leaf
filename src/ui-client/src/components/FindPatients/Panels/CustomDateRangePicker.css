@@ -129,3 +129,84 @@
 .panel-custom-date-range-close:hover {
     color: rgb(120, 120, 120); 
 }
+
+/* Date inputs and their calendars (see DateInput.tsx), laid out and styled like the
+   react-day-picker 7 DayPickerInput they replace. */
+.panel-custom-date-range-date-input {
+    display: inline-block;
+}
+
+.panel-custom-date-range-overlay-wrapper {
+    position: relative;
+}
+
+.panel-custom-date-range-overlay {
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    left: 0;
+    position: absolute;
+    z-index: 1;
+}
+
+.panel-custom-date-range-overlay .rdp-root {
+    --rdp-accent-color: #4a90e2;
+    --rdp-day-height: 32.5px;
+    --rdp-day-width: 29px;
+    --rdp-day_button-height: 27px;
+    --rdp-day_button-width: 27px;
+    --rdp-nav-height: 1.8rem;
+    --rdp-nav_button-height: 1.4rem;
+    --rdp-nav_button-width: 1.2rem;
+    --rdp-today-color: #d0021b;
+    --rdp-weekday-opacity: 1;
+    --rdp-weekday-padding: 0.5em 0;
+    font-size: 1rem;
+    padding: 1em 1em 0.8em 1em;
+}
+
+.panel-custom-date-range-overlay .rdp-month_caption {
+    font-size: 1.15em;
+    font-weight: 500;
+    margin-bottom: 0.35em;
+}
+
+.panel-custom-date-range-overlay .rdp-nav {
+    height: auto;
+    right: 0;
+    top: 2px;
+}
+
+.panel-custom-date-range-overlay .rdp-chevron {
+    fill: #8b9898;
+    height: 12px;
+    width: 12px;
+}
+
+.panel-custom-date-range-overlay .rdp-weekday {
+    color: #8b9898;
+    font-size: 0.875em;
+    font-weight: 400;
+}
+
+.panel-custom-date-range-overlay .rdp-today:not(.rdp-outside) {
+    font-weight: 700;
+}
+
+.panel-custom-date-range-overlay .rdp-selected {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.panel-custom-date-range-overlay .rdp-selected .rdp-day_button {
+    background-color: var(--rdp-accent-color);
+    border-color: transparent;
+    color: #f0f8ff;
+}
+
+.panel-custom-date-range-overlay .rdp-day_button:hover:not(:disabled) {
+    background-color: #f0f8ff;
+}
+
+.panel-custom-date-range-overlay .rdp-selected .rdp-day_button:hover {
+    background-color: #51a0fa;
+}

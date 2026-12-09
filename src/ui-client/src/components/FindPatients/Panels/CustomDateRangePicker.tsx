@@ -7,10 +7,9 @@
 
 import moment from 'moment';
 import React from 'react';
-import DayPickerInput from 'react-day-picker/DayPickerInput';
 import { DateBoundary, DateFilter, DateIncrementType } from '../../../models/panel/Date';
 import PopupBox from '../../Other/PopupBox/PopupBox';
-import 'react-day-picker/lib/style.css';
+import DateInput from './DateInput';
 import './CustomDateRangePicker.css';
 
 interface Props {
@@ -71,15 +70,14 @@ export default class CustomDateRangePicker extends React.PureComponent<Props, St
 
                         {/* Start date */}
                         <div className={startDateClasses} id={`${c}-input-container-start${idx}`} onKeyDown={this.handleSearchKeydown}>
-                            <DayPickerInput
+                            <DateInput
+                                className={c}
                                 formatDate={this.formatDate}
-                                format={this.dateFormat}
-                                value={startDateInput}
-                                onBlur={this.closeCustomDateRangeBox}
                                 onDayChange={this.handleDateChange.bind(null, DateInputType.Start)}
-                                onDayPickerHide={this.pollForFocusOut}
-                                dayPickerProps={{ selectedDays: dateFilter ? dateFilter.start.date : null }}
+                                onPickerHide={this.pollForFocusOut}
                                 placeholder={this.dateFormat}
+                                selected={dateFilter ? dateFilter.start.date : undefined}
+                                value={startDateInput}
                             />
                         </div>
 
@@ -87,14 +85,14 @@ export default class CustomDateRangePicker extends React.PureComponent<Props, St
 
                         {/* End date */}
                         <div className={endDateClasses} id={`${c}-input-container-end${idx}`} onKeyDown={this.handleSearchKeydown}>
-                            <DayPickerInput
-                                format={this.dateFormat}
-                                value={endDateInput}
-                                onBlur={this.closeCustomDateRangeBox}
-                                onDayPickerHide={this.pollForFocusOut}
+                            <DateInput
+                                className={c}
+                                formatDate={this.formatDate}
                                 onDayChange={this.handleDateChange.bind(null, DateInputType.End)}
-                                dayPickerProps={{ selectedDays: dateFilter ? dateFilter.end.date : null }}
+                                onPickerHide={this.pollForFocusOut}
                                 placeholder={this.dateFormat}
+                                selected={dateFilter ? dateFilter.end.date : undefined}
+                                value={endDateInput}
                             />
                         </div>
 
@@ -118,7 +116,7 @@ export default class CustomDateRangePicker extends React.PureComponent<Props, St
         this.focusPoller = setTimeout(() =>  {
             const active = document.activeElement;
             if (active) {
-                const picker = document.querySelector('.DayPickerInput-Overlay');
+                const picker = document.querySelector(`.${this.className}-overlay`);
                 if (!picker && active.tagName === 'BODY') {
                     this.closeCustomDateRangeBox();
                 } else {
@@ -166,8 +164,7 @@ export default class CustomDateRangePicker extends React.PureComponent<Props, St
     /*
      * Handles changes to inputs.
      */
-    private handleDateChange = (type: DateInputType, selectedDay: Date, modifiers: any, dayPickerInput: any) => {
-        const input: string = dayPickerInput.input.value;
+    private handleDateChange = (type: DateInputType, selectedDay: Date | undefined, input: string) => {
         let updateDate = true;
 
         // If the selected date was not valid

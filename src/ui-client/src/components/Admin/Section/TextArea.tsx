@@ -61,7 +61,7 @@ export class TextArea extends React.PureComponent<Props> {
         );
     }
 
-    private handleKeydown = (k: React.KeyboardEvent<HTMLInputElement>) => {
+    private handleKeydown = (k: React.KeyboardEvent<HTMLTextAreaElement>) => {
         const { changeHandler, propName, value, overrideTabKeyDown } = this.props;
         if (k.key !== 'Tab' || !overrideTabKeyDown) { return; }
         k.preventDefault();
@@ -83,7 +83,7 @@ export class TextArea extends React.PureComponent<Props> {
         if (focusToggle) { focusToggle(true); }
     }
 
-    private handleChange = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    private handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         const { changeHandler, propName } = this.props;
         const newVal = e.currentTarget.value;
         changeHandler(newVal, propName);
