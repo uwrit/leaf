@@ -9,7 +9,7 @@ import React from 'react';
 import { ConnectDragPreview, ConnectDragSource, DropTargetMonitor, ConnectDropTarget, DropTarget, DropTargetConnector } from 'react-dnd-cjs'
 import { Concept } from '../../../models/concept/Concept';
 import { MdAccessTime } from 'react-icons/md';
-import { GoPerson } from 'react-icons/go';
+import { GoPersonFill } from 'react-icons/go';
 import { handleReparentDrop } from '../../../actions/admin/concept';
 
 interface DndProps {
@@ -74,7 +74,7 @@ class ConceptTreeNodeTextWrapper extends React.Component<Props> {
         const showCount = (concept.uiDisplayPatientCount === 0 || concept.uiDisplayPatientCount) && concept.uiDisplayPatientCount > -1;
         const icon = concept.isEncounterBased 
             ? <MdAccessTime className={`${c}-icon ${c}-icon-clock`} /> 
-            : <GoPerson className={`${c}-icon ${c}-icon-person`} />;
+            : <GoPersonFill className={`${c}-icon ${c}-icon-person`} />;
 
         if (concept.uiDisplayPatientCount === 0) { 
             nodeTextClasses.push(`${c}-text-nopatients`); 
@@ -90,7 +90,7 @@ class ConceptTreeNodeTextWrapper extends React.Component<Props> {
                     <span className={`${c}-subtext`}>{concept.uiDisplaySubtext}</span>}
                     {showCount && 
                     <span className={`${c}-count`}>
-                        <GoPerson className={`${c}-icon ${c}-icon-lgm`} />
+                        <GoPersonFill className={`${c}-icon ${c}-icon-lgm`} />
                         {concept.uiDisplayPatientCount!.toLocaleString()}
                     </span>
                     }

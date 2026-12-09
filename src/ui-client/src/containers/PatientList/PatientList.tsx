@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { GoCloudDownload } from 'react-icons/go';
+import { FiDownloadCloud } from 'react-icons/fi';
 import { connect } from 'react-redux';
 import { Col, Row } from 'reactstrap';
 import { Action, Dispatch } from 'redux';
@@ -168,7 +168,7 @@ class PatientList extends React.PureComponent<Props, State> {
                         <div className={`${c}-export-button-container`}>
                             {exportState.enabled && patientList.totalPatients > 0 &&
                             <div className="leaf-button-main" onClick={this.handleExportClick}>
-                                <span><GoCloudDownload className={`${c}-export-button`}/>Export Data</span>
+                                <span><FiDownloadCloud className={`${c}-export-button`}/>Export Data</span>
                             </div>
                             }
                         </div>
