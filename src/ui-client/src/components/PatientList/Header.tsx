@@ -6,11 +6,12 @@
  */ 
 
 import React from 'react';
-import { ConnectDragPreview, ConnectDragSource, ConnectDropTarget, DragSource, DragSourceConnector, DragSourceMonitor, DropTarget, DropTargetConnector, DropTargetMonitor } from 'react-dnd-cjs'
+import { ConnectDragPreview, ConnectDragSource, ConnectDropTarget, DragSourceMonitor, DropTargetMonitor } from 'react-dnd';
 import { reorderColumns } from '../../actions/cohort/patientList';
 import { compose } from 'redux';
 import { PatientListColumn } from '../../models/patientList/Column';
 import { PatientListSort, PatientListSortType, PatientListDndType } from '../../models/patientList/Configuration';
+import { DragSource, DropTarget } from '../../utils/dnd';
 
 interface OwnProps {
     className?: string;
@@ -49,15 +50,12 @@ const columnTarget = {
     }
 };
 
-const collectTarget = (connector: DropTargetConnector, monitor: DropTargetMonitor) => ({
+const collectTarget = (monitor: DropTargetMonitor) => ({
     canDrop: monitor.canDrop(),
-    connectDropTarget: connector.dropTarget(),
     isOver: monitor.isOver()
 });
 
-const collectSource = (connector: DragSourceConnector, monitor: DragSourceMonitor) => ({
-    connectDragPreview: connector.dragPreview(),
-    connectDragSource: connector.dragSource(),
+const collectSource = (monitor: DragSourceMonitor) => ({
     isDragging: monitor.isDragging()
 });
 

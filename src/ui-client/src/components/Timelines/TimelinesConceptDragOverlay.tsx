@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { ConnectDragPreview, ConnectDragSource, ConnectDropTarget, DropTarget, DropTargetConnector, DropTargetMonitor } from 'react-dnd-cjs';
+import { ConnectDragPreview, ConnectDragSource, ConnectDropTarget, DropTargetMonitor } from 'react-dnd';
 import { Button, Col, Row } from 'reactstrap';
 import { getConceptDataset } from '../../actions/cohort/timelines';
 import { TimelinesOverlayMode } from '../../containers/Timelines/Timelines';
@@ -20,6 +20,7 @@ import { CohortStateType, TimelinesState } from '../../models/state/CohortState'
 import { generateDummyPanel } from '../../reducers/admin/concept';
 import Panel from '../FindPatients/Panels/Panel';
 import LoaderIcon from '../Other/LoaderIcon/LoaderIcon';
+import { DropTarget } from '../../utils/dnd';
 import './TimelinesConceptDragOverlay.css';
 
 interface DndProps {
@@ -62,7 +63,7 @@ const closeX =
  */
 let conceptDropFunc = (concept: Concept) => {};
 const conceptNodeTarget = {
-    drop(props: Props, monitor: DropTargetMonitor, component: any) {
+    drop(props: Props, monitor: DropTargetMonitor<Concept>) {
         const { dispatch, timelines } = props;
         const concept: Concept = monitor.getItem();
         const loadingConcept = timelines.state === CohortStateType.REQUESTING;
@@ -72,16 +73,15 @@ const conceptNodeTarget = {
         }
         conceptDropFunc(concept);
     },
-    canDrop(props: Props, monitor: DropTargetMonitor) {
+    canDrop(props: Props, monitor: DropTargetMonitor<Concept>) {
         const con = (monitor.getItem() as Concept);
         return !con.isExtension && con.isEncounterBased;
     }
 }
 
-const collectDrop = (connect: DropTargetConnector, monitor: DropTargetMonitor) => {
+const collectDrop = (monitor: DropTargetMonitor) => {
     return ({
         canDrop: monitor.canDrop(),
-        connectDropTarget: connect.dropTarget(),
         isOver: monitor.isOver()
     });
 };

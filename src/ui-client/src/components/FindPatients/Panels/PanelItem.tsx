@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { ConnectDragPreview, ConnectDragSource, DragSource, DragSourceConnector, DragSourceMonitor } from 'react-dnd-cjs'
+import { ConnectDragPreview, ConnectDragSource, DragSourceMonitor } from 'react-dnd';
 import { PanelItem as PanelItemModel } from '../../../models/panel/PanelItem';
 import getDragPreview from '../../../utils/getDragPreview';
 import PanelItemNumericFilter from './PanelItemNumericFilter';
@@ -14,6 +14,7 @@ import ConceptSpecializationGroup from './ConceptSpecializationGroup';
 import { SubPanel, SequenceType } from '../../../models/panel/SubPanel';
 import { CohortStateType } from '../../../models/state/CohortState';
 import { PanelHandlers } from './PanelGroup';
+import { DragSource } from '../../../utils/dnd';
 
 interface DndProps {
     connectDragSource?: ConnectDragSource;
@@ -58,11 +59,9 @@ const conceptNodeSource = {
     }
 };
 
-const collect = (connect: DragSourceConnector, monitor: DragSourceMonitor) => {
+const collect = (monitor: DragSourceMonitor) => {
     return {
         canDrag: monitor.canDrag(),
-        connectDragPreview: connect.dragPreview(),
-        connectDragSource: connect.dragSource(),
         isDragging: monitor.isDragging()
     }
 };

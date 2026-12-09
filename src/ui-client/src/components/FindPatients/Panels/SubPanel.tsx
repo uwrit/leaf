@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { ConnectDropTarget, DropTarget, DropTargetConnector, DropTargetMonitor } from 'react-dnd-cjs'
+import { ConnectDropTarget, DropTargetMonitor } from 'react-dnd';
 import { Concept } from '../../../models/concept/Concept';
 import { Panel as PanelModel } from '../../../models/panel/Panel';
 import { PanelItem as PanelItemModel } from '../../../models/panel/PanelItem';
@@ -17,6 +17,7 @@ import SubPanelDashBorder from './SubPanelDashBorder';
 import SubPanelHeader from './SubPanelHeader';
 import { CohortStateType } from '../../../models/state/CohortState';
 import { PanelHandlers } from './PanelGroup';
+import { DropTarget } from '../../../utils/dnd';
 
 interface DndProps {
     canDrop?: boolean;
@@ -35,7 +36,7 @@ interface OwnProps {
 type Props = DndProps & OwnProps
 
 const panelTarget = {
-    drop(props: Props, monitor: DropTargetMonitor) {
+    drop(props: Props, monitor: DropTargetMonitor<Concept>) {
         const { handlers, subPanel } = props;
         const concept: Concept = monitor.getItem();
         handlers.handleAddPanelItem(concept, subPanel);
@@ -45,9 +46,8 @@ const panelTarget = {
     }
 }
 
-const collect = (connect: DropTargetConnector, monitor: DropTargetMonitor) => ({
+const collect = (monitor: DropTargetMonitor) => ({
     canDrop: monitor.canDrop(),
-    connectDropTarget: connect.dropTarget(),
     isOver: monitor.isOver()
 });
 
