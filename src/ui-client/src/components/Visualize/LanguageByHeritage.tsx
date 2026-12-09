@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, LabelList, Tooltip, Legend, LegendPayload } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, LabelList, Rectangle, Tooltip, Legend, LegendPayload } from 'recharts';
 import { visualizationConfig } from '../../config/visualization';
 import { VariableBucketSet } from '../../models/cohort/DemographicDTO';
 
@@ -75,13 +75,20 @@ export class LanguageByHeritage extends React.PureComponent<Props,State> {
                 </div>
                 }
 
-                {/* Chart */}
+                {/*
+                  * Chart. The total above each stack is a label on the last series' bar, which is
+                  * 0-high where that series has no value. recharts 3 drops zero-size bars, and
+                  * their labels, unless the bar has a custom shape. Rectangle is the default bar
+                  * shape, so passing it keeps zero values labeled.
+                  * accessibilityLayer is off as in recharts 2, where charts weren't keyboard focusable.
+                  */}
                 <div style={{ height: height + this.xAxisOffset }}>
                     <ResponsiveContainer >
-                        <BarChart width={600} data={data} margin={{top: 20, right: 30, left: 20, bottom: 5}}>
+                        <BarChart width={600} data={data} margin={{top: 20, right: 30, left: 20, bottom: 5}} accessibilityLayer={false}>
                             <XAxis dataKey="label" interval={0} textAnchor="end" height={this.xAxisOffset} tick={<RotatedXAxisTick />} />
                             <YAxis domain={[ 0, dataMax => (dataMax * 1.1) ]}/>
-                            <Tooltip />
+                            {/* recharts 3 sorts tooltip rows by name; a constant key keeps the series order. */}
+                            <Tooltip itemSorter={() => 0} />
                             {sums.map((s,i) => {
                                 return (
                                     <Bar 
@@ -90,7 +97,8 @@ export class LanguageByHeritage extends React.PureComponent<Props,State> {
                                         stackId="a" 
                                         animationBegin={del} 
                                         barSize={config.barSize} 
-                                        fill={s.color}>
+                                        fill={s.color}
+                                        shape={<Rectangle />}>
                                         {i === (sums.length-1) &&
                                         <LabelList dataKey="sum" position="top" formatter={this.formatNumber} />
                                         }

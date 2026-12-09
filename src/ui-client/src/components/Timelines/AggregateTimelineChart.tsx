@@ -85,8 +85,9 @@ export default class AggregateTimelineChart extends React.Component<Props, State
                     const concept = d.panel.subPanels[0].panelItems[0].concept;
                     const isLast = i === lastConcept;
 
+                    // accessibilityLayer is off as in recharts 2, where charts weren't keyboard focusable.
                     return (
-                        <ScatterChart key={concept.id} width={chartWidth} height={swimlaneHeight} margin={margins} data={d.data} >
+                        <ScatterChart key={concept.id} width={chartWidth} height={swimlaneHeight} margin={margins} data={d.data} accessibilityLayer={false}>
 
                             {/* Grid */}
                             <CartesianGrid fill={'rgb(245,245,245)'} />

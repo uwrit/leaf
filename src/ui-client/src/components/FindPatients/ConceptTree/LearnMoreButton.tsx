@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { FiBarChart2 } from 'react-icons/fi';
-import { Bar, BarChart, LabelList, ResponsiveContainer, XAxis } from 'recharts';
+import { Bar, BarChart, LabelList, Rectangle, ResponsiveContainer, XAxis } from 'recharts';
 import { Concept, PatientCountPerYear, PatientCountPerYearGrouped, DisplayablePatientCountPerYear } from '../../../models/concept/Concept';
 import { formatLargeNumber, formatSmallNumber } from '../../../utils/formatNumber';
 import PopupBox from '../../Other/PopupBox/PopupBox';
@@ -112,14 +112,19 @@ export default class LearnMoreButton extends React.PureComponent<Props,State> {
                     </div>
                     <div className={`${c}-separator`} />
 
-                    {/* Counts by Year chart */}
+                    {/*
+                      * Counts by Year chart. recharts 3 drops zero-size bars, and their labels, unless
+                      * the bar has a custom shape. Rectangle is the default bar shape, so passing it keeps
+                      * years with no patients labeled. accessibilityLayer is off as in recharts 2.
+                      */}
                     {countsByYear &&
                     <ResponsiveContainer height={this.height}>
                         <BarChart 
                             data={data} 
                             barCategoryGap={5} 
                             className={`${c}-chart`}
-                            margin={this.margin}>
+                            margin={this.margin}
+                            accessibilityLayer={false}>
                             <XAxis 
                                 dataKey="year" 
                                 interval={0} 
@@ -130,7 +135,8 @@ export default class LearnMoreButton extends React.PureComponent<Props,State> {
                                 barSize={28}
                                 dataKey="patientCount" 
                                 fill={'rgb(255, 132, 8)'} 
-                                isAnimationActive={true}>
+                                isAnimationActive={true}
+                                shape={<Rectangle />}>
                                 <LabelList 
                                     dataKey="label" 
                                     position="top"/>

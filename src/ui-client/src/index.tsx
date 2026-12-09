@@ -7,6 +7,7 @@
 
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { Global as RechartsGlobal } from 'recharts';
 import Root from './containers/Root';
 import './index.css';
 import './styles/custom.css';
@@ -17,5 +18,12 @@ import './styles/LeafDropdown.css';
 import './styles/LeafInput.css';
 import './styles/LeafModal.css';
 import './styles/LeafProgressBar.css';
+
+/*
+ * recharts 3 keeps each chart's state in its own Redux store and connects every one
+ * to the Redux DevTools extension by default, production builds included. Chart data
+ * can be patient level (Patient List sparklines), so keep the charts out of DevTools.
+ */
+RechartsGlobal.devToolsEnabled = false;
 
 createRoot(document.getElementById('root') as HTMLElement).render(<Root />);

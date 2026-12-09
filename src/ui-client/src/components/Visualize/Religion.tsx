@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, LabelList, Cell } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, LabelList, Cell, Rectangle } from 'recharts';
 import { visualizationConfig } from '../../config/visualization';
 import { PatientCountMap } from '../../models/cohort/DemographicDTO';
 
@@ -60,13 +60,18 @@ export class Religion extends React.PureComponent<Props,State> {
                 </div>
                 }
 
-                {/* Chart */}
+                {/*
+                  * Chart. recharts 3 drops zero-size bars, and their labels, unless the bar has a
+                  * custom shape. Rectangle is the default bar shape, so passing it keeps zero
+                  * values labeled.
+                  * accessibilityLayer is off as in recharts 2, where charts weren't keyboard focusable.
+                  */}
                 <div style={{ height }}>
                     <ResponsiveContainer >
-                        <BarChart data={data} margin={{top: 30, right: 30, left: 10, bottom: 5}} layout="vertical" >
+                        <BarChart data={data} margin={{top: 30, right: 30, left: 10, bottom: 5}} layout="vertical" accessibilityLayer={false}>
                             <XAxis type="number" />
                             <YAxis dataKey="key" type="category" interval={0} width={150} />
-                            <Bar animationBegin={del} barSize={config.barSize} dataKey="value" isAnimationActive={true} >
+                            <Bar animationBegin={del} barSize={config.barSize} dataKey="value" isAnimationActive={true} shape={<Rectangle />}>
                                 {data.map((d,i) => <Cell key={d.key} fill={this.color(i,config.colors)} />)}
                                 <LabelList dataKey="value" formatter={this.formatNumber} position="right"/>
                             </Bar>
