@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { Row } from 'reactstrap';
-import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, XAxis } from 'recharts';
+import { Bar, BarChart, Cell, LabelList, Rectangle, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { visualizationConfig } from '../../config/visualization';
 import { BinarySplit, BinarySplitPair} from '../../models/cohort/DemographicDTO';
 
@@ -49,16 +49,25 @@ export class Binary extends React.PureComponent<Props> {
 
         if (!leftBars.length && !rightBars.length) { return null; }
 
+        /*
+         * Each row is a category on a hidden YAxis: without one, recharts 3 assumes a numeric axis.
+         * The point scale spaces the rows as recharts 2 did, first and last on the plot's edges.
+         * The 0-width "dummyValue" bars carry the category labels. recharts 3 drops zero-size bars,
+         * and their labels, unless the bar has a custom shape. Rectangle is the default bar shape,
+         * so passing it keeps zero values labeled.
+         * accessibilityLayer is off as in recharts 2, where charts weren't keyboard focusable.
+         */
         return (
             <Row >
                 <div className="visualization-ataglance-column visualization-ataglance-left" style={{ height, width: colWidth }}>
                     <ResponsiveContainer>
-                        <BarChart data={leftBars} barCategoryGap={1} layout={'vertical'} margin={{top: 50, right: 0, left: 50, bottom: 50}}>
+                        <BarChart data={leftBars} barCategoryGap={1} layout={'vertical'} accessibilityLayer={false} margin={{top: 50, right: 0, left: 50, bottom: 50}}>
                             <XAxis type="number" hide={true} axisLine={false} />
-                            <Bar barSize={1} dataKey="dummyValue" isAnimationActive={false}>
+                            <YAxis type="category" scale="point" hide={true} />
+                            <Bar barSize={1} dataKey="dummyValue" isAnimationActive={false} shape={<Rectangle />}>
                                 <LabelList dataKey="label" position="insideBottomRight" />
                             </Bar>
-                            <Bar animationBegin={delay} barSize={config.barSize} dataKey="value" isAnimationActive={true} >
+                            <Bar animationBegin={delay} barSize={config.barSize} dataKey="value" isAnimationActive={true} shape={<Rectangle />}>
                                 {leftBars.map((d: BinarySplit) => <Cell key={d.label} className={d.label} fill={d.color} />)}
                                 <LabelList dataKey="value" formatter={this.formatNegativeNumber} position="insideRight" offset={-38} />
                             </Bar>
@@ -67,12 +76,13 @@ export class Binary extends React.PureComponent<Props> {
                 </div>
                 <div className="visualization-ataglance-column visualization-ataglance-right" style={{ height, width: colWidth }}>
                     <ResponsiveContainer>
-                        <BarChart data={rightBars} barCategoryGap={2} layout={'vertical'} margin={{top: 50, right: 50, left: 0, bottom: 50}}>
+                        <BarChart data={rightBars} barCategoryGap={2} layout={'vertical'} accessibilityLayer={false} margin={{top: 50, right: 50, left: 0, bottom: 50}}>
                             <XAxis type="number" hide={true} axisLine={false} />
-                            <Bar barSize={1} dataKey="dummyValue" isAnimationActive={false}>
+                            <YAxis type="category" scale="point" hide={true} />
+                            <Bar barSize={1} dataKey="dummyValue" isAnimationActive={false} shape={<Rectangle />}>
                                 <LabelList dataKey="label" position="insideBottomLeft" />
                             </Bar>
-                            <Bar animationBegin={delay} barSize={config.barSize} dataKey="value" isAnimationActive={true} >
+                            <Bar animationBegin={delay} barSize={config.barSize} dataKey="value" isAnimationActive={true} shape={<Rectangle />}>
                                 {rightBars.map((d: BinarySplit) => <Cell key={d.label} className={d.label} fill={d.color} />)}
                                 <LabelList dataKey="value" position="right" formatter={this.formatNumber} />
                             </Bar>
