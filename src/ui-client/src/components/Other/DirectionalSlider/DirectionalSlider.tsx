@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { generate as generateId } from 'shortid';
+import { nanoid as generateId } from 'nanoid';
 import './DirectionalSlider.css';
 
 interface Props {

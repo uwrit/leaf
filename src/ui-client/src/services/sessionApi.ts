@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */ 
 
-import jwt_decode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { AppState } from '../models/state/AppState';
 import { AccessTokenDTO, Attestation, DecodedAccessToken, SessionContext, StoredSessionState } from '../models/Session';
 import { HttpFactory } from './HttpFactory';
@@ -20,7 +20,7 @@ import { hardReload } from '../utils/browser';
  * info on whether user is an admin, token lifespan, etc.
  */
 export const decodeToken = (token: string): SessionContext => {
-    const decoded: DecodedAccessToken = jwt_decode(token);
+    const decoded = jwtDecode<DecodedAccessToken>(token);
     const ctx: SessionContext = {
         expirationDate: new Date(decoded.exp * 1000),
         issueDate: new Date(decoded.iat * 1000),
