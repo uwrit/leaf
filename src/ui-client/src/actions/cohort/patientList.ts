@@ -77,7 +77,7 @@ const switchArrayPositions = (arr: any[], oldIdx: number, newIdx: number) => {
  * enabled and has loaded demographics.
  */
 export const getPatientListDataset = (dataset: PatientListDatasetQuery, dates?: DateBoundary, panelIndex?: number) => {
-    return (dispatch: Dispatch, getState: () => AppState) => {
+    return (dispatch: Dispatch<any>, getState: () => AppState) => {
         const state = getState();
         const responders: NetworkIdentity[] = [];
         let atLeastOneSucceeded = false;
@@ -149,7 +149,7 @@ export const getPatientListDataset = (dataset: PatientListDatasetQuery, dates?: 
  * Removes a dataset from the patient list.
  */
 export const deleteDataset = (def: PatientListDatasetDefinition) => {
-    return async (dispatch: Dispatch, getState: () => AppState) => {
+    return async (dispatch: Dispatch<any>, getState: () => AppState) => {
         const state = getState();
         const newPl = Object.assign({}, state.cohort.patientList);
         if (def.totalRows) {

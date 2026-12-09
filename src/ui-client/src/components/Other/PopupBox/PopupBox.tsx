@@ -10,6 +10,7 @@ import { createPortal } from 'react-dom';
 import './PopupBox.css';
 
 export interface Props {
+    children?: React.ReactNode;
     forceMouseInOnMount?: boolean;
     parentDomRect?: DOMRect;
     toggle: () => any;

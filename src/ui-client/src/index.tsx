@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import Root from './containers/Root';
 import './index.css';
 import './styles/custom.css';
@@ -18,7 +18,4 @@ import './styles/LeafInput.css';
 import './styles/LeafModal.css';
 import './styles/LeafProgressBar.css';
 
-ReactDOM.render(
-  <Root />,
-  document.getElementById('root') as HTMLElement
-);
+createRoot(document.getElementById('root') as HTMLElement).render(<Root />);

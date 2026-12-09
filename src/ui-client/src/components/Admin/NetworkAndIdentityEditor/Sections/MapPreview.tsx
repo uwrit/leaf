@@ -8,12 +8,13 @@
 import { LatLng } from 'leaflet';
 import { connect } from 'react-redux';
 import React from 'react';
-import { Map as LeafletMap, TileLayer } from 'react-leaflet';
+import { MapContainer, TileLayer } from 'react-leaflet';
 import { NetworkIdentity } from '../../../../models/NetworkResponder';
 import { AppState } from '../../../../models/state/AppState';
 import EndpointMarker from '../../../Map/EndpointMarker';
 import { CohortStateType } from '../../../../models/state/CohortState';
 import EndpointPopup from '../../../Map/EndpointPopup';
+import FitBounds from '../../../Map/FitBounds';
 
 interface OwnProps {
     identity: NetworkIdentity;
@@ -27,43 +28,31 @@ interface StateProps {
     tileUrl: string;
 }
 
-interface State {
-    ref: any;
-}
-
 type Props = OwnProps & StateProps;
 
-export class MapPreview extends React.Component<Props, State> {
-    constructor(props: Props) {
-        super(props);
-        this.state = {
-            ref: React.createRef()
-        }
-    }
-
+export class MapPreview extends React.Component<Props> {
     public render() {
         const { identity, tileUrl } = this.props;
-        const { ref } = this.state;
         const latLng = this.getLatLng();
         const dummyCount = { cached: false, value: 1000, plusMinus: 0, queryId: '', withinLowCellThreshold: false, sqlStatements: [] as any, state: CohortStateType.LOADED };
 
         if (!tileUrl || !latLng || !latLng.lat || !latLng.lng ) { return null; }
+        const bounds = latLng.toBounds(2000);
     
         return (
-            <LeafletMap 
-                ref={ref}
-                animate={false} 
+            <MapContainer 
                 minZoom={1} 
                 maxZoom={10}
                 style={{ height: 130, width: 250 }}
-                bounds={latLng.toBounds(2000)}
+                bounds={bounds}
                 zoom={10}
                 zoomControl={false}
                 >
+                <FitBounds bounds={bounds} />
                 <TileLayer url={tileUrl} />
                 <EndpointMarker position={latLng} queryState={CohortStateType.LOADED} />
                 <EndpointPopup id={{ ...identity, latitude: latLng.lat, longitude: latLng.lng }} count={dummyCount} />
-            </LeafletMap>
+            </MapContainer>
         );
     }
 

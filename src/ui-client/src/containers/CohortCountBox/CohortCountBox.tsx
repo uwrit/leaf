@@ -153,7 +153,7 @@ const mapStateToProps = (state: AppState): StateProps => {
     };
 }
 
-const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps) : DispatchProps => {
+const mapDispatchToProps = (dispatch: Dispatch<any>, ownProps: OwnProps) : DispatchProps => {
     return { 
         setCohortCountBoxState: (boxVisible: boolean, boxMinimized: boolean, infoButtonVisible: boolean) => {
             dispatch(setCohortCountBoxState(boxVisible, boxMinimized, infoButtonVisible))
