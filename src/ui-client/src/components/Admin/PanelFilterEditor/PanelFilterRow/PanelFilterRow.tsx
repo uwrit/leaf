@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { Container, Col, Row } from 'reactstrap';
-import { ConnectDropTarget, DropTarget, DropTargetConnector, DropTargetMonitor } from 'react-dnd-cjs'
+import { ConnectDropTarget, DropTargetMonitor } from 'react-dnd';
 import { PanelFilter } from '../../../../models/admin/PanelFilter';
 import { TextArea } from '../../Section/TextArea';
 import { setAdminPanelFilter, removeAdminPanelFilter, deleteAdminPanelFilter } from '../../../../actions/admin/panelFilter';
@@ -16,6 +16,7 @@ import { Concept } from '../../../../models/admin/Concept';
 import { isNonstandard } from '../../../../utils/panelUtils';
 import { ConfirmationModalState } from '../../../../models/state/GeneralUiState';
 import { showConfirmationModal } from '../../../../actions/generalUi';
+import { DropTarget } from '../../../../utils/dnd';
 
 interface DndProps {
     canDrop?: boolean;
@@ -34,7 +35,7 @@ interface OwnProps {
 type Props = DndProps & OwnProps;
 
 const panelTarget = {
-    drop(props: Props, monitor: DropTargetMonitor) {
+    drop(props: Props, monitor: DropTargetMonitor<Concept>) {
         const { dispatch, panelFilter } = props;
         const concept: Concept = monitor.getItem();
         const newPf = Object.assign({}, panelFilter, { 
@@ -45,15 +46,14 @@ const panelTarget = {
         });
         dispatch(setAdminPanelFilter(newPf, true));
     },
-    canDrop (props: Props, monitor: DropTargetMonitor) {
+    canDrop (props: Props, monitor: DropTargetMonitor<Concept>) {
         const concept: Concept = monitor.getItem();
         return !isNonstandard(concept.universalId);
     }
 }
 
-const collect = (connect: DropTargetConnector, monitor: DropTargetMonitor) => ({
+const collect = (monitor: DropTargetMonitor) => ({
     canDrop: monitor.canDrop(),
-    connectDropTarget: connect.dropTarget(),
     isOver: monitor.isOver()
 });
 

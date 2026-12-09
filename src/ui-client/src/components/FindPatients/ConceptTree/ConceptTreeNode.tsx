@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { ConnectDragPreview, ConnectDragSource, DragSource, DragSourceConnector, DragSourceMonitor, ConnectDropTarget } from 'react-dnd-cjs'
+import { ConnectDragPreview, ConnectDragSource, DragSourceMonitor, ConnectDropTarget } from 'react-dnd';
 import { Collapse } from 'reactstrap';
 import { ConceptMap } from '../../../models/state/AppState';
 import { Concept } from '../../../models/concept/Concept';
@@ -15,6 +15,7 @@ import LearnMoreButton from './LearnMoreButton';
 import ConceptTreeNodeText from './ConceptTreeNodeText';
 import { handleConceptClick, fetchConceptChildrenIfNeeded } from '../../../actions/concepts';
 import LoaderIcon from '../../Other/LoaderIcon/LoaderIcon';
+import { DragSource } from '../../../utils/dnd';
 
 interface DndProps {
     canDrop?: boolean;
@@ -46,10 +47,8 @@ const conceptNodeSource = {
     }
 }
 
-const collectDrag = (connect: DragSourceConnector, monitor: DragSourceMonitor) => {
+const collectDrag = (monitor: DragSourceMonitor) => {
     return ({
-        connectDragPreview: connect.dragPreview(),
-        connectDragSource: connect.dragSource(),
         isDragging: monitor.isDragging()
     });
 };

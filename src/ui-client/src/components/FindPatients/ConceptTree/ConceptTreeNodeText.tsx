@@ -6,11 +6,12 @@
  */ 
 
 import React from 'react';
-import { ConnectDragPreview, ConnectDragSource, DropTargetMonitor, ConnectDropTarget, DropTarget, DropTargetConnector } from 'react-dnd-cjs'
+import { ConnectDragPreview, ConnectDragSource, DropTargetMonitor, ConnectDropTarget } from 'react-dnd';
 import { Concept } from '../../../models/concept/Concept';
 import { MdAccessTime } from 'react-icons/md';
 import { GoPersonFill } from 'react-icons/go';
 import { handleReparentDrop } from '../../../actions/admin/concept';
+import { DropTarget } from '../../../utils/dnd';
 
 interface DndProps {
     canDrop?: boolean;
@@ -32,12 +33,12 @@ interface OwnProps {
 type Props = DndProps & OwnProps
 
 const conceptNodeTarget = {
-    drop(props: Props, monitor: DropTargetMonitor, component: any) {
+    drop(props: Props, monitor: DropTargetMonitor<Concept>) {
         const { dispatch } = props;
         const concept: Concept = monitor.getItem();
         dispatch(handleReparentDrop(concept, props.concept.id));
     },
-    canDrop(props: Props, monitor: DropTargetMonitor) {
+    canDrop(props: Props, monitor: DropTargetMonitor<Concept>) {
         const con = (monitor.getItem() as Concept);
         return (
             props.allowReparent && 
@@ -49,10 +50,9 @@ const conceptNodeTarget = {
     }
 }
 
-const collectDrop = (connect: DropTargetConnector, monitor: DropTargetMonitor) => {
+const collectDrop = (monitor: DropTargetMonitor) => {
     return ({
         canDrop: monitor.canDrop(),
-        connectDropTarget: connect.dropTarget(),
         isOver: monitor.isOver()
     });
 };
