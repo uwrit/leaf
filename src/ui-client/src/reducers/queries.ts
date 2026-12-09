@@ -26,7 +26,7 @@ import {
     DESELECT_CONCEPT_SPECIALIZATION
  } from '../actions/panels';
 import { SavedQueriesState, SavedQueryRef } from '../models/Query';
-import { generate as generateId } from 'shortid';
+import { nanoid as generateId } from 'nanoid';
 
 export const defaultQueriesState = (): SavedQueriesState => {
     return {

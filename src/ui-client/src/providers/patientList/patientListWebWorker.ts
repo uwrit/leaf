@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */ 
 
-import { generate as generateId } from 'shortid';
+import { nanoid as generateId } from 'nanoid';
 import { PatientListColumnType, PatientListColumnId, PatientListColumn, ValueByColumnKey, XY } from '../../models/patientList/Column';
 import { PatientListConfiguration, PatientListSort } from '../../models/patientList/Configuration';
 import { PatientListDataset, PatientListDatasetDefinition, PatientListDatasetId, PatientListDatasetDefinitionTemplate, PatientListDatasetExport } from '../../models/patientList/Dataset';

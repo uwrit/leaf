@@ -6,7 +6,7 @@
  */ 
 
 import Axios from 'axios';
-import jwt_decode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { AppConfig, DecodedIdToken, IdTokenDTO, UserContext } from '../models/Auth';
 
 /*
@@ -22,7 +22,7 @@ const getIdTokenKey = (config: AppConfig) => {
  * to retrieve a user token.
  */
 const decodeToken = (token: string): UserContext => {
-    const decoded = jwt_decode(token) as DecodedIdToken;
+    const decoded = jwtDecode<DecodedIdToken>(token);
     const fullname = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
     const nameSplit = fullname.split('@');
     let name = fullname;

@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */ 
 
-import { generate as generateId } from 'shortid';
+import { nanoid as generateId } from 'nanoid';
 import { ConceptDatasetDTO, ConceptDatasetRow } from '../../models/cohort/ConceptDataset';
 import { Concept, ConceptId } from '../../models/concept/Concept';
 import { Panel } from '../../models/panel/Panel';

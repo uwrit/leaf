@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import { generate as generateId } from 'shortid';
+import { nanoid as generateId } from 'nanoid';
 import { Container, Row, Col, Button } from 'reactstrap';
 import AdminState, { AdminPanelLoadState } from '../../../models/state/AdminState';
 import { InformationModalState, ConfirmationModalState } from '../../../models/state/GeneralUiState';

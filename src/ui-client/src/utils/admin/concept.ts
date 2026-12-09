@@ -9,7 +9,7 @@ import { Concept as AdminConcept, ConceptSqlSet } from '../../models/admin/Conce
 import { Concept as UserConcept } from '../../models/concept/Concept';
 import { SqlConfiguration } from '../../models/admin/Configuration';
 import formatSql from '../formatSql';
-import { generate as generateId } from 'shortid';
+import { nanoid as generateId } from 'nanoid';
 
 const year = new Date().getFullYear();
 

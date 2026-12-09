@@ -13,7 +13,7 @@ import { removeAdminConceptSpecializationGroup, deleteAdminConceptSpecialization
 import { showConfirmationModal } from '../../../../actions/generalUi';
 import { setAdminConceptSpecialization } from '../../../../actions/admin/specialization';
 import { SpecializationDropdownOption } from '../SpecializationDropdownOption/SpecializationDropdownOption';
-import { generate as generateId } from 'shortid';
+import { nanoid as generateId } from 'nanoid';
 import { Row, Col, Container } from 'reactstrap';
 
 interface Props {
