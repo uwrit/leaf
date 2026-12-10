@@ -19,6 +19,7 @@ using Services.Authentication;
 using Services.Cohort;
 using Services.Network;
 using Services.Search;
+using Services.Startup;
 using Xunit;
 
 namespace IntegrationTests
@@ -35,7 +36,7 @@ namespace IntegrationTests
 
         static IOptions<AppDbOptions> AppDb() => Options.Create(new AppDbOptions
         {
-            ConnectionString = Db.ConnectionString(Db.LeafDb),
+            ConnectionString = SqlServerConnectionString.WithLegacyEncryptionDefaults(Db.ConnectionString(Db.LeafDb)).ConnectionString,
             DefaultTimeout = Db.TimeoutSeconds
         });
 

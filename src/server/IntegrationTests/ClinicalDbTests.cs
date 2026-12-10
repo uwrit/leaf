@@ -29,7 +29,7 @@ namespace IntegrationTests
     {
         protected abstract EngineProfile Engine { get; }
 
-        protected string ConnectionString => Db.ConnectionString(Engine.EnvVar);
+        protected string ConnectionString => Engine.PrepareConnectionString(Db.ConnectionString(Engine.EnvVar));
 
         /// <summary>
         /// What the driver reports for each column type, and what each ILeafDbDataReader
@@ -287,7 +287,7 @@ namespace IntegrationTests
             return output.ToString();
         }
 
-        async Task<string> Scalar(string connStr, string sql, QueryParameter[] parameters)
+        protected async Task<string> Scalar(string connStr, string sql, QueryParameter[] parameters)
         {
             try
             {
@@ -338,6 +338,33 @@ namespace IntegrationTests
             var preparer = new SharedSqlServerCachedCohortPreparer(new FakeCohortFetcher(), Engine.Dialect(), CompilerOptions());
             var output = await RunDemographics(connStr, preparer);
             Snapshot.Match($"{Engine.Name}.DemographicsSharedServer", output);
+        }
+
+        /// <summary>
+        /// How SQL Server connection strings with different encryption settings connect: as
+        /// configured, with the defaults Leaf adds at startup, and with Encrypt=True. The test
+        /// server uses a self-signed certificate, as many sites do.
+        /// </summary>
+        [Fact]
+        public async Task Encryption()
+        {
+            var configured = Db.ConnectionString(Engine.EnvVar);
+            var variants = new (string Label, string ConnectionString)[]
+            {
+                ("as configured (no Encrypt setting)", configured),
+                ("with Leaf's startup defaults", Engine.PrepareConnectionString(configured)),
+                ("Encrypt=True", $"{configured};Encrypt=True"),
+                ("Encrypt=True;TrustServerCertificate=True", $"{configured};Encrypt=True;TrustServerCertificate=True"),
+            };
+
+            var output = new StringBuilder();
+            output.AppendLine("# SqlServer: connecting with each encryption setting (self-signed server certificate)");
+            foreach (var (label, connStr) in variants)
+            {
+                output.AppendLine($"{label}: {await Scalar(connStr, "SELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID", Array.Empty<QueryParameter>())}");
+            }
+
+            Snapshot.Match($"{Engine.Name}.Encryption", output.ToString());
         }
     }
 
