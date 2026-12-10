@@ -21,7 +21,7 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
     <PackageReference Include="Npgsql" Version="10.0.4" />
-    <PackageReference Include="System.Data.OracleClient" Version="1.0.8" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.401" />
     <PackageReference Include="Google.Cloud.BigQuery.V2" Version="2.3.0" />
   </ItemGroup>
 
@@ -46,7 +46,7 @@
     <None Remove="Compiler\" />
     <None Remove="MySql.Data" />
     <None Remove="Npgsql" />
-    <None Remove="System.Data.OracleClient" />
+    <None Remove="Oracle.ManagedDataAccess.Core" />
     <None Remove="Google.Cloud.BigQuery.V2" />
     <None Remove="Compiler\SqlBuilder\" />
   </ItemGroup>

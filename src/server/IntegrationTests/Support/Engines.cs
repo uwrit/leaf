@@ -85,6 +85,7 @@ namespace IntegrationTests.Support
             Executor = () => new OracleQueryExecutor(),
             Dialect = () => new PlSqlDialect(),
             Preparer = (f, d, o) => new OracleCachedCohortPreparer(f, d, o),
+            PrepareConnectionString = cs => OracleConnectionString.WithManagedDriverKeywords(cs).ConnectionString,
             FromDual = " FROM DUAL",
         };
     }

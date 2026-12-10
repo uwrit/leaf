@@ -1,25 +1,25 @@
 # Oracle: ISqlDialect.DateAdd(increment, n, birth_date) for P1, born 1970-01-15 00:00:00
 Minute 1: birth_date + NUMTODSINTERVAL(1, 'MINUTE')
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1970-01-15 00:01:00 (Unspecified)
 Minute -100: birth_date + NUMTODSINTERVAL(-100, 'MINUTE')
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1970-01-14 22:20:00 (Unspecified)
 Hour 1: birth_date + NUMTODSINTERVAL(1, 'HOUR')
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1970-01-15 01:00:00 (Unspecified)
 Hour -100: birth_date + NUMTODSINTERVAL(-100, 'HOUR')
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1970-01-10 20:00:00 (Unspecified)
 Day 1: birth_date + NUMTODSINTERVAL(1, 'DAY')
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1970-01-16 00:00:00 (Unspecified)
 Day -100: birth_date + NUMTODSINTERVAL(-100, 'DAY')
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1969-10-07 00:00:00 (Unspecified)
 Week 1: birth_date + NUMTODSINTERVAL(7, 'DAY')
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1970-01-22 00:00:00 (Unspecified)
 Week -100: birth_date + NUMTODSINTERVAL(-700, 'DAY')
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1968-02-15 00:00:00 (Unspecified)
 Month 1: ADD_MONTHS(birth_date, 1)
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1970-02-15 00:00:00 (Unspecified)
 Month -100: ADD_MONTHS(birth_date, -100)
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1961-09-15 00:00:00 (Unspecified)
 Year 1: ADD_MONTHS(birth_date, 12)
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1971-01-15 00:00:00 (Unspecified)
 Year -100: ADD_MONTHS(birth_date, -1200)
-  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  DateTime 1870-01-15 00:00:00 (Unspecified)

@@ -1,0 +1,15 @@
+# Oracle: connecting with each option: session user
+as configured (Data Source=//host:port/service): LEAF
+Data Source=host:port/service: LEAF
+Data Source=(DESCRIPTION=...): LEAF
+Data Source=an alias not in tnsnames.ora: error OracleException: ORA-12154: Cannot connect to database.
+Unicode=true: LEAF
+Unicode=false: LEAF
+Integrated Security=false: LEAF
+Integrated Security=true: error ArgumentException: ORA-50008: 'Integrated Security' is an invalid connection string attribute
+Persist Security Info=false: LEAF
+Pooling=false: LEAF
+Min Pool Size=1;Max Pool Size=5: LEAF
+Load Balance Timeout=30: LEAF
+Omit Oracle Connection Name=true: LEAF
+Enlist=false: LEAF

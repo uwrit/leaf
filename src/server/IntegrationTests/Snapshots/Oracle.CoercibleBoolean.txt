@@ -1,3 +1,44 @@
 # Oracle: SELECT * FROM leaf_it_types (row 1 has values, row 2 is all NULL)
 #   row: GetNullableCoercibleBoolean(int) | GetNullableCoercibleBoolean(int?)
-error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+C_VARCHAR2
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+C_NVARCHAR2
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+C_CHAR
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+C_NUMBER_INT
+  1: int null | int? null
+  2: int null | int? null
+C_NUMBER_BIGINT
+  1: int null | int? null
+  2: int null | int? null
+C_NUMBER_FLAG
+  1: int True | int? True
+  2: int null | int? null
+C_NUMBER_DEC
+  1: int null | int? null
+  2: int null | int? null
+C_BINARY_DOUBLE
+  1: int null | int? null
+  2: int null | int? null
+C_FLOAT
+  1: int null | int? null
+  2: int null | int? null
+C_DATE
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+C_TIMESTAMP
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+C_TIMESTAMP_TZ
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+C_RAW16
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+C_GUID_STRING
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null

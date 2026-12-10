@@ -1,2 +1,2 @@
 # Oracle: demographics for cohort P1 (exported), P2, P3 (exported, all NULL); P4 not in cohort
-error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+error OracleException: ORA-14459: missing GLOBAL keyword

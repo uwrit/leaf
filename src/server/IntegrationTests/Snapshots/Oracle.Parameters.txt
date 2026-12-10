@@ -1,25 +1,25 @@
 # Oracle: parameters named as ISqlDialect.ToSqlParamName does (@v)
 Guid 6f9619ff-8b86-d011-b42d-00c04fc964ff
-  rows where p_guid = @v: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
-  echo: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  rows where p_guid = @v: error OracleException: ORA-00936: missing expression
+  echo: error OracleException: ORA-00936: missing expression
 Boolean True
-  rows where p_bool = @v: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
-  echo: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  rows where p_bool = @v: error OracleException: ORA-00936: missing expression
+  echo: error OracleException: ORA-00936: missing expression
 DateTime 2001-02-03 04:05:06 (Unspecified)
-  rows where p_datetime = @v: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
-  echo: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  rows where p_datetime = @v: error OracleException: ORA-00936: missing expression
+  echo: error OracleException: ORA-00936: missing expression
 DateTime, date column 2001-02-03 00:00:00 (Unspecified)
-  rows where p_date = @v: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
-  echo: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  rows where p_date = @v: error OracleException: ORA-00936: missing expression
+  echo: error OracleException: ORA-00936: missing expression
 String "abc"
-  rows where p_string = @v: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
-  echo: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  rows where p_string = @v: error OracleException: ORA-00936: missing expression
+  echo: error OracleException: ORA-00936: missing expression
 Int32 42
-  rows where p_int = @v: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
-  echo: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  rows where p_int = @v: error OracleException: ORA-00936: missing expression
+  echo: error OracleException: ORA-00936: missing expression
 Decimal 12.345
-  rows where p_decimal = @v: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
-  echo: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  rows where p_decimal = @v: error OracleException: ORA-00936: missing expression
+  echo: error OracleException: ORA-00936: missing expression
 Double 1.5
-  rows where p_double = @v: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
-  echo: error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+  rows where p_double = @v: error OracleException: ORA-00936: missing expression
+  echo: error OracleException: ORA-00936: missing expression
