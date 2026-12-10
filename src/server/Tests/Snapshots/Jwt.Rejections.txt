@@ -1,0 +1,7 @@
+unknown issuer: rejected, NullReferenceException
+partner that is not an interrogator: rejected, NullReferenceException
+own issuer, other key: rejected, NullReferenceException
+expired: rejected, SecurityTokenExpiredException
+changed payload: rejected, SecurityTokenInvalidSignatureException
+unsigned: rejected, SecurityTokenInvalidSignatureException
+not a token: rejected, AuthenticationFailureException

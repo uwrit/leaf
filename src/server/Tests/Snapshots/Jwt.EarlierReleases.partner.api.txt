@@ -1,0 +1,31 @@
+same for tokens written by System.IdentityModel.Tokens.Jwt 5.3.0, 6.7.1, 6.29.0, 6.34.0
+identity: AuthenticationTypes.Federation, name , authenticated True
+  name claim http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name
+  role claim http://schemas.microsoft.com/ws/2008/06/identity/claims/role
+claims:
+  token-type = api-token (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:legacy.test; urn:leaf:iss:legacy.test)
+  iat = <time> (http://www.w3.org/2001/XMLSchema#integer64; urn:leaf:iss:legacy.test; urn:leaf:iss:legacy.test)
+  aud = urn:leaf:iss:legacy.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:legacy.test; urn:leaf:iss:legacy.test)
+  exp = <time> (http://www.w3.org/2001/XMLSchema#integer64; urn:leaf:iss:legacy.test; urn:leaf:iss:legacy.test)
+  iss = urn:leaf:iss:legacy.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:legacy.test; urn:leaf:iss:legacy.test)
+policies:
+  admin: denied
+  super: denied
+  institutional: denied
+  id-token: denied
+  access-token: denied
+  api-token: allowed
+user context:
+  Identity: (null)
+  Issuer: urn:leaf:iss:legacy.test
+  UUID: (null)
+  IsInstitutional: False
+  IsAdmin: False
+  IsQuarantined: True
+  Roles: []
+  Groups: []
+  IdNonce: throws NullReferenceException
+  SessionType: Research
+  SessionNonce: (null)
+  Identified: False
+  AuthenticationMechanism: throws NullReferenceException
