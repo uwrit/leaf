@@ -19,61 +19,61 @@ namespace Tests
     public class NetworkEndpointProviderTests
     {
         [Fact]
-        public void GetEndpoints_Should_Only_Return_Active_HTTPS_Endpoints()
+        public async Task GetEndpoints_Should_Only_Return_Active_HTTPS_Endpoints()
         {
             var provider = GetProvider(MixedEndpoints);
 
-            var https = provider.GetEndpointsAsync().Result;
+            var https = await provider.GetEndpointsAsync();
 
             Assert.All(https, e => Assert.True(e.Address.Scheme == Uri.UriSchemeHttps && (e.IsInterrogator || e.IsResponder)));
         }
 
         [Fact]
-        public void GetEndpointsWithIdentity_Should_Only_Return_Active_HTTPS_Endpoints()
+        public async Task GetEndpointsWithIdentity_Should_Only_Return_Active_HTTPS_Endpoints()
         {
             var provider = GetProvider(MixedEndpoints);
 
-            var result = provider.GetEndpointsWithIdentityAsync().Result;
+            var result = await provider.GetEndpointsWithIdentityAsync();
 
             Assert.All(result.Endpoints, e => Assert.True(e.Address.Scheme == Uri.UriSchemeHttps && (e.IsInterrogator || e.IsResponder)));
         }
 
         [Fact]
-        public void GetResponders_Should_Only_Return_HTTPS_Responders_Endpoints()
+        public async Task GetResponders_Should_Only_Return_HTTPS_Responders_Endpoints()
         {
             var provider = GetProvider(MixedEndpoints);
 
-            var endpoints = provider.GetRespondersAsync().Result;
+            var endpoints = await provider.GetRespondersAsync();
 
             Assert.All(endpoints, e => Assert.True(e.IsResponder && e.Address.Scheme == Uri.UriSchemeHttps));
         }
 
         [Fact]
-        public void GetRespondersWithIdentity_Should_Only_Return_HTTPS_Responders_Endpoints()
+        public async Task GetRespondersWithIdentity_Should_Only_Return_HTTPS_Responders_Endpoints()
         {
             var provider = GetProvider(MixedEndpoints);
 
-            var result = provider.GetRespondersWithIdentityAsync().Result;
+            var result = await provider.GetRespondersWithIdentityAsync();
 
             Assert.All(result.Endpoints, e => Assert.True(e.IsResponder && e.Address.Scheme == Uri.UriSchemeHttps));
         }
 
         [Fact]
-        public void GetInterrogators_Should_Only_Return_HTTPS_Responders_Endpoints()
+        public async Task GetInterrogators_Should_Only_Return_HTTPS_Responders_Endpoints()
         {
             var provider = GetProvider(MixedEndpoints);
 
-            var endpoints = provider.GetInterrogatorsAsync().Result;
+            var endpoints = await provider.GetInterrogatorsAsync();
 
             Assert.All(endpoints, e => Assert.True(e.IsInterrogator && e.Address.Scheme == Uri.UriSchemeHttps));
         }
 
         [Fact]
-        public void GetInterrogatorsWithIdentity_Should_Only_Return_HTTPS_Responders_Endpoints()
+        public async Task GetInterrogatorsWithIdentity_Should_Only_Return_HTTPS_Responders_Endpoints()
         {
             var provider = GetProvider(MixedEndpoints);
 
-            var result = provider.GetInterrogatorsWithIdentityAsync().Result;
+            var result = await provider.GetInterrogatorsWithIdentityAsync();
 
             Assert.All(result.Endpoints, e => Assert.True(e.IsInterrogator && e.Address.Scheme == Uri.UriSchemeHttps));
         }
@@ -107,61 +107,61 @@ namespace Tests
     public class AdminNetworkEndpointManagerTests
     {
         [Fact]
-        public void GetEndpoints_Should_Return_All_Endpoints()
+        public async Task GetEndpoints_Should_Return_All_Endpoints()
         {
             var manager = GetManager(MixedEndpoints);
 
-            var endpoints = manager.GetEndpointsAsync().Result;
+            var endpoints = await manager.GetEndpointsAsync();
 
             Assert.Equal(MixedEndpoints.Count(), endpoints.Count());
         }
 
         [Fact]
-        public void GetEndpointsWithIdentity_Should_Return_All_Endpoints()
+        public async Task GetEndpointsWithIdentity_Should_Return_All_Endpoints()
         {
             var manager = GetManager(MixedEndpoints);
 
-            var result = manager.GetEndpointsWithIdentityAsync().Result;
+            var result = await manager.GetEndpointsWithIdentityAsync();
 
             Assert.Equal(MixedEndpoints.Count(), result.Endpoints.Count());
         }
 
         [Fact]
-        public void GetResponders_Should_Only_Return_Responders_Endpoints()
+        public async Task GetResponders_Should_Only_Return_Responders_Endpoints()
         {
             var manager = GetManager(MixedEndpoints);
 
-            var endpoints = manager.GetRespondersAsync().Result;
+            var endpoints = await manager.GetRespondersAsync();
 
             Assert.All(endpoints, e => Assert.True(e.IsResponder));
         }
 
         [Fact]
-        public void GetRespondersWithIdentity_Should_Only_Return_Responders_Endpoints()
+        public async Task GetRespondersWithIdentity_Should_Only_Return_Responders_Endpoints()
         {
             var manager = GetManager(MixedEndpoints);
 
-            var result = manager.GetRespondersWithIdentityAsync().Result;
+            var result = await manager.GetRespondersWithIdentityAsync();
 
             Assert.All(result.Endpoints, e => Assert.True(e.IsResponder));
         }
 
         [Fact]
-        public void GetInterrogators_Should_Only_Return_HTTPS_Responders_Endpoints()
+        public async Task GetInterrogators_Should_Only_Return_HTTPS_Responders_Endpoints()
         {
             var manager = GetManager(MixedEndpoints);
 
-            var endpoints = manager.GetInterrogatorsAsync().Result;
+            var endpoints = await manager.GetInterrogatorsAsync();
 
             Assert.All(endpoints, e => Assert.True(e.IsInterrogator));
         }
 
         [Fact]
-        public void GetInterrogatorsWithIdentity_Should_Only_Return_HTTPS_Responders_Endpoints()
+        public async Task GetInterrogatorsWithIdentity_Should_Only_Return_HTTPS_Responders_Endpoints()
         {
             var manager = GetManager(MixedEndpoints);
 
-            var result = manager.GetInterrogatorsWithIdentityAsync().Result;
+            var result = await manager.GetInterrogatorsWithIdentityAsync();
 
             Assert.All(result.Endpoints, e => Assert.True(e.IsInterrogator));
         }
@@ -176,12 +176,12 @@ namespace Tests
         }
 
         [Fact]
-        public void UpdateEndpointAsync_Should_Update_HTTPS_Endpoint()
+        public async Task UpdateEndpointAsync_Should_Update_HTTPS_Endpoint()
         {
             var manager = GetManager(MixedEndpoints);
             var update = new NetworkEndpoint { Id = 4, Name = "Site4", Issuer = "urn:leaf:iss:site4", Address = new Uri("https://leaf.site4.tld"), KeyId = "12309123khjg423khj4g", Certificate = new byte[] { }, IsResponder = true, IsInterrogator = true };
 
-            var updated = manager.UpdateEndpointAsync(update).Result;
+            var updated = await manager.UpdateEndpointAsync(update);
 
             Assert.Equal(4, update.Id);
             Assert.True(updated.IsInterrogator);
