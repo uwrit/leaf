@@ -6,7 +6,8 @@
  */ 
 
 import React from 'react';
-import { FormGroup, Input as BSInput, Label, FormText } from 'reactstrap';
+import { Input as BSInput, Label, FormText } from 'reactstrap';
+import FormGroup from '../../Other/FormGroup/FormGroup';
 import { PropertyProps as Props } from '../ConceptEditor/Props';
 
 export class Input extends React.PureComponent<Props> {

@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { DropdownItem, DropdownMenu, DropdownToggle, Input, InputGroup, InputGroupButtonDropdown } from 'reactstrap';
+import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Input, InputGroup } from 'reactstrap';
 import { DateDisplayMode, DateIncrementType, TimelinesConfiguration } from '../../models/timelines/Configuration';
 import { setTimelinesConfiguration, getLatestTimelinesDataFromConfig } from '../../actions/cohort/timelines';
 import './TimelinesDateRangeSelector.css';
@@ -46,8 +46,7 @@ export default class TimelinesDateRangeSelector extends React.Component<Props, S
                 <InputGroup>
 
                     {/* Before, After, Before+After */}
-                    <InputGroupButtonDropdown 
-                        addonType="append" 
+                    <Dropdown 
                         isOpen={modeDropdownOpen} 
                         toggle={this.toggleDateDisplayModeDropdown}>
                         <DropdownToggle 
@@ -70,7 +69,7 @@ export default class TimelinesDateRangeSelector extends React.Component<Props, S
                             )})}
 
                         </DropdownMenu>
-                    </InputGroupButtonDropdown>
+                    </Dropdown>
 
                     {/* Increment */}
                     <Input
@@ -82,8 +81,7 @@ export default class TimelinesDateRangeSelector extends React.Component<Props, S
                     />
 
                     {/* Increment Type */}
-                    <InputGroupButtonDropdown 
-                        addonType="append" 
+                    <Dropdown 
                         isOpen={incrementTypeDropdownOpen} 
                         toggle={this.toggleIncrementTypeDropdown}>
                         <DropdownToggle 
@@ -106,7 +104,7 @@ export default class TimelinesDateRangeSelector extends React.Component<Props, S
                             )})}
 
                         </DropdownMenu>
-                    </InputGroupButtonDropdown>
+                    </Dropdown>
 
                 </InputGroup>
             </div>

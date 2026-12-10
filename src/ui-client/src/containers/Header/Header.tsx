@@ -54,7 +54,7 @@ class Header extends React.PureComponent<Props> {
         const c = 'header';
 
         return (
-            <Navbar id={`${c}-container`} className="d-flex justify-content-between mb-3">
+            <Navbar id={`${c}-container`} className="d-flex justify-content-between mb-3" container={false}>
                 <div className={`${c}-content-side`}>
                     <div className={`${c}-title`} >
                         <img alt="leaf-logo" className="logo" src={publicUrl('/images/logos/apps/leaf.svg')} />

@@ -7,7 +7,8 @@
 
 import React from 'react';
 import { connect } from 'react-redux';
-import { Button, FormGroup, Input, Label } from 'reactstrap';
+import { Button, Input, Label } from 'reactstrap';
+import FormGroup from '../../components/Other/FormGroup/FormGroup';
 import { Dispatch } from 'redux';
 import { toggleSaveQueryPane } from '../../actions/generalUi';
 import { setCurrentQuery, requestQuerySave, setRunAfterSave } from '../../actions/queries';

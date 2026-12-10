@@ -7,7 +7,8 @@
 
 import React from 'react';
 import REDCapImportSection from './REDCapImportSection';
-import { FormGroup, Label, Input } from 'reactstrap';
+import { Label, Input } from 'reactstrap';
+import FormGroup from '../../../Other/FormGroup/FormGroup';
 import { REDCapImportState } from '../../../../models/state/Import';
 
 interface Props {

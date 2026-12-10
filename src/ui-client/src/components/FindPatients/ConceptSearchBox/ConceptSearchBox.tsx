@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { DropdownItem, DropdownMenu, DropdownToggle, Input, InputGroup, InputGroupButtonDropdown } from 'reactstrap';
+import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Input, InputGroup } from 'reactstrap';
 import { fetchSearchTreeFromConceptHint, fetchSearchTreeFromTerms, showDrillTree } from '../../../actions/concepts';
 import { requestConceptEquivalentHint, requestConceptHints, setSearchRoot, setSearchTerm } from '../../../actions/conceptSearch';
 import { ConceptsSearchState, ConceptsState } from '../../../models/state/AppState';
@@ -81,10 +81,9 @@ export default class ConceptSearchBox extends React.PureComponent<Props, State> 
             <div className={`${c}-container`}>
                 <InputGroup>
 
-                    {/* Roots dropdown (e.g. All Concepts, Demographics, etc.) */}
-                    <InputGroupButtonDropdown 
-                        addonType="append" 
-                        className={`${c}-roots-dropdown`}
+                    {/* Roots dropdown (e.g. All Concepts, Demographics, etc.). Inside an InputGroup,
+                      * reactstrap 9 renders the toggle and menu without a wrapping element. */}
+                    <Dropdown 
                         isOpen={showRootsDropdown} 
                         toggle={this.toggleRootsDropdown}>
                         <DropdownToggle 
@@ -109,7 +108,7 @@ export default class ConceptSearchBox extends React.PureComponent<Props, State> 
                                 )
                             })}
                         </DropdownMenu>
-                    </InputGroupButtonDropdown>
+                    </Dropdown>
                     
                     {/* Search box container */}
                     <div className={`${c}-input-container`}>

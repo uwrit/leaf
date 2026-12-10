@@ -6,7 +6,8 @@
  */ 
 
 import React from 'react';
-import { FormGroup, Label, FormText, DropdownToggle } from 'reactstrap';
+import { Label, FormText, DropdownToggle } from 'reactstrap';
+import FormGroup from '../../../Other/FormGroup/FormGroup';
 import { PropertyProps } from '../Props';
 import { ConceptSqlSet } from '../../../../models/admin/Concept';
 import { FaChevronDown } from 'react-icons/fa';

@@ -16,14 +16,10 @@
     flex-basis: 0;
 }
 
-.concept-search-roots-dropdown {
+.concept-search-roots-dropdown-toggle {
     flex: 0 0 23%;
     margin-right: 2px;
     order: 0;
-    overflow: hidden;
-}
-
-.concept-search-roots-dropdown-toggle {
     background-color: transparent !important;
     border: none !important;
     border-radius: 4px !important;

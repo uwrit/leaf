@@ -93,7 +93,7 @@
     vertical-align: top;
 }
 
-.timelines-control-panel-step .input-group-append > button {
+.timelines-control-panel-step .input-group > .dropdown-toggle {
     background-color: rgb(245, 245, 245) !important;
     border: none !important;
     border-radius: 4px !important;
@@ -101,7 +101,7 @@
     padding: 4px !important;
 }
 
-.timelines-control-panel-step .input-group-append > button:hover {
+.timelines-control-panel-step .input-group > .dropdown-toggle:hover {
     background-color: rgb(230, 230, 230) !important;
 }
 
@@ -112,7 +112,8 @@
 }
 
 .timelines-control-panel-step-subcomponent,
-.timelines-control-panel-step .input-group-append button {
+.timelines-control-panel-step .input-group > .dropdown-toggle,
+.timelines-control-panel-step .input-group > .dropdown-menu button {
     font-size: 1.1rem !important;
 }
 

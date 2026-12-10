@@ -6,7 +6,8 @@
  */ 
 
 import React from 'react';
-import { FormGroup, Input, Label } from 'reactstrap';
+import { Input, Label } from 'reactstrap';
+import FormGroup from '../Other/FormGroup/FormGroup';
 import { State as AttestationState } from '../../containers/Attestation/Attestation';
 import { SessionType } from '../../models/Session';
 import AttestationRow from './AttestationRow';

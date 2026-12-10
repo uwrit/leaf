@@ -6,15 +6,14 @@
  */ 
 
 import React from 'react';
-import { Dropdown, DropdownItem, DropdownToggle, DropdownMenu, FormGroup } from 'reactstrap';
+import { Dropdown, DropdownItem, DropdownToggle, DropdownMenu, FormText, Label } from 'reactstrap';
+import FormGroup from '../../../Other/FormGroup/FormGroup';
 import { FaChevronDown } from 'react-icons/fa';
-import Label from 'reactstrap/lib/Label';
 import { ConfirmationModalState, InformationModalState } from '../../../../models/state/GeneralUiState';
 import { showConfirmationModal, showInfoModal } from '../../../../actions/generalUi';
 import { DatasetQueryCategory } from '../../../../models/admin/Dataset';
 import { TextArea } from '../../Section/TextArea';
 import { saveAdminDatasetQueryCategory, removeAdminDatasetQueryCategory, undoAdminDatasetQueryCategoryChange, setAdminUneditedDatasetQueryCategory, deleteAdminDatasetQueryCategory, setAdminDatasetQueryCategory } from '../../../../actions/admin/datasetQueryCategory';
-import FormText from 'reactstrap/lib/FormText';
 
 interface Props {
     currentCategory?: DatasetQueryCategory;

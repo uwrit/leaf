@@ -48,12 +48,14 @@ export class SidebarTab extends React.PureComponent<Props, State> {
                 <li className={classes.join(' ')} id={id}>
                     <span className={`${c}-icon`}>{config.icon}</span>
                     <span className={`${c}-text`}>{config.display}</span>
+                    {/* Bootstrap 5 leaves room for the tooltip's arrow through the popper offset, not padding. */}
                     {config.index !== Routes.AdminPanel &&
                     <Tooltip 
                         autohide={true}
                         className={`${c}-tooltip`}
                         delay={0}
                         isOpen={this.state.tooltipOpen} 
+                        offset={[0, 4]}
                         placement="right" 
                         target={id} 
                         toggle={this.toggleTooltip}>

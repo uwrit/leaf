@@ -288,7 +288,17 @@
 }
 
 .dropdown-menu.show {
+    animation: dropdown-menu-fade-in 0.3s;
     opacity: 1;
+}
+
+/*
+ * reactstrap 9 renders an opening menu as a new element that already has .show, so the
+ * opacity transition above has nothing to start from; the animation fades it in instead.
+ */
+@keyframes dropdown-menu-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .same-sequence-dropdown-increment {
