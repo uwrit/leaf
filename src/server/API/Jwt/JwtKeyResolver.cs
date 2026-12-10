@@ -49,12 +49,12 @@ namespace API.Jwt
 
             if (kid == jwtOpts.KeyId && securityToken.Issuer == jwtOpts.Issuer)
             {
-                return new SecurityKey[] { new X509SecurityKey(new X509Certificate2(jwtOpts.Certificate)) };
+                return new SecurityKey[] { new X509SecurityKey(X509CertificateLoader.LoadCertificate(jwtOpts.Certificate)) };
             }
             var ne = cache.GetInterrogatorOrDefault(securityToken.Issuer);
             if (ne.KeyId == kid)
             {
-                return new SecurityKey[] { new X509SecurityKey(new X509Certificate2(ne.Certificate)) };
+                return new SecurityKey[] { new X509SecurityKey(X509CertificateLoader.LoadCertificate(ne.Certificate)) };
             }
 
             refresh.TryEnqueue(ne);

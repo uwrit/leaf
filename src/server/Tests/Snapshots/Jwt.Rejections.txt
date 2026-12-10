@@ -4,4 +4,4 @@ own issuer, other key: rejected, NullReferenceException
 expired: rejected, SecurityTokenExpiredException
 changed payload: rejected, SecurityTokenInvalidSignatureException
 unsigned: rejected, SecurityTokenInvalidSignatureException
-not a token: rejected, AuthenticationFailureException
+not a token: rejected, SecurityTokenMalformedException
