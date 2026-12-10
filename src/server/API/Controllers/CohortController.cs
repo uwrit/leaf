@@ -70,7 +70,7 @@ namespace API.Controllers
             {
                 return StatusCode(lde.StatusCode);
             }
-            catch (LeafCompilerException ex)
+            catch (LeafCompilerException)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }
@@ -124,7 +124,7 @@ namespace API.Controllers
             {
                 return StatusCode(lde.StatusCode);
             }
-            catch (LeafCompilerException ex)
+            catch (LeafCompilerException)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }
@@ -166,7 +166,7 @@ namespace API.Controllers
             {
                 return StatusCode(lde.StatusCode);
             }
-            catch (LeafCompilerException ex)
+            catch (LeafCompilerException)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }
@@ -205,7 +205,7 @@ namespace API.Controllers
             {
                 return StatusCode(lde.StatusCode);
             }
-            catch (LeafCompilerException ex)
+            catch (LeafCompilerException)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError);
             }

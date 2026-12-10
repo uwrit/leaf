@@ -128,6 +128,92 @@ namespace IntegrationTests
             Snapshot.Match($"{Engine.Name}.Parameters", output.ToString());
         }
 
+        static readonly DateIncrementType[] DateIncrements =
+        {
+            DateIncrementType.Minute, DateIncrementType.Hour, DateIncrementType.Day,
+            DateIncrementType.Week, DateIncrementType.Month, DateIncrementType.Year,
+        };
+
+        /// <summary>
+        /// ISqlDialect.DateAdd for each increment, applied to P1's birth_date (1970-01-15).
+        /// Leaf uses it for date ranges relative to today ("in the last 30 days") and for the
+        /// time allowed between sequential panels ("within 2 weeks of").
+        /// </summary>
+        [Fact]
+        public async Task DateAdd()
+        {
+            var connStr = ConnectionString;
+            var dialect = Engine.Dialect();
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: ISqlDialect.DateAdd(increment, n, birth_date) for P1, born 1970-01-15 00:00:00");
+
+            foreach (var increment in DateIncrements)
+            {
+                foreach (var n in new[] { 1, -100 })
+                {
+                    var expression = dialect.DateAdd(increment, n, "birth_date");
+                    var sql = $"SELECT {expression} AS v FROM leaf_it_person WHERE person_id = 'P1'";
+                    output.AppendLine($"{increment} {n}: {expression}");
+                    output.AppendLine($"  {await Scalar(connStr, sql, Array.Empty<QueryParameter>())}");
+                }
+            }
+
+            Snapshot.Match($"{Engine.Name}.DateAdd", output.ToString());
+        }
+
+        /// <summary>
+        /// The two GetNullableCoercibleBoolean overloads on each column type. DemographicsExecutor
+        /// reads the married, Hispanic and deceased flags with the int? overload (the column is
+        /// optional), so it should read a column exactly as the int overload does.
+        /// </summary>
+        [Fact]
+        public async Task CoercibleBoolean()
+        {
+            var connStr = ConnectionString;
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: SELECT * FROM leaf_it_types (row 1 has values, row 2 is all NULL)");
+            output.AppendLine("#   row: GetNullableCoercibleBoolean(int) | GetNullableCoercibleBoolean(int?)");
+
+            try
+            {
+                var reader = await Engine.Executor().ExecuteReaderAsync(
+                    connStr, "SELECT * FROM leaf_it_types ORDER BY id", Db.TimeoutSeconds, CancellationToken.None);
+                try
+                {
+                    var columns = reader.GetColumnSchema().ToArray();
+                    var cells = columns.Select(_ => new StringBuilder()).ToArray();
+
+                    while (reader.Read())
+                    {
+                        var id = Format.Value(reader.GetNullableObject(0));
+                        for (var i = 1; i < columns.Length; i++)
+                        {
+                            int? index = i;
+                            cells[i].AppendLine(
+                                $"  {id}: int {Try(() => reader.GetNullableCoercibleBoolean(i))}" +
+                                $" | int? {Try(() => reader.GetNullableCoercibleBoolean(index))}");
+                        }
+                    }
+
+                    for (var i = 1; i < columns.Length; i++)
+                    {
+                        output.AppendLine(columns[i].ColumnName);
+                        output.Append(cells[i]);
+                    }
+                }
+                finally
+                {
+                    await reader.CloseAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                output.AppendLine(Format.Error(ex));
+            }
+
+            Snapshot.Match($"{Engine.Name}.CoercibleBoolean", output.ToString());
+        }
+
         // The demographics query a site might configure, against Seed/*.sql's leaf_it_person.
         const string PersonQuery =
             "SELECT person_id AS personId, postal_code AS addressPostalCode, state AS addressState, " +

@@ -6,13 +6,30 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
+using System.Globalization;
 using System.Threading.Tasks;
 using System.Linq;
 using Google.Cloud.BigQuery.V2;
 using Model.Compiler;
+using Model.Schema;
 
 namespace Services.Compiler
 {
+    /// <summary>
+    /// The schema check accepts numeric columns for yes/no fields (such as the demographics
+    /// married, Hispanic and deceased flags): 0 reads as false, 1 as true, any other number as null.
+    /// </summary>
+    static class CoercibleBoolean
+    {
+        public static bool? FromNumber(object value)
+        {
+            var number = Convert.ToDecimal(value, CultureInfo.InvariantCulture);
+            if (number == 0) return false;
+            if (number == 1) return true;
+            return null;
+        }
+    }
+
     public class WrappedDbDataReader : ILeafDbDataReader
     {
         readonly DbConnection conn;
@@ -127,21 +144,17 @@ namespace Services.Compiler
 
         public bool? GetNullableCoercibleBoolean(int index)
         {
-            if (schema.ElementAt(index).DataType == typeof(int))
+            if (reader.IsDBNull(index)) return null;
+            if (schema.ElementAt(index).LeafDataType() == LeafType.Numeric)
             {
-                var val = reader.GetInt32(index);
-                if (val == 0 || val == 1)
-                {
-                    return Convert.ToBoolean(val);
-                }
-                return null;
+                return CoercibleBoolean.FromNumber(reader.GetValue(index));
             }
-            return GetNullableBoolean(index);
+            return reader.GetBoolean(index);
         }
 
         public bool? GetNullableCoercibleBoolean(int? index)
         {
-            if (index.HasValue) return GetNullableBoolean(index);
+            if (index.HasValue) return GetNullableCoercibleBoolean(index.Value);
             return null;
         }
 
@@ -311,21 +324,17 @@ namespace Services.Compiler
 
         public bool? GetNullableCoercibleBoolean(int index)
         {
-            if (schema.ElementAt(index).DataType == typeof(int))
+            if (row[index] == null) return null;
+            if (schema.ElementAt(index).LeafDataType() == LeafType.Numeric)
             {
-                var val = (int)row[index];
-                if (val == 0 || val == 1)
-                {
-                    return Convert.ToBoolean(val);
-                }
-                return null;
+                return CoercibleBoolean.FromNumber(row[index]);
             }
             return GetNullableBoolean(index);
         }
 
         public bool? GetNullableCoercibleBoolean(int? index)
         {
-            if (index.HasValue) return GetNullableBoolean(index);
+            if (index.HasValue) return GetNullableCoercibleBoolean(index.Value);
             return null;
         }
 

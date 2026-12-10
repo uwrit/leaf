@@ -562,7 +562,7 @@ namespace API.Options
 
                 return auth;
             }
-            catch (UriFormatException ex)
+            catch (UriFormatException)
             {
                 throw new LeafConfigurationException($"{Config.Authentication.Logout.URI} must be a valid URI");
             }

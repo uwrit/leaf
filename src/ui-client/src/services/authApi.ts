@@ -11,10 +11,11 @@ import { AppConfig, DecodedIdToken, IdTokenDTO, UserContext } from '../models/Au
 
 /*
  * Return the id token key to look for
- * to retrieve a user token.
+ * to retrieve a user token. The key includes the server
+ * version, so a token saved by an earlier release isn't reused.
  */
 const getIdTokenKey = (config: AppConfig) => {
-    return `__leaf_idToken_v${config.version}_${window.location.pathname}__`;
+    return `__leaf_idToken_v${config.version.server}_${window.location.pathname}__`;
 };
 
 /*

@@ -40,7 +40,7 @@ namespace Model.Admin.User
             }
             catch (DbException db)
             {
-                log.LogError("Failed to search for Leaf users. Term:{@term}", term, db.ErrorCode, db.Message);
+                log.LogError("Failed to search for Leaf users. Term:{@term} Code:{Code} Error:{Error}", term, db.ErrorCode, db.Message);
                 db.MapThrow();
                 throw;
             }

@@ -12,22 +12,22 @@ c_char |  | System.String | String
   2: null | str null | int null | date null | bool null | guid !SqlNullValueException
 c_int |  | System.Int32 | Numeric
   1: Int32 42 | str "42" | int 42 | date !IndexOutOfRangeException | bool null | guid !MySqlException
-  2: null | str null | int null | date null | bool !SqlNullValueException | guid null
+  2: null | str null | int null | date null | bool null | guid null
 c_bigint |  | System.Int64 | Numeric
-  1: Int64 9000000000 | str "9000000000" | int !OverflowException | date !OverflowException | bool True | guid !MySqlException
+  1: Int64 9000000000 | str "9000000000" | int !OverflowException | date !OverflowException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_smallint |  | System.Int16 | Numeric
-  1: Int16 7 | str "7" | int 7 | date !IndexOutOfRangeException | bool True | guid !MySqlException
+  1: Int16 7 | str "7" | int 7 | date !IndexOutOfRangeException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_mediumint |  | System.Int32 | Numeric
   1: Int32 300 | str "300" | int 300 | date !IndexOutOfRangeException | bool null | guid !MySqlException
-  2: null | str null | int null | date null | bool !SqlNullValueException | guid null
+  2: null | str null | int null | date null | bool null | guid null
 c_tinyint |  | System.SByte | None
   1: SByte 100 | str "100" | int 100 | date !IndexOutOfRangeException | bool True | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_int_flag |  | System.Int32 | Numeric
   1: Int32 1 | str "1" | int 1 | date !IndexOutOfRangeException | bool True | guid !MySqlException
-  2: null | str null | int null | date null | bool !SqlNullValueException | guid null
+  2: null | str null | int null | date null | bool null | guid null
 c_boolean |  | System.Boolean | Bool
   1: Boolean True | str "True" | int 1 | date !FormatException | bool True | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
@@ -35,13 +35,13 @@ c_bit |  | System.UInt64 | None
   1: UInt64 1 | str "1" | int 1 | date !IndexOutOfRangeException | bool True | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_decimal |  | System.Decimal | Numeric
-  1: Decimal 12.345 | str "12.345" | int 12 | date !IndexOutOfRangeException | bool True | guid !MySqlException
+  1: Decimal 12.345 | str "12.345" | int 12 | date !IndexOutOfRangeException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_double |  | System.Double | Numeric
-  1: Double 1.5 | str "1.5" | int 2 | date !IndexOutOfRangeException | bool True | guid !MySqlException
+  1: Double 1.5 | str "1.5" | int 2 | date !IndexOutOfRangeException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_float |  | System.Single | Numeric
-  1: Single 2.25 | str "2.25" | int 2 | date !IndexOutOfRangeException | bool True | guid !MySqlException
+  1: Single 2.25 | str "2.25" | int 2 | date !IndexOutOfRangeException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_date |  | System.DateTime | DateTime
   1: DateTime 2001-02-03 00:00:00 (Unspecified) | str "02/03/2001 00:00:00" | int !InvalidCastException | date 2001-02-03 00:00:00 (Unspecified) | bool !InvalidCastException | guid !MySqlException

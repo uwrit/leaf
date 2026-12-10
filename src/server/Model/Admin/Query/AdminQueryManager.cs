@@ -43,7 +43,7 @@ namespace Model.Admin.Query
             }
             catch (DbException db)
             {
-                log.LogError("Failed to get Leaf user queries. UserId:{@userId}", userId, db.ErrorCode, db.Message);
+                log.LogError("Failed to get Leaf user queries. UserId:{@userId} Code:{Code} Error:{Error}", userId, db.ErrorCode, db.Message);
                 db.MapThrow();
                 throw;
             }

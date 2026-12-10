@@ -80,7 +80,7 @@ namespace API.Jobs
                     {
                         cache.Put(newState);
                     }
-                    log.LogInformation("Updated NetworkEndpoint. Old:{@{Old} New:{@New}", oldState, newState);
+                    log.LogInformation("Updated NetworkEndpoint. Old:{@Old} New:{@New}", oldState, newState);
                 }
                 catch (HttpRequestException hre)
                 {

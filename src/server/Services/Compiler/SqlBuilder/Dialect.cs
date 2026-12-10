@@ -56,7 +56,7 @@ namespace Services.Compiler.SqlBuilder
         public string Now() => "NOW()";
         public string Intersect() => "INTERSECT";
         public string Except() => throw new NotImplementedException();
-        public string DateAdd(DateIncrementType incrType, int interval, object date) => $"DATETIME_ADD({date}, INTERVAL {interval} {ToSqlTime(incrType)})";
+        public string DateAdd(DateIncrementType incrType, int interval, object date) => $"DATE_ADD({date}, INTERVAL {interval} {ToSqlTime(incrType)})";
         public string Convert(ColumnType targetType, object value) => $"CONVERT({value}, {ToSqlType(targetType)})";
         public string DeclareParam(string name, ColumnType type, object value) => $"SET @{name} := {value}";
         public string ToSqlParamName(string name) => $"@{name}";
@@ -86,7 +86,17 @@ namespace Services.Compiler.SqlBuilder
         public string Now() => "SYSDATE";
         public string Intersect() => "INTERSECT";
         public string Except() => "MINUS";
-        public string DateAdd(DateIncrementType incrType, int interval, object date) => $"{date} + INTERVAL '{interval}' {ToSqlTime(incrType)}";
+
+        // An INTERVAL literal has no WEEK and holds two digits by default (INTERVAL '365' DAY
+        // fails), and an INTERVAL of months fails when the day doesn't exist in the target
+        // month (August 31 minus 6 months). NUMTODSINTERVAL and ADD_MONTHS have neither problem.
+        public string DateAdd(DateIncrementType incrType, int interval, object date) => incrType switch
+        {
+            DateIncrementType.Month => $"ADD_MONTHS({date}, {interval})",
+            DateIncrementType.Year  => $"ADD_MONTHS({date}, {interval * 12})",
+            DateIncrementType.Week  => $"{date} + NUMTODSINTERVAL({interval * 7}, 'DAY')",
+            _ => $"{date} + NUMTODSINTERVAL({interval}, '{ToSqlTime(incrType)}')",
+        };
         public string Convert(ColumnType targetType, object value) => $"CAST({value} AS {ToSqlType(targetType)})";
         public string DeclareParam(string name, ColumnType type, object value) => $"{name} {ToSqlType(type)} := {value}";
         public string ToSqlParamName(string name) => $"@{name}";
@@ -111,7 +121,8 @@ namespace Services.Compiler.SqlBuilder
         public string Now() => "NOW()";
         public string Intersect() => "INTERSECT";
         public string Except() => "EXCEPT";
-        public string DateAdd(DateIncrementType incrType, int interval, object date) => $"{date} + INTERVAL '{interval}' {ToSqlTime(incrType)}";
+        // The INTERVAL 'n' unit form has no WEEK; the INTERVAL 'n unit' form takes every unit.
+        public string DateAdd(DateIncrementType incrType, int interval, object date) => $"{date} + INTERVAL '{interval} {ToSqlTime(incrType)}'";
         public string Convert(ColumnType targetType, object value) => $"CAST({value} AS {ToSqlType(targetType)})";
         public string DeclareParam(string name, ColumnType type, object value) => $"DECLARE {name} {ToSqlType(type)} = {value}";
         public string ToSqlParamName(string name) => $":{name}";
