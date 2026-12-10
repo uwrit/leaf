@@ -69,7 +69,28 @@ namespace Tests
             var compilerCtx = GetObservationCompilerContext(false, true);
             var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
 
-            Assert.Contains(ObservationColumns.EffectiveDate, executionCtx.CompiledQuery);
+            Assert.Contains($"{ObservationColumns.EffectiveDate} <= @late", executionCtx.CompiledQuery);
+            Assert.Contains(executionCtx.Parameters, p => p.Name == "late");
+        }
+
+        [Fact]
+        public async Task Observation_Should_Correctly_Reference_EarlyBound_Parameter()
+        {
+            var compilerCtx = GetObservationCompilerContext(true, false);
+            var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
+
+            Assert.Contains($"{ObservationColumns.EffectiveDate} >= @early", executionCtx.CompiledQuery);
+            Assert.Contains(executionCtx.Parameters, p => p.Name == "early");
+        }
+
+        [Fact]
+        public async Task Observation_Should_Correctly_Reference_Both_Bound_Parameters()
+        {
+            var compilerCtx = GetObservationCompilerContext(true, true);
+            var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
+
+            Assert.Contains($"{ObservationColumns.EffectiveDate} BETWEEN @early AND @late", executionCtx.CompiledQuery);
+            Assert.Contains(executionCtx.Parameters, p => p.Name == "early");
             Assert.Contains(executionCtx.Parameters, p => p.Name == "late");
         }
 
@@ -79,7 +100,7 @@ namespace Tests
             var compilerCtx = GetEncounterCompilerContext(false, true);
             var executionCtx = await datasetSqlCompiler.BuildDatasetSql(compilerCtx);
 
-            Assert.Contains(EncounterColumns.AdmitDate, executionCtx.CompiledQuery);
+            Assert.Contains($"{EncounterColumns.AdmitDate} <= @late", executionCtx.CompiledQuery);
             Assert.Contains(executionCtx.Parameters, p => p.Name == "late");
         }
 

@@ -1,0 +1,62 @@
+# MariaDb: SELECT * FROM leaf_it_types (row 1 has values, row 2 is all NULL)
+#   row: GetNullableCoercibleBoolean(int) | GetNullableCoercibleBoolean(int?)
+c_varchar
+  1: int !FormatException | int? !FormatException
+  2: int null | int? null
+c_text
+  1: int !FormatException | int? !FormatException
+  2: int null | int? null
+c_char
+  1: int !FormatException | int? !FormatException
+  2: int null | int? null
+c_int
+  1: int null | int? True
+  2: int !SqlNullValueException | int? null
+c_bigint
+  1: int True | int? True
+  2: int null | int? null
+c_smallint
+  1: int True | int? True
+  2: int null | int? null
+c_mediumint
+  1: int null | int? True
+  2: int !SqlNullValueException | int? null
+c_tinyint
+  1: int True | int? True
+  2: int null | int? null
+c_int_flag
+  1: int True | int? True
+  2: int !SqlNullValueException | int? null
+c_boolean
+  1: int True | int? True
+  2: int null | int? null
+c_bit
+  1: int True | int? True
+  2: int null | int? null
+c_decimal
+  1: int True | int? True
+  2: int null | int? null
+c_double
+  1: int True | int? True
+  2: int null | int? null
+c_float
+  1: int True | int? True
+  2: int null | int? null
+c_date
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+c_datetime
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+c_datetime6
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+c_timestamp
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+c_guid_string
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null
+c_binary16
+  1: int !InvalidCastException | int? !InvalidCastException
+  2: int null | int? null

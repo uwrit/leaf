@@ -1,0 +1,25 @@
+# Oracle: ISqlDialect.DateAdd(increment, n, birth_date) for P1, born 1970-01-15 00:00:00
+Minute 1: birth_date + INTERVAL '1' MINUTE
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Minute -100: birth_date + INTERVAL '-100' MINUTE
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Hour 1: birth_date + INTERVAL '1' HOUR
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Hour -100: birth_date + INTERVAL '-100' HOUR
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Day 1: birth_date + INTERVAL '1' DAY
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Day -100: birth_date + INTERVAL '-100' DAY
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Week 1: birth_date + INTERVAL '1' WEEK
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Week -100: birth_date + INTERVAL '-100' WEEK
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Month 1: birth_date + INTERVAL '1' MONTH
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Month -100: birth_date + INTERVAL '-100' MONTH
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Year 1: birth_date + INTERVAL '1' YEAR
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+Year -100: birth_date + INTERVAL '-100' YEAR
+  error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.

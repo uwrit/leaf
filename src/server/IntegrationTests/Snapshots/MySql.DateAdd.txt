@@ -1,0 +1,25 @@
+# MySql: ISqlDialect.DateAdd(increment, n, birth_date) for P1, born 1970-01-15 00:00:00
+Minute 1: DATETIME_ADD(birth_date, INTERVAL 1 MINUTE)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Minute -100: DATETIME_ADD(birth_date, INTERVAL -100 MINUTE)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Hour 1: DATETIME_ADD(birth_date, INTERVAL 1 HOUR)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Hour -100: DATETIME_ADD(birth_date, INTERVAL -100 HOUR)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Day 1: DATETIME_ADD(birth_date, INTERVAL 1 DAY)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Day -100: DATETIME_ADD(birth_date, INTERVAL -100 DAY)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Week 1: DATETIME_ADD(birth_date, INTERVAL 1 WEEK)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Week -100: DATETIME_ADD(birth_date, INTERVAL -100 WEEK)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Month 1: DATETIME_ADD(birth_date, INTERVAL 1 MONTH)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Month -100: DATETIME_ADD(birth_date, INTERVAL -100 MONTH)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Year 1: DATETIME_ADD(birth_date, INTERVAL 1 YEAR)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
+Year -100: DATETIME_ADD(birth_date, INTERVAL -100 YEAR)
+  error MySqlException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ') AS v FROM leaf_it_person WHERE person_id = 'P1'' at line 1
