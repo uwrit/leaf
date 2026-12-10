@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.DirectoryServices.AccountManagement;
 using System.DirectoryServices;
+using System.Runtime.Versioning;
 using Model.Authentication;
 using Model.Authorization;
 using Model.Options;
@@ -16,6 +17,7 @@ using Microsoft.Extensions.Options;
 
 namespace Services.Authorization
 {
+    [SupportedOSPlatform("windows")]
     public class ActiveDirectoryMembershipProvider : IMembershipProvider
     {
         readonly ContextOptions optionMask;

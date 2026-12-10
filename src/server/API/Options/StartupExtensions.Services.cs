@@ -3,6 +3,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
+using System;
 using API.Authentication;
 using API.Authorization;
 using API.Jobs;
@@ -271,6 +272,10 @@ namespace API.Options
                     break;
 
                 case AuthorizationMechanism.ActiveDirectory:
+                    if (!OperatingSystem.IsWindows())
+                    {
+                        throw new LeafConfigurationException("Active Directory authorization requires Windows (System.DirectoryServices is Windows-only)");
+                    }
                     services.AddSingleton<IMembershipProvider, ActiveDirectoryMembershipProvider>();
                     services.AddScoped<IFederatedEntitlementProvider, ActiveDirectoryEntitlementProvider>();
                     break;

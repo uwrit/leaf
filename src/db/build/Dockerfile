@@ -1,4 +1,5 @@
-FROM microsoft/mssql-server-linux:2017-latest
+# Docker Hub's microsoft/mssql-server-linux was retired; this is the same image on Microsoft's registry.
+FROM mcr.microsoft.com/mssql/server:2017-latest
 
 ARG sapw
 

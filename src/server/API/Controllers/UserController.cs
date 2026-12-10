@@ -93,7 +93,7 @@ namespace API.Controllers
 
                 var token = jwtProvider.AccessToken(HttpContext, attestation);
 
-                logger.LogInformation("Created Access Token. Attestation:{@Attestation} Token:{Token}", attestation, token);
+                logger.LogInformation("Created Access Token. Attestation:{@Attestation}", attestation);
 
                 return Ok(new AccessTokenDTO { AccessToken = token });
             }
@@ -118,13 +118,13 @@ namespace API.Controllers
             {
                 if (invalidatedCache.IsInvalidated(userContext.IdNonce))
                 {
-                    logger.LogWarning("Id token is invalidated. IdNonce:{IdNonce} Attestation:{@Attestation}", userContext.IdNonce);
+                    logger.LogWarning("Id token is invalidated. IdNonce:{IdNonce}", userContext.IdNonce);
                     return StatusCode(StatusCodes.Status401Unauthorized);
                 }
 
                 var token = jwtProvider.AccessToken(HttpContext);
 
-                logger.LogInformation("Refreshed Access Token. Token:{Token}", token);
+                logger.LogInformation("Refreshed Access Token");
 
                 return Ok(new AccessTokenDTO { AccessToken = token });
             }

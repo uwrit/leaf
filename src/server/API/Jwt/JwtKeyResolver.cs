@@ -51,12 +51,7 @@ namespace API.Jwt
             {
                 return new SecurityKey[] { new X509SecurityKey(new X509Certificate2(jwtOpts.Certificate)) };
             }
-            log.LogInformation("Token", token);
-            log.LogInformation("Security token", securityToken.Issuer);
-            log.LogInformation("Kid", kid);
-            log.LogInformation("Interrogators", cache.Interrogators().Select(i => $"{i.Name}, {i.Issuer}, {i.KeyId}"));
             var ne = cache.GetInterrogatorOrDefault(securityToken.Issuer);
-            log.LogInformation("Interrogator", ne);
             if (ne.KeyId == kid)
             {
                 return new SecurityKey[] { new X509SecurityKey(new X509Certificate2(ne.Certificate)) };
@@ -72,7 +67,7 @@ namespace API.Jwt
             var ok = kid != null && !string.IsNullOrEmpty(iss);
             if (!ok)
             {
-                log.LogInformation($"Received malformed JWT", token);
+                log.LogInformation("Received malformed JWT");
             }
 
             return ok;
