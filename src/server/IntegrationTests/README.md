@@ -49,4 +49,6 @@ These snapshots record the drivers Leaf uses today. They include some existing p
 
 - **PostgreSQL:** `DateTime` parameters are sent as `date`, so their time of day is dropped (`rows where p_datetime = :v: 0`).
 - **MySQL and MariaDB:** MySql.Data reports no `DataTypeName`, so Leaf's schema checks use the .NET type of each column. A driver that reports type names would go through a different mapping.
-- **Oracle:** System.Data.OracleClient needs Oracle's native client (`oci`), which isn't available on Linux or macOS, so every Oracle test records `DllNotFoundException`. Its behavior on Windows with the Oracle client installed is not tested here.
+- **Oracle:** Oracle.ManagedDataAccess reports no `DataTypeName` either, and it returns `NUMBER` columns as `Int16`, `Int32`, `Int64` or `Decimal` depending on their precision. Two problems in Leaf's Oracle SQL show up in the snapshots:
+  - The cohort cache is created with `CREATE TEMPORARY TABLE`, which Oracle rejects (`ORA-14459: missing GLOBAL keyword`), so the demographics and dynamic dataset tests record that error.
+  - `PlSqlDialect` names parameters `@v`, and Oracle expects `:v` (`ORA-00936: missing expression`).

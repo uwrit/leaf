@@ -190,24 +190,23 @@ namespace Services.Compiler
      */
     public class OracleQueryExecutor : BaseQueryExecutor
     {
-        System.Data.OracleClient.OracleType ToSqlType(object val)
+        // Leaf sends booleans as 1/0 and GUIDs as text, since Oracle before 23ai has no BOOLEAN
+        // and no GUID type. DateTime goes as DATE, which keeps whole seconds.
+        static Oracle.ManagedDataAccess.Client.OracleParameter ToSqlParameter(QueryParameter q)
         {
-            if (val is string)   return System.Data.OracleClient.OracleType.NVarChar;
-            if (val is decimal)  return System.Data.OracleClient.OracleType.Float;
-            if (val is double)   return System.Data.OracleClient.OracleType.Double;
-            if (val is int)      return System.Data.OracleClient.OracleType.Int32;
-            if (val is bool)     return System.Data.OracleClient.OracleType.Int32;
-            if (val is Guid)     return System.Data.OracleClient.OracleType.NVarChar;
-            if (val is DateTime) return System.Data.OracleClient.OracleType.DateTime;
-            return System.Data.OracleClient.OracleType.NVarChar;
-        }
-
-        System.Data.OracleClient.OracleParameter ToSqlParameter(QueryParameter q)
-        {
-            var parameter = new System.Data.OracleClient.OracleParameter($":{q.Name}", ToSqlType(q.Value));
-            parameter.Value = q.Value;
-
-            return parameter;
+            var (type, value) = q.Value switch
+            {
+                string s   => (Oracle.ManagedDataAccess.Client.OracleDbType.NVarchar2, (object)s),
+                decimal d  => (Oracle.ManagedDataAccess.Client.OracleDbType.Decimal, d),
+                double d   => (Oracle.ManagedDataAccess.Client.OracleDbType.Double, d),
+                int i      => (Oracle.ManagedDataAccess.Client.OracleDbType.Int32, i),
+                bool b     => (Oracle.ManagedDataAccess.Client.OracleDbType.Int32, b ? 1 : 0),
+                Guid g     => (Oracle.ManagedDataAccess.Client.OracleDbType.NVarchar2, g.ToString()),
+                DateTime t => (Oracle.ManagedDataAccess.Client.OracleDbType.Date, t),
+                null       => (Oracle.ManagedDataAccess.Client.OracleDbType.NVarchar2, DBNull.Value),
+                var other  => (Oracle.ManagedDataAccess.Client.OracleDbType.NVarchar2, other.ToString()),
+            };
+            return new Oracle.ManagedDataAccess.Client.OracleParameter(q.Name, type) { Value = value };
         }
 
         public override async Task<ILeafDbDataReader> ExecuteReaderAsync(
@@ -218,15 +217,23 @@ namespace Services.Compiler
             IEnumerable<QueryParameter> parameters)
         {
             // Open connection
-            var conn = new System.Data.OracleClient.OracleConnection(connStr);
-            await conn.OpenAsync();
+            var conn = new Oracle.ManagedDataAccess.Client.OracleConnection(connStr);
+            await conn.OpenAsync(token);
 
-            // Create command
-            var cmd = new System.Data.OracleClient.OracleCommand(query, conn) { CommandTimeout = timeout };
-            cmd.Parameters.AddRange(parameters.Select(p => ToSqlParameter(p)).ToArray());
+            // Create command. Parameters are matched by name, not by position (the driver's default),
+            // and LONG columns are read in full.
+            var cmd = new Oracle.ManagedDataAccess.Client.OracleCommand(query, conn)
+            {
+                CommandTimeout = timeout,
+                BindByName = true,
+                InitialLONGFetchSize = -1,
+            };
+            cmd.Parameters.AddRange(parameters.Select(ToSqlParameter).ToArray());
 
-            // Execute reader
-            var reader = await cmd.ExecuteReaderAsync(token);
+            // Execute reader. A NUMBER with more digits than a .NET decimal holds (such as 1/3)
+            // is rounded to fit instead of failing the query.
+            var reader = (Oracle.ManagedDataAccess.Client.OracleDataReader)await cmd.ExecuteReaderAsync(token);
+            reader.SuppressGetDecimalInvalidCastException = true;
 
             return new WrappedDbDataReader(conn, reader);
         }

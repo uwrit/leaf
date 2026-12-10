@@ -5,8 +5,10 @@
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using IntegrationTests.Support;
@@ -581,5 +583,74 @@ namespace IntegrationTests
     public sealed class OracleClinical : ClinicalDbTests
     {
         protected override EngineProfile Engine => Engines.Oracle;
+
+        // Every keyword System.Data.OracleClient, Leaf's previous Oracle driver, documented, plus
+        // other ways of writing the server address.
+        static readonly string[] ConnectionStringOptions =
+        {
+            "Unicode=true",
+            "Unicode=false",
+            "Integrated Security=false",
+            "Integrated Security=true",
+            "Persist Security Info=false",
+            "Pooling=false",
+            "Min Pool Size=1;Max Pool Size=5",
+            "Load Balance Timeout=30",
+            "Omit Oracle Connection Name=true",
+            "Enlist=false",
+        };
+
+        /// <summary>
+        /// How connection strings with each option connect, after Leaf's startup prepares them.
+        /// Each line shows the user the session signed in as.
+        /// </summary>
+        [Fact]
+        public async Task ConnectionOptions()
+        {
+            var configured = Db.ConnectionString(Engine.EnvVar);
+            var parsed = new DbConnectionStringBuilder { ConnectionString = configured };
+            var address = Regex.Match(parsed["Data Source"].ToString(), @"^//(?<host>[^:/]+):(?<port>\d+)/(?<service>.+)$");
+            string WithDataSource(string dataSource)
+            {
+                var copy = new DbConnectionStringBuilder { ConnectionString = configured };
+                copy["Data Source"] = dataSource;
+                return copy.ConnectionString;
+            }
+            var (host, port, service) = (address.Groups["host"].Value, address.Groups["port"].Value, address.Groups["service"].Value);
+
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: connecting with each option: session user");
+            output.AppendLine($"as configured (Data Source=//host:port/service): {await SessionUser(Engine.PrepareConnectionString(configured))}");
+            output.AppendLine($"Data Source=host:port/service: {await SessionUser(Engine.PrepareConnectionString(WithDataSource($"{host}:{port}/{service}")))}");
+            output.AppendLine($"Data Source=(DESCRIPTION=...): {await SessionUser(Engine.PrepareConnectionString(WithDataSource($"(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST={host})(PORT={port}))(CONNECT_DATA=(SERVICE_NAME={service})))")))}");
+            output.AppendLine($"Data Source=an alias not in tnsnames.ora: {await SessionUser(Engine.PrepareConnectionString(WithDataSource("LEAF_IT_NO_SUCH_ALIAS")))}");
+            foreach (var option in ConnectionStringOptions)
+            {
+                output.AppendLine($"{option}: {await SessionUser(Engine.PrepareConnectionString($"{configured};{option}"))}");
+            }
+
+            Snapshot.Match($"{Engine.Name}.ConnectionOptions", output.ToString());
+        }
+
+        async Task<string> SessionUser(string connStr)
+        {
+            try
+            {
+                var reader = await Engine.Executor().ExecuteReaderAsync(
+                    connStr, "SELECT SYS_CONTEXT('USERENV', 'SESSION_USER') FROM DUAL", Db.TimeoutSeconds, CancellationToken.None);
+                try
+                {
+                    return reader.Read() ? reader.GetNullableObject(0)?.ToString() ?? "null" : "no rows";
+                }
+                finally
+                {
+                    await reader.CloseAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                return Format.Error(ex);
+            }
+        }
     }
 }

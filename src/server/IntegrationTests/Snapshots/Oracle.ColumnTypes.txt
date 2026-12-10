@@ -1,4 +1,45 @@
 # Oracle: SELECT * FROM leaf_it_types (row 1 has values, row 2 is all NULL)
 # column | DataTypeName | .NET DataType | Leaf type
 #   row: GetNullableObject | GetNullableString | GetNullableInt | GetNullableDateTime | GetNullableCoercibleBoolean | GetNullableCoercibleGuid
-error DllNotFoundException: Unable to load shared library 'oci' or one of its dependencies.
+C_VARCHAR2 |  | System.String | String
+  1: String "abc" | str "abc" | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid null
+  2: null | str null | int null | date null | bool null | guid !InvalidCastException
+C_NVARCHAR2 |  | System.String | String
+  1: String "Zo\u00EB" | str "Zo\u00EB" | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid null
+  2: null | str null | int null | date null | bool null | guid !InvalidCastException
+C_CHAR |  | System.String | String
+  1: String "ab   " | str "ab   " | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid null
+  2: null | str null | int null | date null | bool null | guid !InvalidCastException
+C_NUMBER_INT |  | System.Int64 | Numeric
+  1: Int64 42 | str "42" | int 42 | date !InvalidCastException | bool null | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_NUMBER_BIGINT |  | System.Decimal | Numeric
+  1: Decimal 9000000000 | str "9000000000" | int !InvalidCastException | date !InvalidCastException | bool null | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_NUMBER_FLAG |  | System.Int16 | Numeric
+  1: Int16 1 | str "1" | int 1 | date !InvalidCastException | bool True | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_NUMBER_DEC |  | System.Decimal | Numeric
+  1: Decimal 12.345 | str "12.345" | int 12 | date !InvalidCastException | bool null | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_BINARY_DOUBLE |  | System.Double | Numeric
+  1: Double 1.5 | str "1.5" | int !InvalidCastException | date !InvalidCastException | bool null | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_FLOAT |  | System.Decimal | Numeric
+  1: Decimal 2.25 | str "2.25" | int 2 | date !InvalidCastException | bool null | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_DATE |  | System.DateTime | DateTime
+  1: DateTime 2001-02-03 04:05:06 (Unspecified) | str "03-FEB-01" | int !InvalidCastException | date 2001-02-03 04:05:06 (Unspecified) | bool !InvalidCastException | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_TIMESTAMP |  | System.DateTime | DateTime
+  1: DateTime 2001-02-03 04:05:06.789 (Unspecified) | str "03-FEB-01 04.05.06.789000000 AM" | int !InvalidCastException | date 2001-02-03 04:05:06.789 (Unspecified) | bool !InvalidCastException | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_TIMESTAMP_TZ |  | System.DateTimeOffset | DateTime
+  1: DateTimeOffset 2001-02-03 04:05:06 +00:00 | str "03-FEB-01 04.05.06.000000000 AM +00:00" | int !InvalidCastException | date 2001-02-03 04:05:06 (Unspecified) | bool !InvalidCastException | guid !InvalidCastException
+  2: null | str null | int null | date null | bool null | guid null
+C_RAW16 |  | System.Byte[] | None
+  1: Byte[] 0x6F9619FF8B86D011B42D00C04FC964FF | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid ff19966f-868b-11d0-b42d-00c04fc964ff
+  2: null | str null | int null | date null | bool null | guid null
+C_GUID_STRING |  | System.String | String
+  1: String "6f9619ff-8b86-d011-b42d-00c04fc964ff" | str "6f9619ff-8b86-d011-b42d-00c04fc964ff" | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid 6f9619ff-8b86-d011-b42d-00c04fc964ff
+  2: null | str null | int null | date null | bool null | guid !InvalidCastException
