@@ -10,11 +10,13 @@ using System.Text;
 using System.Threading.Tasks;
 using IntegrationTests.Support;
 using Microsoft.Extensions.Options;
+using Model.Cohort;
 using Model.Compiler;
 using Model.Network;
 using Model.Options;
 using Services.Admin.Network;
 using Services.Authentication;
+using Services.Cohort;
 using Services.Network;
 using Services.Search;
 using Xunit;
@@ -144,6 +146,56 @@ namespace IntegrationTests
             }
 
             Snapshot.Match("LeafDb.ConceptTree", output.ToString());
+        }
+
+        /// <summary>
+        /// Caching a cohort the way every count query does: app.sp_CreateCachedUnsavedQuery, then
+        /// SqlBulkCopy into app.Cohort. Then reading it back with CachedCohortFetcher (which feeds
+        /// the cached cohort preparers) and deleting it.
+        /// </summary>
+        [Fact]
+        public async Task CohortCache()
+        {
+            var appDb = AppDb();
+            var user = new IdentifiedUser { SessionNonce = Guid.Parse("5e55105e-0000-0000-0000-000000000001") };
+            var cache = new CohortCacheService(
+                appDb,
+                Options.Create(new CohortOptions { RowLimit = 1000, ExportLimit = 1000 }),
+                Options.Create(new DeidentificationOptions()),
+                new CapturingLogger<PatientCohortService>());
+            var fetcher = new CachedCohortFetcher(appDb, user);
+            var output = new StringBuilder();
+
+            output.AppendLine("# app.sp_CreateCachedUnsavedQuery + SqlBulkCopy into app.Cohort");
+            var cohort = new PatientCohort { PatientIds = new HashSet<string> { "P1", "P2", "P3" } };
+            var result = await cache.CreateUnsavedQueryAsync(cohort, user);
+            output.AppendLine($"cached {result.Cached}, query id set {result.QueryId != Guid.Empty}");
+
+            output.AppendLine("# app.sp_GetCohortById (auth.GroupMembership parameter)");
+            foreach (var r in (await fetcher.FetchCohortAsync(result.QueryId, exportedOnly: false)).OrderBy(r => r.PersonId))
+            {
+                output.AppendLine($"{r.PersonId}: exported {r.Exported}, salt set {r.Salt != Guid.Empty}, query id matches {r.QueryId == result.QueryId}");
+            }
+            output.AppendLine($"exported only: {(await fetcher.FetchCohortAsync(result.QueryId, exportedOnly: true)).Count()}");
+
+            // Leaf replaces a session's unsaved query each time it runs one: the create procedure
+            // deletes the previous query and cohort for the same nonce.
+            output.AppendLine("# second query in the same session replaces the first");
+            var next = await cache.CreateUnsavedQueryAsync(new PatientCohort { PatientIds = new HashSet<string> { "P4" } }, user);
+            output.AppendLine($"new query id {next.QueryId != result.QueryId}");
+            try
+            {
+                var rows = (await fetcher.FetchCohortAsync(result.QueryId, exportedOnly: false)).Count();
+                output.AppendLine($"first query rows: {rows}");
+            }
+            catch (Exception ex)
+            {
+                // The procedure refuses a query id it can't find; the id changes on every run.
+                output.AppendLine($"first query: {Format.Error(ex).Replace(result.QueryId.ToString().ToUpperInvariant(), "<first query id>")}");
+            }
+            output.AppendLine($"second query rows: {string.Join(",", (await fetcher.FetchCohortAsync(next.QueryId, exportedOnly: false)).Select(r => r.PersonId))}");
+
+            Snapshot.Match("LeafDb.CohortCache", output.ToString());
         }
 
         static string Describe(NetworkIdentity i) =>
