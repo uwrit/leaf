@@ -2,7 +2,7 @@
 as configured (no SSL Mode): Boolean True
 SSL Mode=Disable: Boolean False
 SSL Mode=Prefer: Boolean True
-SSL Mode=Require: error ArgumentException: To validate server certificates, please use VerifyFull or VerifyCA instead of Require.
+SSL Mode=Require: Boolean True
 SSL Mode=Require;Trust Server Certificate=true: Boolean True
 SSL Mode=VerifyCA: error NpgsqlException: Exception while performing SSL handshake
 SSL Mode=VerifyFull: error NpgsqlException: Exception while performing SSL handshake

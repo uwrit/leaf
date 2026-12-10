@@ -30,6 +30,30 @@ namespace Services.Compiler
         }
     }
 
+    /// <summary>
+    /// Leaf handles dates as DateTime: date shifting for de-identification, the schema checks
+    /// and the JSON sent to the browser all expect it. Npgsql 10 and later read PostgreSQL date
+    /// and time columns as DateOnly and TimeOnly when they are read without a type (GetValue or
+    /// the indexer), so those reads are converted to the DateTime and TimeSpan that earlier
+    /// versions returned. Other drivers' values pass through unchanged.
+    /// </summary>
+    public static class DriverValue
+    {
+        public static object ToLeaf(object value) => value switch
+        {
+            DateOnly date => date.ToDateTime(TimeOnly.MinValue),
+            TimeOnly time => time.ToTimeSpan(),
+            _ => value,
+        };
+
+        public static Type ToLeaf(Type type)
+        {
+            if (type == typeof(DateOnly)) return typeof(DateTime);
+            if (type == typeof(TimeOnly)) return typeof(TimeSpan);
+            return type;
+        }
+    }
+
     public class WrappedDbDataReader : ILeafDbDataReader
     {
         readonly DbConnection conn;
@@ -45,12 +69,12 @@ namespace Services.Compiler
 
         public object this[int i]
         {
-            get => reader[i];
+            get => DriverValue.ToLeaf(reader[i]);
         }
 
         public object this[string colName]
         {
-            get => reader[colName];
+            get => DriverValue.ToLeaf(reader[colName]);
         }
 
         public void Close()
@@ -95,7 +119,7 @@ namespace Services.Compiler
         public bool GetBoolean(int index)               => reader.GetBoolean(index);
         public bool? GetNullableBoolean(int index)      => reader.IsDBNull(index) ? (bool?)null : reader.GetBoolean(index);
         public int? GetNullableInt(int index)           => reader.IsDBNull(index) ? (int?)null : reader.GetInt32(index);
-        public object GetNullableObject(int index)      => reader.IsDBNull(index) ? null : reader.GetValue(index);
+        public object GetNullableObject(int index)      => reader.IsDBNull(index) ? null : DriverValue.ToLeaf(reader.GetValue(index));
 
         public Guid GetCoercibleGuid(int index)
         {
@@ -199,7 +223,7 @@ namespace Services.Compiler
             public LeafDbColumn(DbColumn col, int index)
             {
                 ColumnName = col.ColumnName;
-                DataType = col.DataType;
+                DataType = DriverValue.ToLeaf(col.DataType);
                 DataTypeName = col.DataTypeName;
                 ColumnOrdinal = index;
             }
