@@ -19,19 +19,10 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.16" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="MySql.Data" Version="8.0.28" />
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
     <PackageReference Include="Npgsql" Version="10.0.4" />
     <PackageReference Include="System.Data.OracleClient" Version="1.0.8" />
     <PackageReference Include="Google.Cloud.BigQuery.V2" Version="2.3.0" />
-  </ItemGroup>
-
-  <!--
-    Pins for vulnerable transitive packages pulled in by older database drivers.
-    Remove each pin when its driver is upgraded or replaced (dependency upgrade plan, Phase 3).
-  -->
-  <ItemGroup>
-    <!-- MySql.Data 8.0.28 -> System.Security.Permissions -> System.Windows.Extensions -> System.Drawing.Common 4.7.0 (GHSA-rxg9-xrhp-64gj) -->
-    <PackageReference Include="System.Drawing.Common" Version="4.7.3" />
   </ItemGroup>
 
   <ItemGroup>

@@ -11,53 +11,53 @@ c_char |  | System.String | String
   1: String "ab" | str "ab" | int !FormatException | date !FormatException | bool !FormatException | guid null
   2: null | str null | int null | date null | bool null | guid !SqlNullValueException
 c_int |  | System.Int32 | Numeric
-  1: Int32 42 | str "42" | int 42 | date !IndexOutOfRangeException | bool null | guid !MySqlException
+  1: Int32 42 | str !InvalidCastException | int 42 | date !InvalidCastException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_bigint |  | System.Int64 | Numeric
-  1: Int64 9000000000 | str "9000000000" | int !OverflowException | date !OverflowException | bool null | guid !MySqlException
+  1: Int64 9000000000 | str !InvalidCastException | int !OverflowException | date !InvalidCastException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_smallint |  | System.Int16 | Numeric
-  1: Int16 7 | str "7" | int 7 | date !IndexOutOfRangeException | bool null | guid !MySqlException
+  1: Int16 7 | str !InvalidCastException | int 7 | date !InvalidCastException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_mediumint |  | System.Int32 | Numeric
-  1: Int32 300 | str "300" | int 300 | date !IndexOutOfRangeException | bool null | guid !MySqlException
+  1: Int32 300 | str !InvalidCastException | int 300 | date !InvalidCastException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_tinyint |  | System.SByte | None
-  1: SByte 100 | str "100" | int 100 | date !IndexOutOfRangeException | bool True | guid !MySqlException
+  1: SByte 100 | str !InvalidCastException | int 100 | date !InvalidCastException | bool True | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_int_flag |  | System.Int32 | Numeric
-  1: Int32 1 | str "1" | int 1 | date !IndexOutOfRangeException | bool True | guid !MySqlException
+  1: Int32 1 | str !InvalidCastException | int 1 | date !InvalidCastException | bool True | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_boolean |  | System.Boolean | Bool
-  1: Boolean True | str "True" | int 1 | date !FormatException | bool True | guid !MySqlException
+  1: Boolean True | str !InvalidCastException | int 1 | date !InvalidCastException | bool True | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_bit |  | System.UInt64 | None
-  1: UInt64 1 | str "1" | int 1 | date !IndexOutOfRangeException | bool True | guid !MySqlException
+  1: UInt64 1 | str !InvalidCastException | int 1 | date !InvalidCastException | bool True | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_decimal |  | System.Decimal | Numeric
-  1: Decimal 12.345 | str "12.345" | int 12 | date !IndexOutOfRangeException | bool null | guid !MySqlException
+  1: Decimal 12.345 | str !InvalidCastException | int 12 | date !InvalidCastException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_double |  | System.Double | Numeric
-  1: Double 1.5 | str "1.5" | int 2 | date !IndexOutOfRangeException | bool null | guid !MySqlException
+  1: Double 1.5 | str !InvalidCastException | int 2 | date !InvalidCastException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_float |  | System.Single | Numeric
-  1: Single 2.25 | str "2.25" | int 2 | date !IndexOutOfRangeException | bool null | guid !MySqlException
+  1: Single 2.25 | str !InvalidCastException | int 2 | date !InvalidCastException | bool null | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_date |  | System.DateTime | DateTime
-  1: DateTime 2001-02-03 00:00:00 (Unspecified) | str "02/03/2001 00:00:00" | int !InvalidCastException | date 2001-02-03 00:00:00 (Unspecified) | bool !InvalidCastException | guid !MySqlException
+  1: DateTime 2001-02-03 00:00:00 (Unspecified) | str !InvalidCastException | int !InvalidCastException | date 2001-02-03 00:00:00 (Unspecified) | bool !InvalidCastException | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_datetime |  | System.DateTime | DateTime
-  1: DateTime 2001-02-03 04:05:06 (Unspecified) | str "02/03/2001 04:05:06" | int !InvalidCastException | date 2001-02-03 04:05:06 (Unspecified) | bool !InvalidCastException | guid !MySqlException
+  1: DateTime 2001-02-03 04:05:06 (Unspecified) | str !InvalidCastException | int !InvalidCastException | date 2001-02-03 04:05:06 (Unspecified) | bool !InvalidCastException | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_datetime6 |  | System.DateTime | DateTime
-  1: DateTime 2001-02-03 04:05:06.789 (Unspecified) | str "02/03/2001 04:05:06" | int !InvalidCastException | date 2001-02-03 04:05:06.789 (Unspecified) | bool !InvalidCastException | guid !MySqlException
+  1: DateTime 2001-02-03 04:05:06.789 (Unspecified) | str !InvalidCastException | int !InvalidCastException | date 2001-02-03 04:05:06.789 (Unspecified) | bool !InvalidCastException | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_timestamp |  | System.DateTime | DateTime
-  1: DateTime 2001-02-03 04:05:06 (Utc) | str "02/03/2001 04:05:06" | int !InvalidCastException | date 2001-02-03 04:05:06 (Utc) | bool !InvalidCastException | guid !MySqlException
+  1: DateTime 2001-02-03 04:05:06 (Utc) | str !InvalidCastException | int !InvalidCastException | date 2001-02-03 04:05:06 (Utc) | bool !InvalidCastException | guid !MySqlException
   2: null | str null | int null | date null | bool null | guid null
 c_guid_string |  | System.Guid | Guid
-  1: Guid 6f9619ff-8b86-d011-b42d-00c04fc964ff | str "6f9619ff-8b86-d011-b42d-00c04fc964ff" | int !InvalidCastException | date !FormatException | bool !InvalidCastException | guid 6f9619ff-8b86-d011-b42d-00c04fc964ff
+  1: Guid 6f9619ff-8b86-d011-b42d-00c04fc964ff | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid 6f9619ff-8b86-d011-b42d-00c04fc964ff
   2: null | str null | int null | date null | bool null | guid null
 c_binary16 |  | System.Byte[] | None
-  1: Byte[] 0x6F9619FF8B86D011B42D00C04FC964FF | str "o\uFFFD\u0019\uFFFD\uFFFD\uFFFD\uFFFD\u0011\uFFFD-\u0000\uFFFDO\uFFFDd\uFFFD" | int !InvalidCastException | date !FormatException | bool !InvalidCastException | guid ff19966f-868b-11d0-b42d-00c04fc964ff
+  1: Byte[] 0x6F9619FF8B86D011B42D00C04FC964FF | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid ff19966f-868b-11d0-b42d-00c04fc964ff
   2: null | str null | int null | date null | bool null | guid null

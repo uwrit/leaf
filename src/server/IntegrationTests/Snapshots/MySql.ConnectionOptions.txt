@@ -1,14 +1,14 @@
 # MySql: connecting with each option (self-signed server certificate): TLS version
 as configured (no SslMode): TLSv1.2
 SslMode=None: no TLS
-SslMode=Disabled: error ArgumentException: Requested value 'Disabled' was not found.
+SslMode=Disabled: no TLS
 SslMode=Preferred: TLSv1.2
 SslMode=Prefered: TLSv1.2
 SslMode=Required: TLSv1.2
-SslMode=VerifyCA: error MySqlException: SSL Connection error.
-SslMode=VerifyFull: error MySqlException: SSL Connection error.
+SslMode=VerifyCA: error MySqlException: SSL Connection error
+SslMode=VerifyFull: error MySqlException: SSL Connection error
 SslMode=None;AllowPublicKeyRetrieval=true: no TLS
-OldGetStringBehavior=true: error ArgumentException: Option not supported.
+OldGetStringBehavior=true: error ArgumentException: Option not supported (Parameter 'oldgetstringbehavior')
 Convert Zero Datetime=true: TLSv1.2
 Allow Zero Datetime=true: TLSv1.2
 Treat Tiny As Boolean=false: TLSv1.2

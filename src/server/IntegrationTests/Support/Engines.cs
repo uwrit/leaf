@@ -65,6 +65,7 @@ namespace IntegrationTests.Support
             Executor = () => new MySqlQueryExecutor(),
             Dialect = () => new MySqlDialect(),
             Preparer = (f, d, o) => new MySqlCachedCohortPreparer(f, d, o),
+            PrepareConnectionString = cs => MySqlConnectionString.WithCurrentSslModeNames(cs).ConnectionString,
         };
 
         public static readonly EngineProfile MariaDb = new()
@@ -74,6 +75,7 @@ namespace IntegrationTests.Support
             Executor = () => new MariaDbQueryExecutor(),
             Dialect = () => new MariaDbDialect(),
             Preparer = (f, d, o) => new MariaDbCachedCohortPreparer(f, d, o),
+            PrepareConnectionString = cs => MySqlConnectionString.WithCurrentSslModeNames(cs).ConnectionString,
         };
 
         public static readonly EngineProfile Oracle = new()

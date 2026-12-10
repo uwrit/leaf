@@ -419,6 +419,17 @@ namespace API.Options
             return result;
         }
 
+        static string WithCurrentMySqlSslModeNames(IServiceCollection services, string name, string connectionString)
+        {
+            var (result, oldSslMode, newSslMode) = MySqlConnectionString.WithCurrentSslModeNames(connectionString);
+            if (newSslMode != null)
+            {
+                var log = services.BuildServiceProvider().GetRequiredService<ILogger<Startup>>();
+                log.LogWarning(MySqlConnectionString.RenamedSslModeWarning(name, oldSslMode, newSslMode));
+            }
+            return result;
+        }
+
         static IServiceCollection ConfigureCompilerOptions(this IServiceCollection services, IConfiguration config)
         {
             // SQL Server connection strings keep the previous driver's encryption defaults
@@ -430,6 +441,12 @@ namespace API.Options
             if (clinDbRdbms.Rdbms == ClinDbOptions.RdbmsType.SqlServer)
             {
                 clinDbConnection = WithLegacySqlServerDefaults(services, $"clinical database ({config.GetValue<string>(Config.Db.Clin.Connection)})", clinDbConnection);
+            }
+            else if (clinDbRdbms.Rdbms == ClinDbOptions.RdbmsType.MySql || clinDbRdbms.Rdbms == ClinDbOptions.RdbmsType.MariaDb)
+            {
+                // MySQL and MariaDB connection strings that use SslMode names the driver no longer
+                // accepts get the current names; see MySqlConnectionString.
+                clinDbConnection = WithCurrentMySqlSslModeNames(services, $"clinical database ({config.GetValue<string>(Config.Db.Clin.Connection)})", clinDbConnection);
             }
 
             // App Db Connection
