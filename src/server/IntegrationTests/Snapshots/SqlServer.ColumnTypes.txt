@@ -12,27 +12,27 @@ c_char | char | System.String | String
   2: null | str null | int null | date null | bool null | guid !SqlNullValueException
 c_int | int | System.Int32 | Numeric
   1: Int32 42 | str !InvalidCastException | int 42 | date !InvalidCastException | bool null | guid !InvalidCastException
-  2: null | str null | int null | date null | bool !SqlNullValueException | guid null
+  2: null | str null | int null | date null | bool null | guid null
 c_bigint | bigint | System.Int64 | Numeric
-  1: Int64 9000000000 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid !InvalidCastException
+  1: Int64 9000000000 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool null | guid !InvalidCastException
   2: null | str null | int null | date null | bool null | guid null
 c_smallint | smallint | System.Int16 | Numeric
-  1: Int16 7 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid !InvalidCastException
+  1: Int16 7 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool null | guid !InvalidCastException
   2: null | str null | int null | date null | bool null | guid null
 c_tinyint | tinyint | System.Byte | None
   1: Byte 200 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid !InvalidCastException
   2: null | str null | int null | date null | bool null | guid null
 c_int_flag | int | System.Int32 | Numeric
   1: Int32 1 | str !InvalidCastException | int 1 | date !InvalidCastException | bool True | guid !InvalidCastException
-  2: null | str null | int null | date null | bool !SqlNullValueException | guid null
+  2: null | str null | int null | date null | bool null | guid null
 c_decimal | decimal | System.Decimal | Numeric
-  1: Decimal 12.345 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid !InvalidCastException
+  1: Decimal 12.345 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool null | guid !InvalidCastException
   2: null | str null | int null | date null | bool null | guid null
 c_float | float | System.Double | Numeric
-  1: Double 1.5 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid !InvalidCastException
+  1: Double 1.5 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool null | guid !InvalidCastException
   2: null | str null | int null | date null | bool null | guid null
 c_real | real | System.Single | Numeric
-  1: Single 2.25 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool !InvalidCastException | guid !InvalidCastException
+  1: Single 2.25 | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool null | guid !InvalidCastException
   2: null | str null | int null | date null | bool null | guid null
 c_bit | bit | System.Boolean | Bool
   1: Boolean True | str !InvalidCastException | int !InvalidCastException | date !InvalidCastException | bool True | guid !InvalidCastException

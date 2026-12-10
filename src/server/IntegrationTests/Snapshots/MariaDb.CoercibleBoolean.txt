@@ -10,23 +10,23 @@ c_char
   1: int !FormatException | int? !FormatException
   2: int null | int? null
 c_int
-  1: int null | int? True
-  2: int !SqlNullValueException | int? null
+  1: int null | int? null
+  2: int null | int? null
 c_bigint
-  1: int True | int? True
+  1: int null | int? null
   2: int null | int? null
 c_smallint
-  1: int True | int? True
+  1: int null | int? null
   2: int null | int? null
 c_mediumint
-  1: int null | int? True
-  2: int !SqlNullValueException | int? null
+  1: int null | int? null
+  2: int null | int? null
 c_tinyint
   1: int True | int? True
   2: int null | int? null
 c_int_flag
   1: int True | int? True
-  2: int !SqlNullValueException | int? null
+  2: int null | int? null
 c_boolean
   1: int True | int? True
   2: int null | int? null
@@ -34,13 +34,13 @@ c_bit
   1: int True | int? True
   2: int null | int? null
 c_decimal
-  1: int True | int? True
+  1: int null | int? null
   2: int null | int? null
 c_double
-  1: int True | int? True
+  1: int null | int? null
   2: int null | int? null
 c_float
-  1: int True | int? True
+  1: int null | int? null
   2: int null | int? null
 c_date
   1: int !InvalidCastException | int? !InvalidCastException

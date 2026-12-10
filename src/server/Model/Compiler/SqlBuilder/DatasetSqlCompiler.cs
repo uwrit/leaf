@@ -193,7 +193,7 @@ namespace Model.Compiler.PanelSqlCompiler
             // late only
             else if (!early.HasValue && late.HasValue)
             {
-                var clause = $"{TargetDateField} <= {lateParamName}";
+                var clause = $"{TargetDateField} <= {lateEmbedded}";
                 return new DatasetDateFilter
                 {
                     Clause = clause,

@@ -24,7 +24,6 @@ namespace Services.Cohort
     public class CohortCacheService : CohortCounter.ICohortCacheService
     {
         const string queryCreateUnsaved = "app.sp_CreateCachedUnsavedQuery";
-        const string queryDeleteUnsavedNonce = "app.sp_DeleteCachedUnsavedQuery";
 
         readonly AppDbOptions dbOptions;
         readonly CohortOptions cohortOptions;
@@ -85,23 +84,6 @@ namespace Services.Cohort
                     QueryId = queryId,
                     Cached = rowCount > 0
                 };
-            }
-        }
-
-        public async Task DeleteUnsavedCohortAsync(IUserContext user)
-        {
-            var nonce = NonceOrThrowIfNull(user);
-
-            using (var cn = new SqlConnection(dbOptions.ConnectionString))
-            {
-                await cn.OpenAsync();
-
-                await cn.ExecuteAsync(
-                    queryDeleteUnsavedNonce,
-                    new { user = user.UUID, nonce },
-                    commandTimeout: dbOptions.DefaultTimeout,
-                    commandType: CommandType.StoredProcedure
-                );
             }
         }
 

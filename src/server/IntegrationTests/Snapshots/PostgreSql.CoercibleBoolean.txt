@@ -10,25 +10,25 @@ c_char
   1: int !InvalidCastException | int? !InvalidCastException
   2: int null | int? null
 c_int
-  1: int null | int? !InvalidCastException
-  2: int !InvalidCastException | int? null
+  1: int null | int? null
+  2: int null | int? null
 c_bigint
-  1: int !InvalidCastException | int? !InvalidCastException
+  1: int null | int? null
   2: int null | int? null
 c_smallint
-  1: int !InvalidCastException | int? !InvalidCastException
+  1: int null | int? null
   2: int null | int? null
 c_int_flag
-  1: int True | int? !InvalidCastException
-  2: int !InvalidCastException | int? null
+  1: int True | int? True
+  2: int null | int? null
 c_numeric
-  1: int !InvalidCastException | int? !InvalidCastException
+  1: int null | int? null
   2: int null | int? null
 c_double
-  1: int !InvalidCastException | int? !InvalidCastException
+  1: int null | int? null
   2: int null | int? null
 c_real
-  1: int !InvalidCastException | int? !InvalidCastException
+  1: int null | int? null
   2: int null | int? null
 c_boolean
   1: int True | int? True
