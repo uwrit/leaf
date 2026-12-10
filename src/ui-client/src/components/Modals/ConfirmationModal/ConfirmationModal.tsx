@@ -33,7 +33,7 @@ export default class ConfirmationModal extends React.PureComponent<Props> {
                     {confirmationModal.body}                    
                 </ModalBody>
                 <ModalFooter>
-                    <Button className={`${buttonClasses}-secondary mr-auto`} onClick={this.handleClickCancel}>Cancel</Button>
+                    <Button className={`${buttonClasses}-secondary me-auto`} onClick={this.handleClickCancel}>Cancel</Button>
                     <Button className={`${buttonClasses}-secondary`} onClick={this.handleClickNo}>{noButtonText}</Button>
                     <Button className={`${buttonClasses}-primary`} onClick={this.handleClickYes}>{yesButtonText}</Button>
                 </ModalFooter>

@@ -7,7 +7,8 @@
 
 import React from 'react';
 import { REDCapImportState } from '../../../../models/state/Import';
-import { FormGroup, Label, Input } from 'reactstrap';
+import { Label, Input } from 'reactstrap';
+import FormGroup from '../../../Other/FormGroup/FormGroup';
 import { keys } from '../../../../models/Keyboard';
 import { setImportRedcapMrnField } from '../../../../actions/dataImport';
 

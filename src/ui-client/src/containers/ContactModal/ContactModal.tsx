@@ -6,7 +6,8 @@
  */ 
 
 import React from 'react';
-import { Button, Modal, ModalBody, ModalFooter, ModalHeader, FormGroup, Label, Input, FormText, Row, Col, Dropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader, Label, Input, FormText, Row, Col, Dropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
+import FormGroup from '../../components/Other/FormGroup/FormGroup';
 import { FaChevronDown } from 'react-icons/fa';
 import './ContactModal.css';
 
@@ -105,7 +106,7 @@ export default class ContactModal extends React.PureComponent<Props,State> {
                     </FormGroup>
                 </ModalBody>
                 <ModalFooter>
-                    <Button className={`leaf-button leaf-button-secondary mr-auto`} onClick={this.handleCloseClick}>Cancel</Button>
+                    <Button className={`leaf-button leaf-button-secondary me-auto`} onClick={this.handleCloseClick}>Cancel</Button>
                     <Button className={`leaf-button leaf-button-primary`} onClick={this.handleSendClick}>Send</Button>
                 </ModalFooter>
             </Modal>

@@ -7,7 +7,8 @@
 
 import React from 'react';
 import { UserInquiryState, UserInquiryType } from '../../models/state/GeneralUiState';
-import { Modal, ModalHeader, ModalBody, ModalFooter, Button, Row, Col, FormGroup, Label, FormText, Input, Dropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
+import { Modal, ModalHeader, ModalBody, ModalFooter, Button, Row, Col, Label, FormText, Input, Dropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
+import FormGroup from '../../components/Other/FormGroup/FormGroup';
 import { setUserInquiryState, sendInquiry } from '../../actions/generalUi';
 import { FaChevronDown } from 'react-icons/fa';
 import { SavedQueryMap, SavedQueryRef } from '../../models/Query';

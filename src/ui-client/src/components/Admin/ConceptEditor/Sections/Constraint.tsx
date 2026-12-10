@@ -6,7 +6,8 @@
  */ 
 
 import React from 'react';
-import { Dropdown, DropdownItem, DropdownToggle, DropdownMenu, FormGroup } from 'reactstrap';
+import { Dropdown, DropdownItem, DropdownToggle, DropdownMenu } from 'reactstrap';
+import FormGroup from '../../../Other/FormGroup/FormGroup';
 import { ConstraintType, Constraint as ConstraintModel } from '../../../../models/admin/Concept';
 import { TextArea } from '../../Section/TextArea';
 import { FaChevronDown } from 'react-icons/fa';

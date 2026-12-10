@@ -6,7 +6,8 @@
  */ 
 
 import React from 'react';
-import { FormGroup, Label, FormText } from 'reactstrap';
+import { Label, FormText } from 'reactstrap';
+import FormGroup from '../../Other/FormGroup/FormGroup';
 import TextareaAutosize from 'react-textarea-autosize'
 import { PropertyProps } from '../ConceptEditor/Props';
 

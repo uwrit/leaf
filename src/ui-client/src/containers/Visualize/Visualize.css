@@ -129,6 +129,13 @@
     display: inline-block;
 }
 
+/* Bootstrap 5 pads every child of a .row; these sit in a row but aren't grid columns. */
+.row > .visualization-ataglance-column {
+    flex-shrink: 1;
+    padding-left: 0;
+    padding-right: 0;
+}
+
 .visualization-ataglance-left {
     border-right: 1px solid rgb(238, 238, 238);
     margin-right: 0px;

@@ -6,7 +6,7 @@
  */ 
 
 import React from 'react';
-import { DropdownItem, DropdownMenu, DropdownToggle, Input, InputGroup, InputGroupButtonDropdown } from 'reactstrap';
+import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Input, InputGroup } from 'reactstrap';
 import PopupBox from '../../Other/PopupBox/PopupBox';
 import { PanelItem } from '../../../models/panel/PanelItem';
 import { NumericFilterType, NumericFilter } from '../../../models/panel/NumericFilter';
@@ -85,8 +85,7 @@ export default class PanelItemNumericFilter extends React.Component<Props, State
                             <InputGroup>
 
                                 {/* Inequality Dropdown */}
-                                <InputGroupButtonDropdown 
-                                    addonType="append" 
+                                <Dropdown 
                                     isOpen={showDropdown} 
                                     toggle={this.toggleDropdown}>
                                     <DropdownToggle 
@@ -109,7 +108,7 @@ export default class PanelItemNumericFilter extends React.Component<Props, State
                                         )})}
 
                                     </DropdownMenu>
-                                </InputGroupButtonDropdown>
+                                </Dropdown>
 
                                 {/* Main non-between Input */}
                                 {!isBetween && 

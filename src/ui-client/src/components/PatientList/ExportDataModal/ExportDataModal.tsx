@@ -100,7 +100,7 @@ export default class ExportDataModal extends React.PureComponent<Props, State> {
                     }
                 </ModalBody>
                 <ModalFooter>
-                    <Button className="leaf-button leaf-button-secondary mr-auto" onClick={this.handleClickClose}>Close</Button>
+                    <Button className="leaf-button leaf-button-secondary me-auto" onClick={this.handleClickClose}>Close</Button>
                     <Button className="leaf-button leaf-button-primary" onClick={this.handleClickExport}>Export</Button>
                 </ModalFooter>
             </Modal>

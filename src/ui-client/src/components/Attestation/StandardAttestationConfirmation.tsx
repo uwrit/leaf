@@ -49,7 +49,7 @@ export default class StandardAttestationConfirmation extends React.PureComponent
                     <Button 
                         onClick={handleGoBackClick} 
                         tabIndex={-1}
-                        className="leaf-button mr-auto">
+                        className="leaf-button me-auto">
                         Go Back
                     </Button>
                     }

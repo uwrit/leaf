@@ -6,7 +6,8 @@
  */ 
 
 import React from 'react';
-import { Button, FormGroup, Input } from 'reactstrap';
+import { Button, Input } from 'reactstrap';
+import FormGroup from '../../../Other/FormGroup/FormGroup';
 import { exportToREDCap } from '../../../../actions/dataExport';
 import ExportState from '../../../../models/state/Export';
 import { formatSmallNumber } from '../../../../utils/formatNumber';

@@ -140,6 +140,18 @@
     z-index: 1000;
 }
 
+/* Bootstrap 5 draws .form-check-input as a floated, bordered circle with a focus glow; keep these square buttons inline. */
+.user-question-modal-type .form-check .form-check-input {
+    border: none;
+    border-radius: 4px;
+    float: none;
+    vertical-align: baseline;
+}
+
+.user-question-modal-type .form-check .form-check-input:focus {
+    box-shadow: none;
+}
+
 .user-question-modal-type input:hover {
     background: #9faab7;
 }

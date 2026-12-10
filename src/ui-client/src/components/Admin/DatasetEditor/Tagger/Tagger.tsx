@@ -6,7 +6,8 @@
  */ 
 
 import React from 'react';
-import { FormGroup, Label, FormText, Input } from 'reactstrap';
+import { Label, FormText, Input } from 'reactstrap';
+import FormGroup from '../../../Other/FormGroup/FormGroup';
 import './Tagger.css';
 
 interface Props {

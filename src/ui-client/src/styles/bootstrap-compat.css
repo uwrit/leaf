@@ -1,0 +1,141 @@
+/* Copyright (c) 2026, UW Medicine Research IT, University of Washington
+ * Developed by Nic Dobbins and Cliff Spital, CRIO Sean Mooney
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+/*
+ * Leaf's styles were written against Bootstrap 4. These rules bring back the Bootstrap 4
+ * defaults that Bootstrap 5 changed and that Leaf's look and layout depend on. index.tsx
+ * imports this file right after Bootstrap, so it sits where Bootstrap 4's rules did in the cascade.
+ */
+
+:root {
+    /* Bootstrap 4's link blue and corner radii. */
+    --bs-link-color: #007bff;
+    --bs-link-color-rgb: 0, 123, 255;
+    --bs-link-hover-color: #0056b3;
+    --bs-link-hover-color-rgb: 0, 86, 179;
+    --bs-border-radius: .25rem;
+    --bs-border-radius-sm: .2rem;
+    --bs-border-radius-lg: .3rem;
+    /* Muted text, form hints and placeholders. */
+    --bs-secondary-color: #6c757d;
+}
+
+/* Links are underlined only on hover. */
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Links without an href (Leaf's tabs and menu links) take their parent's color. */
+a:not([href]):not([tabindex]),
+a:not([href]):not([tabindex]):hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Icons sit on the text baseline; Bootstrap 5 gives every svg vertical-align: middle. */
+svg {
+    vertical-align: baseline;
+}
+
+label {
+    margin-bottom: .5rem;
+}
+
+small,
+.small {
+    font-size: 80%;
+    font-weight: 400;
+}
+
+/* Form hints sit on their own line under the field's label, in small text. */
+.form-text {
+    display: block;
+    font-size: 80%;
+}
+
+/* Checks and radios: Bootstrap 4's spacing around the input and its label. */
+.form-check {
+    margin-bottom: 0;
+    min-height: 0;
+    padding-left: 1.25rem;
+    position: relative;
+}
+
+.form-check .form-check-input {
+    margin-left: -1.25rem;
+}
+
+.form-check-label {
+    margin-bottom: 0;
+}
+
+/* Bootstrap 5 has no .form-group; Leaf's FormGroup keeps the class, with Bootstrap 4's spacing. */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+/* Grid: 30px gutters, and columns stay positioned for their absolutely positioned children. */
+.container,
+.container-fluid,
+.row {
+    --bs-gutter-x: 30px;
+}
+
+.col,
+[class^="col-"],
+[class*=" col-"] {
+    position: relative;
+}
+
+.btn {
+    white-space: nowrap;
+}
+
+.dropdown-menu {
+    --bs-dropdown-item-padding-x: 1.5rem;
+    --bs-dropdown-divider-bg: #e9ecef;
+    margin-top: .125rem;
+}
+
+.nav-tabs {
+    --bs-nav-tabs-link-active-color: #495057;
+}
+
+/* Modals: Bootstrap 4's header layout, border colors and footer spacing. */
+.modal {
+    --bs-modal-border-color: rgba(0, 0, 0, .2);
+    --bs-modal-inner-border-radius: .3rem;
+    --bs-modal-header-border-color: #e9ecef;
+    --bs-modal-footer-border-color: #e9ecef;
+    --bs-modal-footer-gap: 0px;
+}
+
+/* Modal text takes its color from the dialog (.leaf-modal sets it). */
+.modal-content {
+    color: inherit;
+}
+
+.modal-header {
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.modal-footer {
+    flex-wrap: nowrap;
+}
+
+.modal-footer > :not(:first-child) {
+    margin-left: .25rem;
+}
+
+.modal-footer > :not(:last-child) {
+    margin-right: .25rem;
+}
