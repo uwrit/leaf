@@ -1,6 +1,6 @@
-unknown issuer: rejected, NullReferenceException
-partner that is not an interrogator: rejected, NullReferenceException
-own issuer, other key: rejected, NullReferenceException
+unknown issuer: rejected, SecurityTokenInvalidIssuerException
+partner that is not an interrogator: rejected, SecurityTokenInvalidIssuerException
+own issuer, other key: rejected, SecurityTokenSignatureKeyNotFoundException
 expired: rejected, SecurityTokenExpiredException
 changed payload: rejected, SecurityTokenInvalidSignatureException
 unsigned: rejected, SecurityTokenInvalidSignatureException

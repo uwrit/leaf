@@ -108,6 +108,16 @@ namespace Tests
         }
 
         [Fact]
+        public void ResponderCacheReader_GetOrDefault_Should_Return_Null_If_Unknown()
+        {
+            var reader = new NetworkResponderCacheReader(Cache());
+
+            var endpoint = reader.GetResponderOrDefault("leaf.unknown.tld");
+
+            Assert.Null(endpoint);
+        }
+
+        [Fact]
         public void ResponderCacheReader_GetOrDefault_Should_Return_Null_If_Not_Responder()
         {
             var reader = new NetworkResponderCacheReader(Cache());
@@ -135,6 +145,16 @@ namespace Tests
             var endpoint = reader.GetInterrogatorOrDefault("leaf.entity2.tld");
 
             Assert.NotNull(endpoint);
+        }
+
+        [Fact]
+        public void InterrogatorCacheReader_GetOrDefault_Should_Return_Null_If_Unknown()
+        {
+            var reader = new NetworkInterrogatorCacheReader(Cache());
+
+            var endpoint = reader.GetInterrogatorOrDefault("leaf.unknown.tld");
+
+            Assert.Null(endpoint);
         }
 
         [Fact]
