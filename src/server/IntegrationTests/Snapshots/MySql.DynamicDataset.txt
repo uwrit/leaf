@@ -1,0 +1,9 @@
+# MySql: dynamic dataset for the exported cohort members (P1, P3), as the API serializes it
+## identified
+types: state String, name String, birthDate DateTime, visitDate DateTime, PersonId String
+{"state":"WA","name":"Alice Example","birthDate":"1970-01-15T00:00:00Z","visitDate":"2001-02-03T00:00:00Z","PersonId":"P1"}
+{"state":null,"name":null,"birthDate":null,"visitDate":"2001-02-03T00:00:00Z","PersonId":"P3"}
+## de-identified (dates shifted by up to 365 days, PHI strings masked)
+types: state String, name String, birthDate DateTime, visitDate DateTime, PersonId String
+{"state":"WA","name":"1734015699","birthDate":"1970-09-25T00:00:00Z","visitDate":"2001-10-14T00:00:00Z","PersonId":"-575999010"}
+{"state":null,"name":null,"birthDate":null,"visitDate":"2002-01-27T00:00:00Z","PersonId":"-756187234"}

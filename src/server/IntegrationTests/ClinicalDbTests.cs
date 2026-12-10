@@ -4,6 +4,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -14,6 +15,7 @@ using Model.Cohort;
 using Model.Compiler;
 using Model.Compiler.PanelSqlCompiler;
 using Model.Options;
+using Newtonsoft.Json;
 using Services.Cohort;
 using Xunit;
 
@@ -236,6 +238,99 @@ namespace IntegrationTests
             Snapshot.Match($"{Engine.Name}.Demographics", output);
         }
 
+        // A dynamic dataset a site might configure: a timestamp column, a date column (the same
+        // seeded date on every row), PHI that Leaf masks when de-identifying, and a field that isn't PHI.
+        const string DynamicDatasetSql =
+            "SELECT p.person_id AS personId, p.state AS state, p.name AS name, " +
+            "p.birth_date AS birthDate, t.c_date AS visitDate " +
+            "FROM leaf_it_person p CROSS JOIN leaf_it_types t WHERE t.id = 1";
+
+        static readonly DynamicDatasetQuerySchemaFieldRecord[] DynamicDatasetFields =
+        {
+            // The admin dataset editor requires personId to be PHI and masked.
+            new() { Name = "personId", Type = "String", Required = true, Phi = true, Mask = true },
+            new() { Name = "state", Type = "String" },
+            new() { Name = "name", Type = "String", Phi = true, Mask = true },
+            new() { Name = "birthDate", Type = "DateTime", Phi = true, Mask = true },
+            new() { Name = "visitDate", Type = "DateTime", Phi = true, Mask = true },
+        };
+
+        /// <summary>
+        /// A dynamic dataset through DatasetSqlCompiler and DatasetExecutor, identified and
+        /// de-identified, serialized the way the API sends it. Dynamic datasets keep each value
+        /// as the .NET type the driver returns, and de-identification shifts DateTime values.
+        /// </summary>
+        [Fact]
+        public async Task DynamicDataset()
+        {
+            var connStr = ConnectionString;
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: dynamic dataset for the exported cohort members (P1, P3), as the API serializes it");
+
+            foreach (var identified in new[] { true, false })
+            {
+                output.AppendLine(identified ? "## identified" : "## de-identified (dates shifted by up to 365 days, PHI strings masked)");
+                var log = new CapturingLogger<DatasetExecutor>();
+                try
+                {
+                    var preparer = Engine.Preparer(new FakeCohortFetcher(), Engine.Dialect(), CompilerOptions());
+                    var compiler = new DatasetSqlCompiler(new ContextParametersOnly(), Engine.Dialect(), preparer, CompilerOptions());
+                    var context = new DatasetCompilerContext
+                    {
+                        QueryContext = new QueryContext { QueryId = TestCohort.QueryId, Pepper = TestCohort.Pepper },
+                        DatasetQuery = new DynamicDatasetQuery
+                        {
+                            Id = Guid.Parse("d1d1d1d1-0000-0000-0000-000000000001"),
+                            Shape = Shape.Dynamic,
+                            SqlStatement = DynamicDatasetSql,
+                            Schema = new DynamicDatasetQuerySchema { Fields = DynamicDatasetFields },
+                        },
+                    };
+                    var execution = await compiler.BuildDatasetSql(context);
+
+                    var deidentification = new DeidentificationOptions();
+                    deidentification.Patient.Enabled = true;
+                    deidentification.Patient.DateShifting.WithIncrement("DAY");
+                    deidentification.Patient.DateShifting.LowerBound = -365;
+                    deidentification.Patient.DateShifting.UpperBound = 365;
+
+                    var executor = new DatasetExecutor(
+                        new IdentifiedUser { Identified = identified },
+                        Engine.Executor(),
+                        log,
+                        Options.Create(new ClinDbOptions { ConnectionString = connStr, DefaultTimeout = Db.TimeoutSeconds }),
+                        Options.Create(deidentification));
+                    var dataset = await executor.ExecuteDatasetAsync(execution, CancellationToken.None);
+
+                    var rows = dataset.Results.OrderBy(r => r.Key).SelectMany(r => r.Value).ToArray();
+                    var types = rows.Cast<IDictionary<string, object>>().First()
+                        .Where(kv => kv.Value != null)
+                        .Select(kv => $"{kv.Key} {kv.Value.GetType().Name}");
+                    output.AppendLine($"types: {string.Join(", ", types)}");
+                    foreach (var row in rows)
+                    {
+                        // Startup.cs serializes API responses with these settings.
+                        output.AppendLine(JsonConvert.SerializeObject(row, new JsonSerializerSettings
+                        {
+                            NullValueHandling = NullValueHandling.Ignore,
+                            DateTimeZoneHandling = DateTimeZoneHandling.Utc,
+                        }));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    output.AppendLine(Format.Error(ex));
+                }
+
+                foreach (var message in log.Messages)
+                {
+                    output.AppendLine($"log {message}");
+                }
+            }
+
+            Snapshot.Match($"{Engine.Name}.DynamicDataset", output.ToString());
+        }
+
         protected static IOptions<CompilerOptions> CompilerOptions() =>
             Options.Create(new CompilerOptions { AppDb = "LeafDB", FieldPersonId = "personId" });
 
@@ -371,6 +466,41 @@ namespace IntegrationTests
     public sealed class PostgreSqlClinical : ClinicalDbTests
     {
         protected override EngineProfile Engine => Engines.PostgreSql;
+
+        static readonly string[] ConnectionStringOptions =
+        {
+            "SSL Mode=Disable",
+            "SSL Mode=Prefer",
+            "SSL Mode=Require",
+            "SSL Mode=Require;Trust Server Certificate=true",
+            "SSL Mode=VerifyCA",
+            "SSL Mode=VerifyFull",
+            // Obsolete in later Npgsql versions; a site's connection string may still set them.
+            "Server Compatibility Mode=NoTypeLoading",
+            "Internal Command Timeout=60",
+        };
+
+        /// <summary>
+        /// How PostgreSQL connection strings with each SSL setting connect, and whether keywords
+        /// that later Npgsql versions made obsolete still work. The test server uses a
+        /// self-signed certificate, as many sites do. Each line shows whether the connection
+        /// uses SSL.
+        /// </summary>
+        [Fact]
+        public async Task ConnectionOptions()
+        {
+            var configured = ConnectionString;
+            const string sql = "SELECT ssl FROM pg_stat_ssl WHERE pid = pg_backend_pid()";
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: connecting with each option (self-signed server certificate): uses SSL?");
+            output.AppendLine($"as configured (no SSL Mode): {await Scalar(configured, sql, Array.Empty<QueryParameter>())}");
+            foreach (var option in ConnectionStringOptions)
+            {
+                output.AppendLine($"{option}: {await Scalar($"{configured};{option}", sql, Array.Empty<QueryParameter>())}");
+            }
+
+            Snapshot.Match($"{Engine.Name}.ConnectionOptions", output.ToString());
+        }
     }
 
     public sealed class MySqlClinical : ClinicalDbTests

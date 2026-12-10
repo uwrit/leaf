@@ -55,7 +55,10 @@ namespace IntegrationTests.Support
         };
     }
 
-    /// <summary>An identified, institutional user, so demographics come back un-anonymized.</summary>
+    /// <summary>
+    /// An institutional user. Identified unless a test sets Identified = false, so results come
+    /// back un-anonymized by default.
+    /// </summary>
     public sealed class IdentifiedUser : IUserContext
     {
         public string[] Groups => Array.Empty<string>();
@@ -68,7 +71,7 @@ namespace IntegrationTests.Support
         public bool IsQuarantined => false;
         public Guid IdNonce => Guid.Empty;
         public Guid? SessionNonce { get; init; }
-        public bool Identified => true;
+        public bool Identified { get; init; } = true;
         public SessionType SessionType => SessionType.Research;
         public AuthenticationMechanism AuthenticationMechanism => AuthenticationMechanism.Unsecured;
         public bool IsInRole(string role) => false;
