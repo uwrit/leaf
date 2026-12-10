@@ -1,0 +1,10 @@
+# PostgreSql: connecting with each option (self-signed server certificate): uses SSL?
+as configured (no SSL Mode): Boolean True
+SSL Mode=Disable: Boolean False
+SSL Mode=Prefer: Boolean True
+SSL Mode=Require: Boolean True
+SSL Mode=Require;Trust Server Certificate=true: Boolean True
+SSL Mode=VerifyCA: error NpgsqlException: Exception while performing SSL handshake
+SSL Mode=VerifyFull: error NpgsqlException: Exception while performing SSL handshake
+Server Compatibility Mode=NoTypeLoading: Boolean True
+Internal Command Timeout=60: Boolean True

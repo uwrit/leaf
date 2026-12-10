@@ -28,6 +28,10 @@ services:
 
   postgres:
     image: postgres:17
+    # SSL on, with the image's self-signed certificate, as many sites run it.
+    command: ["postgres", "-c", "ssl=on",
+              "-c", "ssl_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem",
+              "-c", "ssl_key_file=/etc/ssl/private/ssl-cert-snakeoil.key"]
     environment:
       POSTGRES_USER: leaf
       POSTGRES_PASSWORD: "Leaf_IT_Passw0rd"
