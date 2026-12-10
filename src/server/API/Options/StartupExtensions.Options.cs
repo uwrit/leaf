@@ -430,6 +430,17 @@ namespace API.Options
             return result;
         }
 
+        static string WithManagedOracleKeywords(IServiceCollection services, string name, string connectionString)
+        {
+            var (result, changes) = OracleConnectionString.WithManagedDriverKeywords(connectionString);
+            if (changes.Count > 0)
+            {
+                var log = services.BuildServiceProvider().GetRequiredService<ILogger<Startup>>();
+                log.LogWarning(OracleConnectionString.ChangesWarning(name, changes));
+            }
+            return result;
+        }
+
         static IServiceCollection ConfigureCompilerOptions(this IServiceCollection services, IConfiguration config)
         {
             // SQL Server connection strings keep the previous driver's encryption defaults
@@ -447,6 +458,12 @@ namespace API.Options
                 // MySQL and MariaDB connection strings that use SslMode names the driver no longer
                 // accepts get the current names; see MySqlConnectionString.
                 clinDbConnection = WithCurrentMySqlSslModeNames(services, $"clinical database ({config.GetValue<string>(Config.Db.Clin.Connection)})", clinDbConnection);
+            }
+            else if (clinDbRdbms.Rdbms == ClinDbOptions.RdbmsType.Oracle)
+            {
+                // Oracle connection strings written for the previous driver have the keywords the
+                // managed driver rejects removed or renamed; see OracleConnectionString.
+                clinDbConnection = WithManagedOracleKeywords(services, $"clinical database ({config.GetValue<string>(Config.Db.Clin.Connection)})", clinDbConnection);
             }
 
             // App Db Connection

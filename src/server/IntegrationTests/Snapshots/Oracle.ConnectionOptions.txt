@@ -3,13 +3,13 @@ as configured (Data Source=//host:port/service): LEAF
 Data Source=host:port/service: LEAF
 Data Source=(DESCRIPTION=...): LEAF
 Data Source=an alias not in tnsnames.ora: error OracleException: ORA-12154: Cannot connect to database.
-Unicode=true: error ArgumentException: ORA-50008: 'Unicode' is an invalid connection string attribute
-Unicode=false: error ArgumentException: ORA-50008: 'Unicode' is an invalid connection string attribute
-Integrated Security=false: error ArgumentException: ORA-50008: 'Integrated Security' is an invalid connection string attribute
+Unicode=true: LEAF
+Unicode=false: LEAF
+Integrated Security=false: LEAF
 Integrated Security=true: error ArgumentException: ORA-50008: 'Integrated Security' is an invalid connection string attribute
 Persist Security Info=false: LEAF
 Pooling=false: LEAF
 Min Pool Size=1;Max Pool Size=5: LEAF
-Load Balance Timeout=30: error ArgumentException: ORA-50008: 'Load Balance Timeout' is an invalid connection string attribute
-Omit Oracle Connection Name=true: error ArgumentException: ORA-50008: 'Omit Oracle Connection Name' is an invalid connection string attribute
+Load Balance Timeout=30: LEAF
+Omit Oracle Connection Name=true: LEAF
 Enlist=false: LEAF
