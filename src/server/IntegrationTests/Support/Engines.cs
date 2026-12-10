@@ -12,6 +12,7 @@ using Model.Options;
 using Services.Cohort;
 using Services.Compiler;
 using Services.Compiler.SqlBuilder;
+using Services.Startup;
 
 namespace IntegrationTests.Support
 {
@@ -26,6 +27,9 @@ namespace IntegrationTests.Support
         public Func<ISqlProviderQueryExecutor> Executor { get; init; }
         public Func<ISqlDialect> Dialect { get; init; }
         public Func<ICachedCohortFetcher, ISqlDialect, IOptions<CompilerOptions>, ICachedCohortPreparer> Preparer { get; init; }
+
+        /// <summary>What Leaf's startup does to this engine's connection string before using it.</summary>
+        public Func<string, string> PrepareConnectionString { get; init; } = cs => cs;
 
         /// <summary>Suffix that makes a bare SELECT valid (Oracle needs FROM DUAL).</summary>
         public string FromDual { get; init; } = "";
@@ -42,6 +46,7 @@ namespace IntegrationTests.Support
             Executor = () => new SqlServerQueryExecutor(),
             Dialect = () => new TSqlDialect(),
             Preparer = (f, d, o) => new SqlServerCachedCohortPreparer(f, d, o),
+            PrepareConnectionString = cs => SqlServerConnectionString.WithLegacyEncryptionDefaults(cs).ConnectionString,
         };
 
         public static readonly EngineProfile PostgreSql = new()

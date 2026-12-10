@@ -1,0 +1,5 @@
+# SqlServer: connecting with each encryption setting (self-signed server certificate)
+as configured (no Encrypt setting): error SqlException: A connection was successfully established with the server, but then an error occurred during the pre-login handshake.
+with Leaf's startup defaults: String "FALSE"
+Encrypt=True: error SqlException: A connection was successfully established with the server, but then an error occurred during the pre-login handshake.
+Encrypt=True;TrustServerCertificate=True: String "TRUE"

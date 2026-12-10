@@ -408,19 +408,41 @@ namespace API.Options
             return services;
         }
 
+        static string WithLegacySqlServerDefaults(IServiceCollection services, string name, string connectionString)
+        {
+            var (result, addedDefaults) = SqlServerConnectionString.WithLegacyEncryptionDefaults(connectionString);
+            if (addedDefaults)
+            {
+                var log = services.BuildServiceProvider().GetRequiredService<ILogger<Startup>>();
+                log.LogWarning(SqlServerConnectionString.LegacyDefaultsWarning(name));
+            }
+            return result;
+        }
+
         static IServiceCollection ConfigureCompilerOptions(this IServiceCollection services, IConfiguration config)
         {
+            // SQL Server connection strings keep the previous driver's encryption defaults
+            // unless they set Encrypt; see SqlServerConnectionString.
+            var appDbConnection = WithLegacySqlServerDefaults(services, $"app database ({config.GetValue<string>(Config.Db.App.Connection)})", config.GetByProxy(Config.Db.App.Connection));
+            var clinDbConnection = config.GetByProxy(Config.Db.Clin.Connection);
+            var clinDbRdbms = new ClinDbOptions();
+            clinDbRdbms.WithRdbms(config.GetValue<string>(Config.Db.Clin.RDBMS));
+            if (clinDbRdbms.Rdbms == ClinDbOptions.RdbmsType.SqlServer)
+            {
+                clinDbConnection = WithLegacySqlServerDefaults(services, $"clinical database ({config.GetValue<string>(Config.Db.Clin.Connection)})", clinDbConnection);
+            }
+
             // App Db Connection
             services.Configure<AppDbOptions>(opts =>
             {
-                opts.ConnectionString = config.GetByProxy(Config.Db.App.Connection);
+                opts.ConnectionString = appDbConnection;
                 opts.DefaultTimeout = config.GetValue<int>(Config.Db.App.DefaultTimeout);
             });
 
             // Clin Db Connection
             services.Configure<ClinDbOptions>(opts =>
             {
-                opts.ConnectionString = config.GetByProxy(Config.Db.Clin.Connection);
+                opts.ConnectionString = clinDbConnection;
                 opts.DefaultTimeout = config.GetValue<int>(Config.Db.Clin.DefaultTimeout);
                 opts.WithRdbms(config.GetValue<string>(Config.Db.Clin.RDBMS));
                 opts.Cohort.WithQueryStrategy(config.GetValue<string>(Config.Db.Clin.Cohort.QueryStrategy));

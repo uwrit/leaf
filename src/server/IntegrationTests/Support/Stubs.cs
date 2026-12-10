@@ -67,7 +67,7 @@ namespace IntegrationTests.Support
         public bool IsAdmin => false;
         public bool IsQuarantined => false;
         public Guid IdNonce => Guid.Empty;
-        public Guid? SessionNonce => null;
+        public Guid? SessionNonce { get; init; }
         public bool Identified => true;
         public SessionType SessionType => SessionType.Research;
         public AuthenticationMechanism AuthenticationMechanism => AuthenticationMechanism.Unsecured;

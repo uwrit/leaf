@@ -1,0 +1,11 @@
+# app.sp_CreateCachedUnsavedQuery + SqlBulkCopy into app.Cohort
+cached True, query id set True
+# app.sp_GetCohortById (auth.GroupMembership parameter)
+P1: exported True, salt set True, query id matches True
+P2: exported True, salt set True, query id matches True
+P3: exported True, salt set True, query id matches True
+exported only: 3
+# second query in the same session replaces the first
+new query id True
+first query: error SqlException: tester@integration-tests not permitted to query <first query id>
+second query rows: P4
