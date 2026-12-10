@@ -503,12 +503,77 @@ namespace IntegrationTests
         }
     }
 
-    public sealed class MySqlClinical : ClinicalDbTests
+    /// <summary>Tests for the engines Leaf reaches through the MySQL driver.</summary>
+    public abstract class MySqlDriverClinical : ClinicalDbTests
+    {
+        static readonly string[] ConnectionStringOptions =
+        {
+            "SslMode=None",
+            "SslMode=Disabled",
+            "SslMode=Preferred",
+            "SslMode=Prefered", // the driver's own misspelling, accepted by older versions
+            "SslMode=Required",
+            "SslMode=VerifyCA",
+            "SslMode=VerifyFull",
+            "SslMode=None;AllowPublicKeyRetrieval=true",
+            // Options a site's connection string may set.
+            "OldGetStringBehavior=true",
+            "Convert Zero Datetime=true",
+            "Allow Zero Datetime=true",
+            "Treat Tiny As Boolean=false",
+        };
+
+        /// <summary>
+        /// How connection strings with each SslMode and other common options connect, after
+        /// Leaf's startup prepares them. The test servers use self-signed certificates, as many
+        /// sites do. Each line shows the TLS version in use. The first connection is the
+        /// configured one, so MySQL has cached the sign-in before the unencrypted ones.
+        /// </summary>
+        [Fact]
+        public async Task ConnectionOptions()
+        {
+            var configured = Db.ConnectionString(Engine.EnvVar);
+            var output = new StringBuilder();
+            output.AppendLine($"# {Engine.Name}: connecting with each option (self-signed server certificate): TLS version");
+            output.AppendLine($"as configured (no SslMode): {await TlsVersion(Engine.PrepareConnectionString(configured))}");
+            foreach (var option in ConnectionStringOptions)
+            {
+                output.AppendLine($"{option}: {await TlsVersion(Engine.PrepareConnectionString($"{configured};{option}"))}");
+            }
+
+            Snapshot.Match($"{Engine.Name}.ConnectionOptions", output.ToString());
+        }
+
+        async Task<string> TlsVersion(string connStr)
+        {
+            try
+            {
+                var reader = await Engine.Executor().ExecuteReaderAsync(
+                    connStr, "SHOW SESSION STATUS LIKE 'Ssl_version'", Db.TimeoutSeconds, CancellationToken.None);
+                try
+                {
+                    if (!reader.Read()) return "no rows";
+                    var version = reader.GetNullableObject(1)?.ToString();
+                    return string.IsNullOrEmpty(version) ? "no TLS" : version;
+                }
+                finally
+                {
+                    await reader.CloseAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                return Format.Error(ex);
+            }
+        }
+    }
+
+    public sealed class MySqlClinical : MySqlDriverClinical
     {
         protected override EngineProfile Engine => Engines.MySql;
     }
 
-    public sealed class MariaDbClinical : ClinicalDbTests
+    public sealed class MariaDbClinical : MySqlDriverClinical
     {
         protected override EngineProfile Engine => Engines.MariaDb;
     }
