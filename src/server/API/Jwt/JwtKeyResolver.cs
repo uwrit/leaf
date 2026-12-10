@@ -49,15 +49,25 @@ namespace API.Jwt
 
             if (kid == jwtOpts.KeyId && securityToken.Issuer == jwtOpts.Issuer)
             {
-                return new SecurityKey[] { new X509SecurityKey(new X509Certificate2(jwtOpts.Certificate)) };
+                return new SecurityKey[] { new X509SecurityKey(X509CertificateLoader.LoadCertificate(jwtOpts.Certificate)) };
             }
             var ne = cache.GetInterrogatorOrDefault(securityToken.Issuer);
-            if (ne.KeyId == kid)
+            if (ne == null)
             {
-                return new SecurityKey[] { new X509SecurityKey(new X509Certificate2(ne.Certificate)) };
+                log.LogWarning("Rejected JWT: its issuer is not this node or a known interrogator, or it was signed with another key. Issuer:{Issuer} KeyId:{KeyId}", securityToken.Issuer, kid);
+                return null;
             }
 
-            refresh.TryEnqueue(ne);
+            if (ne.KeyId == kid)
+            {
+                return new SecurityKey[] { new X509SecurityKey(X509CertificateLoader.LoadCertificate(ne.Certificate)) };
+            }
+
+            // The partner may have a new signing key: BackgroundCertificateSynchronizer fetches its certificate.
+            if (refresh.TryEnqueue(ne))
+            {
+                log.LogInformation("JWT signed with an unknown key for an interrogator. Queued its certificate for refresh. Issuer:{Issuer} KeyId:{KeyId}", ne.Issuer, kid);
+            }
             return null;
         }
 

@@ -138,7 +138,7 @@ namespace API.Options
             var certPath = config.GetByProxy(Config.Jwt.Certificate);
 
             var certBytes = File.ReadAllBytes(certPath);
-            var cert = new X509SecurityKey(new X509Certificate2(certBytes));
+            var cert = new X509SecurityKey(X509CertificateLoader.LoadCertificate(certBytes));
 
             services.Configure<JwtSigningOptions>(opts =>
             {

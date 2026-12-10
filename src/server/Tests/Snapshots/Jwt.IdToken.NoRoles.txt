@@ -1,0 +1,34 @@
+identity: AuthenticationTypes.Federation, name alice@uw.test, authenticated True
+  name claim http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name
+  role claim http://schemas.microsoft.com/ws/2008/06/identity/claims/role
+claims:
+  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name = alice@uw.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  iat = <time> (http://www.w3.org/2001/XMLSchema#integer64; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  aud = urn:leaf:iss:local.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  token-type = id-token (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  id-nonce = <guid> (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  auth-type = Saml2 (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  leaf-version = 3.12.0 (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  exp = <time> (http://www.w3.org/2001/XMLSchema#integer64; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  iss = urn:leaf:iss:local.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+policies:
+  admin: denied
+  super: denied
+  institutional: allowed
+  id-token: allowed
+  access-token: denied
+  api-token: denied
+user context:
+  Identity: alice@uw.test
+  Issuer: urn:leaf:iss:local.test
+  UUID: alice@uw.test@urn:leaf:iss:local.test
+  IsInstitutional: True
+  IsAdmin: False
+  IsQuarantined: True
+  Roles: []
+  Groups: []
+  IdNonce: <guid>
+  SessionType: Research
+  SessionNonce: (null)
+  Identified: False
+  AuthenticationMechanism: Saml2

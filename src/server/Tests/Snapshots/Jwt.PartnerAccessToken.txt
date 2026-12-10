@@ -1,0 +1,42 @@
+identity: AuthenticationTypes.Federation, name alice@uw.test, authenticated True
+  name claim http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name
+  role claim http://schemas.microsoft.com/ws/2008/06/identity/claims/role
+claims:
+  http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name = alice@uw.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  aud = urn:leaf:iss:partner.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  id-nonce = <guid> (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  auth-type = Saml2 (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  leaf-version = 3.12.0 (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  http://schemas.microsoft.com/ws/2008/06/identity/claims/role = admin (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  http://schemas.microsoft.com/ws/2008/06/identity/claims/role = super (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  http://schemas.microsoft.com/ws/2008/06/identity/claims/role = phi (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  http://schemas.microsoft.com/ws/2008/06/identity/claims/role = fed (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  leaf-group = researchers (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  iss = urn:leaf:iss:partner.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  iat = <time> (http://www.w3.org/2001/XMLSchema#integer64; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  token-type = access-token (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  access-nonce = <guid> (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  session-type = research (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  data-class = phi (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+  exp = <time> (http://www.w3.org/2001/XMLSchema#integer64; urn:leaf:iss:partner.test; urn:leaf:iss:partner.test)
+policies:
+  admin: denied
+  super: denied
+  institutional: denied
+  id-token: denied
+  access-token: allowed
+  api-token: denied
+user context:
+  Identity: alice@uw.test
+  Issuer: urn:leaf:iss:partner.test
+  UUID: alice@uw.test@urn:leaf:iss:partner.test
+  IsInstitutional: False
+  IsAdmin: False
+  IsQuarantined: False
+  Roles: [admin, super, phi, fed]
+  Groups: [researchers@uw.test@urn:leaf:iss:partner.test]
+  IdNonce: <guid>
+  SessionType: Research
+  SessionNonce: <guid>
+  Identified: True
+  AuthenticationMechanism: Saml2

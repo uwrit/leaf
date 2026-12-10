@@ -13,6 +13,7 @@ using Model.Authorization;
 using Model.Network;
 using Model.Options;
 using API.Jwt;
+using AspNetAuthorizationOptions = Microsoft.AspNetCore.Authorization.AuthorizationOptions;
 
 namespace API.Options
 {
@@ -20,23 +21,19 @@ namespace API.Options
     {
         public static IServiceCollection ConfigureIdentityAccess(this IServiceCollection services)
         {
-            var sp = services.BuildServiceProvider();
-            var jwtOpts = sp.GetService<IOptions<JwtVerifyingOptions>>().Value;
-            var cache = sp.GetService<INetworkInterrogatorCacheReader>();
-            var resolver = sp.GetService<IJwtKeyResolver>();
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
 
-            var issuers = cache.Interrogators().Select(ne => ne.Issuer).ToList();
-            issuers.Add(jwtOpts.Issuer);
-
-            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-                .AddJwtBearer(opts =>
+            // Configured from the app's own services, not a second service provider built here, so the
+            // key resolver shares the endpoint cache and refresh queue that BackgroundCertificateSynchronizer
+            // keeps up to date. A partner's new signing key is then picked up without a restart.
+            services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+                .Configure<IOptions<JwtVerifyingOptions>, INetworkInterrogatorCacheReader, IJwtKeyResolver>((opts, jwt, cache, resolver) =>
                 {
-                    // ASP.NET Core 8+ validates with JsonWebTokenHandler by default. Keep the
-                    // JwtSecurityTokenHandler that Leaf has always used for now. On IdentityModel
-                    // 8.19 both handlers produce the same claims for Leaf tokens (including tokens
-                    // from older Leaf nodes), so switching is low risk, but it gets its own change
-                    // so it can be rolled back independently of the .NET 10 upgrade.
-                    opts.UseSecurityTokenValidators = true;
+                    var issuers = cache.Interrogators().Select(ne => ne.Issuer).ToList();
+                    issuers.Add(jwt.Value.Issuer);
+
+                    // Tokens are validated by ASP.NET Core's default JsonWebTokenHandler. Tests/JwtValidationTests
+                    // checks that tokens from earlier Leaf releases and partner nodes read the same as before.
                     opts.TokenValidationParameters = new TokenValidationParameters
                     {
                         RequireExpirationTime = true,
@@ -50,56 +47,52 @@ namespace API.Options
                     };
                 });
 
-            //Access
-            services.AddAuthorizationPolicies(jwtOpts.Issuer);
+            services.AddAuthorization();
+            services.AddOptions<AspNetAuthorizationOptions>()
+                .Configure<IOptions<JwtVerifyingOptions>>((opts, jwt) => AddPolicies(opts, jwt.Value.Issuer));
 
             return services;
         }
 
-        static IServiceCollection AddAuthorizationPolicies(this IServiceCollection services, string issuer)
+        static void AddPolicies(AspNetAuthorizationOptions opts, string issuer)
         {
-            services.AddAuthorization(opts =>
+            opts.AddPolicy(Role.Admin, policy =>
             {
-                opts.AddPolicy(Role.Admin, policy =>
-                {
-                    policy.RequireAuthenticatedUser();
-                    policy.RequireRole(Role.Admin);
-                    policy.RequireClaim(JwtRegisteredClaimNames.Iss, issuer);
-                });
-
-                opts.AddPolicy(Role.Super, policy =>
-                {
-                    policy.RequireAuthenticatedUser();
-                    policy.RequireRole(Role.Super);
-                    policy.RequireClaim(JwtRegisteredClaimNames.Iss, issuer);
-                });
-
-                opts.AddPolicy(Access.Institutional, policy =>
-                {
-                    policy.RequireAuthenticatedUser();
-                    policy.RequireClaim(JwtRegisteredClaimNames.Iss, issuer);
-                });
-
-                opts.AddPolicy(TokenType.Access, policy =>
-                {
-                    policy.RequireAuthenticatedUser();
-                    policy.RequireClaim(TokenType.Key, TokenType.Access);
-                });
-
-                opts.AddPolicy(TokenType.Id, policy =>
-                {
-                    policy.RequireAuthenticatedUser();
-                    policy.RequireClaim(TokenType.Key, TokenType.Id);
-                });
-
-                opts.AddPolicy(TokenType.Api, policy =>
-                {
-                    policy.RequireAuthenticatedUser();
-                    policy.RequireClaim(TokenType.Key, TokenType.Api);
-                });
+                policy.RequireAuthenticatedUser();
+                policy.RequireRole(Role.Admin);
+                policy.RequireClaim(JwtRegisteredClaimNames.Iss, issuer);
             });
 
-            return services;
+            opts.AddPolicy(Role.Super, policy =>
+            {
+                policy.RequireAuthenticatedUser();
+                policy.RequireRole(Role.Super);
+                policy.RequireClaim(JwtRegisteredClaimNames.Iss, issuer);
+            });
+
+            opts.AddPolicy(Access.Institutional, policy =>
+            {
+                policy.RequireAuthenticatedUser();
+                policy.RequireClaim(JwtRegisteredClaimNames.Iss, issuer);
+            });
+
+            opts.AddPolicy(TokenType.Access, policy =>
+            {
+                policy.RequireAuthenticatedUser();
+                policy.RequireClaim(TokenType.Key, TokenType.Access);
+            });
+
+            opts.AddPolicy(TokenType.Id, policy =>
+            {
+                policy.RequireAuthenticatedUser();
+                policy.RequireClaim(TokenType.Key, TokenType.Id);
+            });
+
+            opts.AddPolicy(TokenType.Api, policy =>
+            {
+                policy.RequireAuthenticatedUser();
+                policy.RequireClaim(TokenType.Key, TokenType.Api);
+            });
         }
     }
 }

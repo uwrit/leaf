@@ -32,7 +32,7 @@ namespace Model.Network
         public NetworkEndpoint GetResponderOrDefault(string issuer)
         {
             var endpoint = cache.GetOrDefault(issuer);
-            if (endpoint.IsResponder)
+            if (endpoint != null && endpoint.IsResponder)
             {
                 return endpoint;
             }
@@ -63,7 +63,7 @@ namespace Model.Network
         public NetworkEndpoint GetInterrogatorOrDefault(string issuer)
         {
             var endpoint = cache.GetOrDefault(issuer);
-            if (endpoint.IsInterrogator)
+            if (endpoint != null && endpoint.IsInterrogator)
             {
                 return endpoint;
             }

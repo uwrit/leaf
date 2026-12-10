@@ -214,7 +214,7 @@ namespace API.Jwt
 
         string CreateToken(IEnumerable<Claim> claims, int expireMinutes)
         {
-            var signingCert = new X509Certificate2(jwtOptions.Secret, jwtOptions.Password);
+            var signingCert = X509CertificateLoader.LoadPkcs12(jwtOptions.Secret, jwtOptions.Password);
             var creds = new SigningCredentials(new X509SecurityKey(signingCert), SecurityAlgorithms.RsaSha512Signature);
 
             var token = new JwtSecurityToken(

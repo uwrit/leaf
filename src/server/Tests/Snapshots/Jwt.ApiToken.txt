@@ -1,0 +1,30 @@
+identity: AuthenticationTypes.Federation, name , authenticated True
+  name claim http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name
+  role claim http://schemas.microsoft.com/ws/2008/06/identity/claims/role
+claims:
+  token-type = api-token (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  iat = <time> (http://www.w3.org/2001/XMLSchema#integer64; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  aud = urn:leaf:iss:local.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  exp = <time> (http://www.w3.org/2001/XMLSchema#integer64; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+  iss = urn:leaf:iss:local.test (http://www.w3.org/2001/XMLSchema#string; urn:leaf:iss:local.test; urn:leaf:iss:local.test)
+policies:
+  admin: denied
+  super: denied
+  institutional: allowed
+  id-token: denied
+  access-token: denied
+  api-token: allowed
+user context:
+  Identity: (null)
+  Issuer: urn:leaf:iss:local.test
+  UUID: (null)
+  IsInstitutional: True
+  IsAdmin: False
+  IsQuarantined: True
+  Roles: []
+  Groups: []
+  IdNonce: throws NullReferenceException
+  SessionType: Research
+  SessionNonce: (null)
+  Identified: False
+  AuthenticationMechanism: throws NullReferenceException
